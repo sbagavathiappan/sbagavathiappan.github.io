@@ -46,7 +46,7 @@
           "mainEntity": { "@id": "https://www.sivachandar.com/#person" },
           "speakable": {
             "@type": "SpeakableSpecification",
-            "cssSelector": ["header#home p", "#about p"]
+            "cssSelector": ["header#home .hero-snapshot-lede", "#about-detail p"]
           }
         },
         {
@@ -316,28 +316,52 @@
                 </button>
             </div>
         </div>
-    </header>
 
-    <!-- ABOUT / EXECUTIVE PROFILE -->
-    <section id="about" class="section-block bg-brand-pearl">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-            <h2 class="eyebrow">Executive Profile</h2>
-            <h3 class="section-title text-brand-ink mb-6">
-                Translating business vision into <span class="italic text-brand-muted">results-oriented solutions.</span>
-            </h3>
-
-            <div class="prose-compact font-light text-justify md:text-center max-w-2xl mx-auto">
-                <p>
-                    A performance-driven and reliable senior technology executive with 25 years of experience developing business and customer relationships while leading full life cycle implementations. I specialize in executing complex digital strategies and leading enterprise development teams to deliver significant competitive advantage.
-                </p>
-                <p>
-                    As a highly accomplished IT and eCommerce professional, I possess deep expertise in leading complex CRM, Logistics, and Business Intelligence applications across Hi-Tech, Financial, Retail, and Healthcare sectors. My foundation spans cutting-edge architectures—including React, Kubernetes, and modern cloud platforms—empowering teams to build robust pipelines and deliver actionable insights.
-                </p>
-                <p>
-                    I am a decisive leader with proven success in strategic thinking. I thrive in dynamic, fluid environments, spearheading multi-year digital transformations while remaining pragmatic. Through exceptional interpersonal skills and a commitment to mentorship, I cultivate high-performing global teams that consistently exceed organizational objectives.
-                </p>
+        <!-- At-a-glance: 3-up snapshot (anchors #about for nav / schema) -->
+        <div id="about" class="hero-snapshot" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="sr-only">Executive profile at a glance</h2>
+            <p class="hero-snapshot-lede">
+                Translating business vision into <span class="italic text-brand-pearl/80">results-oriented solutions</span> across retail, logistics, and cloud-native platforms.
+            </p>
+            <div class="snapshot-grid">
+                <a href="#experience" class="snapshot-card group">
+                    <span class="snapshot-icon" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
+                    <span class="snapshot-label">Current mandate</span>
+                    <span class="snapshot-value">Director, Product &amp; Tech — International</span>
+                    <span class="snapshot-meta">American Eagle Outfitters · <time datetime="2024-07">Jul 2024</time> — Present</span>
+                </a>
+                <a href="#visuals" class="snapshot-card group">
+                    <span class="snapshot-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span>
+                    <span class="snapshot-label">Impact</span>
+                    <span class="snapshot-value">43% online delivery growth</span>
+                    <span class="snapshot-meta">$5M budget · 50+ team · Webby honoree</span>
+                </a>
+                <a href="#contact" class="snapshot-card group">
+                    <span class="snapshot-icon" aria-hidden="true"><i class="fas fa-microchip"></i></span>
+                    <span class="snapshot-label">Operating stack</span>
+                    <span class="snapshot-value">Shopify · POS · Bloomreach</span>
+                    <span class="snapshot-meta">GCP / AWS · BigQuery · K8s · Plainsboro, NJ</span>
+                </a>
             </div>
         </div>
+    </header>
+
+    <!-- Full executive narrative (collapsed by default) -->
+    <section class="section-block-tight bg-brand-pearl border-t border-black/5 reveal">
+        <details class="profile-details max-w-3xl mx-auto px-4 sm:px-6">
+            <summary class="profile-details-summary">Read full executive profile</summary>
+            <div class="prose-compact font-light text-justify md:text-left mt-4" id="about-detail">
+                <p>
+                    A performance-driven senior technology executive with 25 years of experience leading full life-cycle implementations, complex digital strategies, and enterprise development teams that deliver competitive advantage.
+                </p>
+                <p>
+                    Deep expertise in CRM, logistics, and business intelligence across retail, financial services, and healthcare—spanning React, Kubernetes, and modern cloud platforms for robust pipelines and actionable insights.
+                </p>
+                <p>
+                    Decisive leader in multi-year digital transformation; pragmatic in fluid environments with a focus on mentorship and high-performing global teams.
+                </p>
+            </div>
+        </details>
     </section>
 
     <!-- EXPERIENCE TIMELINE -->
