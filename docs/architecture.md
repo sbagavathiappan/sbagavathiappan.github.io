@@ -101,7 +101,3 @@ Configuration: [wrangler.toml](../wrangler.toml).
 | OpenRouter from browser | Exposes billing keys; unacceptable |
 | GitHub Pages static + separate API host | CORS, two deploys, easier misconfiguration |
 | Vercel serverless only | Project standardized on Cloudflare free tier for static + Functions |
-
-## Related pages
-
-- Experimental design draft: [index2.html](../index2.html) (not production entry unless promoted to `index.html`).

@@ -31,7 +31,6 @@ OPENROUTER_API_KEY=your_key_here
 ```
 .
 ├── index.html              # Production SPA
-├── index2.html             # Design experiment (optional)
 ├── css/styles.css
 ├── js/main.js              # Non-AI UI behavior
 ├── js/chat.js              # AI UI → /api/chat
