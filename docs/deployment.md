@@ -14,10 +14,14 @@ Canonical site URL: `https://www.sivachandar.com/` (see [_redirects](../_redirec
 
 ## Cloudflare Pages project
 
-Create the project once in Cloudflare (name must match [wrangler.toml](../wrangler.toml): `sivachandar-portfolio`):
+Create a Pages project named **`sivachandar-portfolio`** (must match [wrangler.toml](../wrangler.toml) and the workflow). Either:
 
-1. [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Import an existing project** → **Direct Upload** (or create via first CI deploy).
-2. Do **not** also enable **Connect to Git** for the same repo if you use GitHub Actions below — pick one deploy path to avoid double deployments.
+1. **Let CI create it** — the GitHub Actions workflow runs `wrangler pages project create sivachandar-portfolio --production-branch=main` before deploy (safe to re-run; skipped if the project already exists), or
+2. **Create manually once** (dashboard): **Workers & Pages** → **Create** → **Pages** → **Direct Upload** → project name `sivachandar-portfolio`, production branch `main`.
+
+Do **not** also enable **Connect to Git** for the same repo if you use GitHub Actions — pick one deploy path.
+
+If you already created a Pages project under a **different name**, either rename/recreate it as `sivachandar-portfolio` or change `project-name` in [.github/workflows/deploy-cloudflare-pages.yml](../.github/workflows/deploy-cloudflare-pages.yml) and `name` in `wrangler.toml` to match.
 
 ### Runtime secret (OpenRouter)
 

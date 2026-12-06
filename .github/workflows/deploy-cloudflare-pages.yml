@@ -19,9 +19,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      # Idempotent: succeeds on first run; ignored if project already exists
+      - name: Ensure Pages project exists
+        uses: cloudflare/wrangler-action@v4
+        continue-on-error: true
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create sivachandar-portfolio --production-branch=main
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=sivachandar-portfolio
+          command: pages deploy . --project-name=sivachandar-portfolio --branch=main
