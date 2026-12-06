@@ -14,15 +14,12 @@ Canonical site URL: `https://www.sivachandar.com/` (see [_redirects](../_redirec
 
 ## Cloudflare Pages project
 
-1. [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select this repository.
-3. Build configuration:
-   - **Framework preset:** None
-   - **Build command:** empty (or `npm run build` no-op)
-   - **Build output directory:** `/` (repository root)
-4. Deploy.
+Create the project once in Cloudflare (name must match [wrangler.toml](../wrangler.toml): `sivachandar-portfolio`):
 
-### Secrets
+1. [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Import an existing project** → **Direct Upload** (or create via first CI deploy).
+2. Do **not** also enable **Connect to Git** for the same repo if you use GitHub Actions below — pick one deploy path to avoid double deployments.
+
+### Runtime secret (OpenRouter)
 
 **Settings → Variables and Secrets → Add secret** (encrypt):
 
@@ -31,6 +28,29 @@ Canonical site URL: `https://www.sivachandar.com/` (see [_redirects](../_redirec
 | `OPENROUTER_API_KEY` | Production, Preview (if previews should run AI) |
 
 Never commit secrets. Local copy: [.dev.vars.example](../.dev.vars.example) → `.dev.vars` (gitignored).
+
+## GitHub Actions deploy
+
+Workflow: [.github/workflows/deploy-cloudflare-pages.yml](../.github/workflows/deploy-cloudflare-pages.yml)
+
+Triggers on every push to **`main`** (this repository’s default branch; there is no `master` branch).
+
+### Repository secrets
+
+GitHub → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | How to obtain |
+|--------|----------------|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → **My Profile → API Tokens** → Create token → **Edit Cloudflare Workers** template (includes Pages deploy), or custom token with **Account → Cloudflare Pages → Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard URL: `dash.cloudflare.com/<account_id>` or **Workers & Pages** overview sidebar |
+
+`OPENROUTER_API_KEY` is **not** stored in GitHub; set it only on the Cloudflare Pages project (above).
+
+### What the workflow does
+
+Runs `wrangler pages deploy . --project-name=sivachandar-portfolio`, uploading static assets and the `functions/` directory for `/api/chat`.
+
+Check **Actions** tab after merging to `main`; production URL is shown on the Pages project in Cloudflare.
 
 ### Custom domains
 
