@@ -22,26 +22,28 @@
     }
 
     function initLogo3d() {
-        const link = document.querySelector('[data-logo-cube]');
-        const cube = link?.querySelector('.logo-cube');
-        if (!link || !cube) return;
+        const link = document.querySelector('[data-logo-tilt]');
+        const badge = link?.querySelector('.logo-mark-badge');
+        if (!link || !badge) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         let frame = 0;
         const tilt = (event) => {
-            const rect = link.getBoundingClientRect();
+            const rect = badge.getBoundingClientRect();
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
             link.classList.add('is-tilting');
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
-                cube.style.transform = `rotateX(${(-12 + y * -32).toFixed(2)}deg) rotateY(${(x * 48).toFixed(2)}deg)`;
+                const rotateX = 10 + y * -22;
+                const rotateY = -14 + x * 28;
+                badge.style.transform = `perspective(500px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg)`;
             });
         };
 
         const resetTilt = () => {
             link.classList.remove('is-tilting');
-            cube.style.transform = '';
+            badge.style.transform = '';
             cancelAnimationFrame(frame);
         };
 
