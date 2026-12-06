@@ -260,81 +260,73 @@
 <body class="font-sans text-brand-ink selection:bg-brand-accent selection:text-white">
 
     <!-- NAVIGATION -->
-    <nav class="fixed w-full z-50 glass border-b border-black/5 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 lg:px-12">
-            <div class="flex justify-between items-center h-20">
-<a href="#home" aria-label="Home" class="flex-shrink-0 font-serif font-medium text-2xl tracking-tight" aria-current="page">
+    <nav class="site-nav fixed w-full z-50 glass border-b border-black/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex justify-between items-center h-full">
+                <a href="#home" aria-label="Home" class="flex-shrink-0 font-serif font-medium text-xl tracking-tight" aria-current="page">
                     SB<span class="text-brand-accent italic">.</span>
                 </a>
-                <div class="hidden md:flex space-x-10">
-                    <a href="#home" class="link-hover text-[11px] font-semibold uppercase tracking-widest text-brand-ink/80 hover:text-brand-ink transition-colors">Home</a>
-<a href="#about" aria-label="About" class="link-hover text-[11px] font-semibold uppercase tracking-widest text-brand-ink/80 hover:text-brand-ink transition-colors">About</a>
-<a href="#experience" aria-label="Experience" class="link-hover text-[11px] font-semibold uppercase tracking-widest text-brand-ink/80 hover:text-brand-ink transition-colors">Experience</a>
-<a href="#visuals" aria-label="Expertise" class="link-hover text-[11px] font-semibold uppercase tracking-widest text-brand-ink/80 hover:text-brand-ink transition-colors">Expertise</a>
-<a href="#evaluate" aria-label="AI Alignment" class="link-hover text-[11px] font-semibold uppercase tracking-widest text-brand-ink/80 hover:text-brand-ink transition-colors">AI Alignment</a>
-<a href="#contact" aria-label="Contact" class="link-hover text-[11px] font-semibold uppercase tracking-widest text-brand-ink/80 hover:text-brand-ink transition-colors">Contact</a>
+                <div id="nav-links" class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#home" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Home</a>
+                    <a href="#about" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">About</a>
+                    <a href="#experience" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Experience</a>
+                    <a href="#visuals" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Expertise</a>
+                    <a href="#evaluate" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">AI Alignment</a>
+                    <a href="#contact" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Contact</a>
                 </div>
                 <div class="md:hidden flex items-center">
-                    <button class="text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded p-2" aria-label="Toggle menu">
-                        <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+                    <button type="button" data-nav-toggle class="text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded p-2" aria-label="Toggle menu" aria-expanded="false">
+                        <i class="fas fa-bars text-lg" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
         </div>
-</nav>
+    </nav>
 
 <!-- Skip to content for accessibility -->
 <a href="#content" class="skip-link">Skip to content</a>
 <main id="content" role="main">
 
     <!-- IMMERSIVE HERO -->
-    <header id="home" class="relative min-h-[85vh] flex items-center justify-center bg-brand-ink text-brand-pearl overflow-hidden pt-20">
-        <!-- Ambient Background glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <header id="home" class="site-hero relative bg-brand-ink text-brand-pearl overflow-hidden">
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(100%,28rem)] h-64 bg-brand-accent/10 rounded-full blur-[80px] pointer-events-none"></div>
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none"></div>
-        
-        <div class="relative z-10 max-w-6xl mx-auto px-6 text-center reveal">
-            <div class="inline-flex items-center gap-4 mb-8">
-                <div class="h-px w-8 bg-brand-accent"></div>
-                <h3 class="text-xs uppercase tracking-mega text-brand-accent font-medium">Senior Technology Executive</h3>
-                <div class="h-px w-8 bg-brand-accent"></div>
-            </div>
-            
-            <h1 class="text-6xl md:text-8xl lg:text-9xl font-serif font-medium tracking-tight mb-8 leading-[1.1]">
-                Sivachandar <br/> <span class="italic font-light text-brand-pearl/90">Bagavathiappan</span>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+            <p class="eyebrow text-brand-accent mb-2">Senior Technology Executive</p>
+
+            <h1 class="hero-title">
+                Sivachandar <span class="italic font-light text-brand-pearl/90">Bagavathiappan</span>
             </h1>
-            
-            <p class="text-lg md:text-xl text-brand-pearl/70 mb-14 max-w-2xl mx-auto font-light leading-relaxed reveal reveal-delay-1">
-                Driving global digital innovation & enterprise transformation. Specializing in complex e-commerce scaling and multi-cloud architectures.
+
+            <p class="hero-lede text-brand-pearl/75 max-w-xl mx-auto font-light reveal reveal-delay-1">
+                Digital transformation and enterprise e-commerce at global scale—multi-cloud architecture, data platforms, and high-performing teams.
             </p>
-            
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 reveal reveal-delay-2">
-                <a href="#experience" class="px-8 py-4 bg-brand-pearl text-brand-ink text-xs font-semibold uppercase tracking-widest hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                    Explore Experience
+
+            <div class="flex flex-col sm:flex-row justify-center items-center btn-row reveal reveal-delay-2">
+                <a href="#about" class="btn-primary bg-brand-pearl text-brand-ink hover:bg-white transition-colors shadow-[0_0_16px_rgba(255,255,255,0.08)]">
+                    Executive Profile
                 </a>
-                <button onclick="openChatModal()" class="group flex items-center gap-3 px-8 py-4 bg-transparent border border-brand-accent/50 text-brand-pearl text-xs font-semibold uppercase tracking-widest hover:border-brand-accent hover:bg-brand-accent/10 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
-                    <i class="fas fa-sparkles text-brand-accent group-hover:scale-110 transition-transform"></i>
-                    Interview AI Twin
+                <a href="#experience" class="btn-primary bg-brand-pearl/10 text-brand-pearl border border-brand-accent/40 hover:bg-brand-accent/15 transition-colors">
+                    Career Milestones
+                </a>
+                <button type="button" onclick="openChatModal()" class="btn-secondary group flex items-center gap-2 border border-brand-accent/50 text-brand-pearl hover:border-brand-accent hover:bg-brand-accent/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                    <i class="fas fa-sparkles text-brand-accent text-sm group-hover:scale-110 transition-transform" aria-hidden="true"></i>
+                    AI Twin
                 </button>
             </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-bounce opacity-50">
-            <span class="text-[10px] uppercase tracking-widest text-brand-pearl">Scroll</span>
-            <div class="w-px h-8 bg-brand-accent"></div>
         </div>
     </header>
 
     <!-- ABOUT / EXECUTIVE PROFILE -->
-    <section id="about" class="py-16 md:py-20 bg-brand-pearl">
-        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
-            <h2 class="text-xs uppercase tracking-mega text-brand-accent font-semibold mb-6">Executive Profile</h2>
-            <h3 class="text-3xl md:text-5xl font-serif font-medium text-brand-ink mb-12 leading-tight">
+    <section id="about" class="section-block bg-brand-pearl">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h2 class="eyebrow">Executive Profile</h2>
+            <h3 class="section-title text-brand-ink mb-6">
                 Translating business vision into <span class="italic text-brand-muted">results-oriented solutions.</span>
             </h3>
-            
-            <div class="space-y-8 text-lg text-brand-ink/70 font-light leading-loose text-justify md:text-center max-w-3xl mx-auto">
+
+            <div class="prose-compact font-light text-justify md:text-center max-w-2xl mx-auto">
                 <p>
                     A performance-driven and reliable senior technology executive with 25 years of experience developing business and customer relationships while leading full life cycle implementations. I specialize in executing complex digital strategies and leading enterprise development teams to deliver significant competitive advantage.
                 </p>
@@ -349,103 +341,103 @@
     </section>
 
     <!-- EXPERIENCE TIMELINE -->
-    <section id="experience" class="py-16 md:py-20 bg-white relative">
-        <div class="max-w-6xl mx-auto px-6 lg:px-8">
-            
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 reveal">
+    <section id="experience" class="section-block bg-white relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 section-intro-lg reveal">
                 <div>
-                    <h2 class="text-xs uppercase tracking-mega text-brand-accent font-semibold mb-4">Track Record</h2>
-                    <h3 class="text-4xl md:text-5xl font-serif font-medium text-brand-ink">Career Milestones</h3>
+                    <h2 class="eyebrow">Track Record</h2>
+                    <h3 class="section-title-lg text-brand-ink">Career Milestones</h3>
                 </div>
-                <p class="mt-6 md:mt-0 text-brand-muted font-light text-sm md:text-right max-w-xs">
-                    A 25-Year journey of execution, scaling operations, and driving digital growth.
+                <p class="text-brand-muted font-light text-sm md:text-right max-w-xs">
+                    25 years of execution, scaling operations, and digital growth.
                 </p>
             </div>
 
             <div class="timeline-container">
                 
                 <!-- Item 1 -->
- <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 py-10 group reveal">
+                <div class="timeline-row relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 group reveal">
                     <!-- Custom Dot -->
                     <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-20 w-3 h-3 rounded-full bg-brand-pearl border-2 border-brand-accent shadow-[0_0_10px_rgba(194,166,118,0.5)] z-10 transition-transform duration-500 group-hover:scale-150 group-hover:bg-brand-accent"></div>
                     
                     <div class="md:col-span-5 md:text-right pt-2 md:pr-12">
                         <span class="text-xs font-semibold text-brand-accent tracking-widest uppercase block mb-2"><time datetime="2024-07">July 2024</time> — Present</span>
-                        <h4 class="text-2xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Director, Product & Tech</h4>
+                        <h4 class="text-xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Director, Product & Tech</h4>
                         <p class="text-sm text-brand-muted mt-2 font-light">American Eagle Outfitters Inc.</p>
                     </div>
                     
                     <div class="md:col-span-2 hidden md:block"></div> <!-- Spacer -->
 
                     <div class="md:col-span-5 md:pl-12">
-                        <ul class="text-brand-ink/80 space-y-5 list-none text-sm font-light leading-relaxed">
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Lead strategic execution of global customer systems, aligning with international growth vision.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Integrate global POS and eCommerce platforms (Shopify, Custom ATG, Bloomreach).</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Advance data engineering capabilities via BigQuery, Airflow, and DataFusion.</li>
+                        <ul class="timeline-list text-brand-ink/80 list-none font-light">
+                            <li>Lead strategic execution of global customer systems, aligning with international growth vision.</li>
+                            <li>Integrate global POS and eCommerce platforms (Shopify, Custom ATG, Bloomreach).</li>
+                            <li>Advance data engineering capabilities via BigQuery, Airflow, and DataFusion.</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Item 2 -->
-                <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 py-16 group reveal">
+                <div class="timeline-row relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 group reveal">
                     <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-20 w-3 h-3 rounded-full bg-brand-pearl border-2 border-brand-accent z-10 transition-transform duration-500 group-hover:scale-150 group-hover:bg-brand-accent"></div>
                     
                     <div class="md:col-span-5 md:text-right pt-2 md:pr-12 md:order-1 order-1">
                         <span class="text-xs font-semibold text-brand-accent tracking-widest uppercase block mb-2"><time datetime="2007">2007</time> — <time datetime="2024">2024</time></span>
-                        <h4 class="text-2xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Sr. Director, App Dev</h4>
+                        <h4 class="text-xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Sr. Director, App Dev</h4>
                         <p class="text-sm text-brand-muted mt-2 font-light">FreshDirect LLC</p>
                     </div>
                     
                     <div class="md:col-span-2 hidden md:block md:order-2"></div>
 
                     <div class="md:col-span-5 md:pl-12 md:order-3 order-2">
-                        <ul class="text-brand-ink/80 space-y-5 list-none text-sm font-light leading-relaxed">
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Managed <strong>$5M</strong> annual budget and a team of <strong>50+</strong> growing <strong>20% YOY</strong>.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Scaled eCommerce and logistics apps facilitating <strong>43% growth</strong> in online delivery.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Awarded Official Honoree - Webby Awards (Best User Experience & Shopping).</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Spearheaded digital modernization using NextJS, React, MongoDB, and Kubernetes.</li>
+                        <ul class="timeline-list text-brand-ink/80 list-none font-light">
+                            <li>Managed <strong>$5M</strong> annual budget and a team of <strong>50+</strong> growing <strong>20% YOY</strong>.</li>
+                            <li>Scaled eCommerce and logistics apps facilitating <strong>43% growth</strong> in online delivery.</li>
+                            <li>Awarded Official Honoree — Webby Awards (Best User Experience &amp; Shopping).</li>
+                            <li>Spearheaded digital modernization using NextJS, React, MongoDB, and Kubernetes.</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Item 3 -->
-                <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 py-16 group reveal">
+                <div class="timeline-row relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 group reveal">
                     <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-20 w-3 h-3 rounded-full bg-brand-pearl border-2 border-brand-accent z-10 transition-transform duration-500 group-hover:scale-150 group-hover:bg-brand-accent"></div>
                     
                     <div class="md:col-span-5 md:text-right pt-2 md:pr-12">
                         <span class="text-xs font-semibold text-brand-accent tracking-widest uppercase block mb-2"><time datetime="2005">2005</time> — <time datetime="2007">2007</time></span>
-                        <h4 class="text-2xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Team & Tech Lead</h4>
+                        <h4 class="text-xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Team & Tech Lead</h4>
                         <p class="text-sm text-brand-muted mt-2 font-light">Bahwan CyberTek / Covansys</p>
                     </div>
                     
                     <div class="md:col-span-2 hidden md:block"></div>
 
                     <div class="md:col-span-5 md:pl-12">
-                        <ul class="text-brand-ink/80 space-y-5 list-none text-sm font-light leading-relaxed">
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Delivered critical Outbreak Management Systems for NY State Dept of Health in <strong>&lt; 6 months</strong>.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Optimized cargo handling architectures (Chameleon) for DNata & Emirates SkyCargo.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Significantly reduced product development costs via strategic offshore/onsite modeling.</li>
+                        <ul class="timeline-list text-brand-ink/80 list-none font-light">
+                            <li>Delivered critical Outbreak Management Systems for NY State Dept of Health in <strong>&lt; 6 months</strong>.</li>
+                            <li>Optimized cargo handling architectures (Chameleon) for DNata &amp; Emirates SkyCargo.</li>
+                            <li>Reduced product development costs via strategic offshore/onsite modeling.</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Item 4 -->
-                <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 py-16 group reveal">
+                <div class="timeline-row relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 group reveal">
                     <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-20 w-3 h-3 rounded-full bg-brand-pearl border-2 border-brand-accent z-10 transition-transform duration-500 group-hover:scale-150 group-hover:bg-brand-accent"></div>
                     
                     <div class="md:col-span-5 md:text-right pt-2 md:pr-12 md:order-1 order-1">
                         <span class="text-xs font-semibold text-brand-accent tracking-widest uppercase block mb-2"><time datetime="2001">2001</time> — <time datetime="2005">2005</time></span>
-                        <h4 class="text-2xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Module Lead</h4>
+                        <h4 class="text-xl font-serif font-medium text-brand-ink group-hover:italic transition-all duration-300">Module Lead</h4>
                         <p class="text-sm text-brand-muted mt-2 font-light">Wipro Technologies</p>
                     </div>
                     
                     <div class="md:col-span-2 hidden md:block md:order-2"></div>
 
                     <div class="md:col-span-5 md:pl-12 md:order-3 order-2">
-                        <ul class="text-brand-ink/80 space-y-5 list-none text-sm font-light leading-relaxed">
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Led cross-functional teams delivering complex Java/J2EE applications for global clients.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Modernized key corporate tax software suites, migrating frontend interfaces for Deloitte & Touche.</li>
-                            <li class="relative pl-6"><span class="absolute left-0 top-0 text-brand-accent text-lg leading-none">&bull;</span> Spearheaded technical design, architecture, and client negotiations for proactive opportunities.</li>
+                        <ul class="timeline-list text-brand-ink/80 list-none font-light">
+                            <li>Led cross-functional teams delivering complex Java/J2EE applications for global clients.</li>
+                            <li>Modernized corporate tax software suites, migrating frontend interfaces for Deloitte &amp; Touche.</li>
+                            <li>Spearheaded technical design, architecture, and client negotiations for proactive opportunities.</li>
                         </ul>
                     </div>
                 </div>
@@ -454,51 +446,50 @@
     </section>
 
     <!-- VISUAL HIGHLIGHTS & EXPERTISE -->
-    <section id="visuals" class="py-16 md:py-20 bg-brand-pearl">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-24 reveal">
-                <h2 class="text-xs uppercase tracking-mega text-brand-accent font-semibold mb-4">The Blueprint</h2>
-                <h3 class="text-4xl md:text-5xl font-serif font-medium text-brand-ink">Visual Insights</h3>
+    <section id="visuals" class="section-block bg-brand-pearl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center section-intro reveal">
+                <h2 class="eyebrow">The Blueprint</h2>
+                <h3 class="section-title-lg text-brand-ink">Visual Insights</h3>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-                
-                <!-- Competency Map -->
-                <div class="bg-white p-10 md:p-14 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-black/5 reveal reveal-delay-1">
-                    <h3 class="text-2xl font-serif font-medium text-brand-ink mb-1">Architectural Domains</h3>
-                    <p class="text-[10px] uppercase tracking-widest text-brand-muted mb-10">...No Artificial Ingredients</p>
-                    
-                    <div class="space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+
+                <div class="bg-white card-pad rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-black/5 reveal reveal-delay-1">
+                    <h3 class="text-lg font-serif font-medium text-brand-ink mb-0.5">Architectural Domains</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-brand-muted mb-6">Core capabilities</p>
+
+                    <div class="space-y-6">
                         <div>
-                            <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-4 flex items-center gap-3">
+                            <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
                                 <i class="fas fa-layer-group text-brand-accent"></i> Core Focus
                             </h4>
                             <div class="flex flex-wrap gap-2">
-                                <span class="px-4 py-2 bg-brand-pearl text-brand-ink text-[11px] font-medium rounded-full border border-black/5">E-Commerce</span>
-                                <span class="px-4 py-2 bg-brand-pearl text-brand-ink text-[11px] font-medium rounded-full border border-black/5">Logistics</span>
-                                <span class="px-4 py-2 bg-brand-pearl text-brand-ink text-[11px] font-medium rounded-full border border-black/5">Health Care</span>
-                                <span class="px-4 py-2 bg-brand-pearl text-brand-ink text-[11px] font-medium rounded-full border border-black/5">Financial Services</span>
+                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">E-Commerce</span>
+                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">Logistics</span>
+                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">Health Care</span>
+                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">Financial Services</span>
                             </div>
                         </div>
 
                         <div>
-                            <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-4 flex items-center gap-3">
+                            <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
                                 <i class="fas fa-microchip text-brand-accent"></i> Tech Ecosystem
                             </h4>
                             <div class="flex flex-wrap gap-2">
-                                <span class="px-4 py-2 bg-brand-ink text-white text-[11px] font-medium rounded-full shadow-md">Enterprise Arch</span>
-                                <span class="px-4 py-2 bg-brand-ink text-white text-[11px] font-medium rounded-full shadow-md">Cloud Computing</span>
-                                <span class="px-4 py-2 bg-brand-ink text-white text-[11px] font-medium rounded-full shadow-md">AI / Predictive Seg</span>
-                                <span class="px-4 py-2 bg-brand-ink text-white text-[11px] font-medium rounded-full shadow-md">Java / JEE</span>
-                                <span class="px-4 py-2 bg-brand-ink text-white text-[11px] font-medium rounded-full shadow-md">Modern JS (React)</span>
+                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Enterprise Arch</span>
+                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Cloud Computing</span>
+                                <span class="tag bg-brand-ink text-white font-medium shadow-md">AI / Predictive Seg</span>
+                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Java / JEE</span>
+                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Modern JS (React)</span>
                             </div>
                         </div>
 
                         <div>
-                            <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-4 flex items-center gap-3">
+                            <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
                                 <i class="fas fa-chess-knight text-brand-accent"></i> Delivery Leadership
                             </h4>
-                            <div class="grid grid-cols-2 gap-y-4 text-sm text-brand-ink/70 font-light">
+                            <div class="grid grid-cols-2 gap-y-2 text-sm text-brand-ink/70 font-light">
                                 <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> IT & Biz Strategy</div>
                                 <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Ops Governance</div>
                                 <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Cross-Functional</div>
@@ -525,17 +516,17 @@
             </div>
 
             <!-- Full-Width Infographics Carousel -->
-            <div class="mt-32 reveal reveal-delay-3 w-full relative">
-                <div class="flex justify-between items-end mb-10 px-0">
+            <div class="mt-12 md:mt-16 reveal reveal-delay-3 w-full relative">
+                <div class="flex justify-between items-end mb-6 px-0">
                     <div>
-                        <h4 class="text-2xl font-serif font-medium text-brand-ink">Strategic Overviews</h4>
+                        <h4 class="text-lg font-serif font-medium text-brand-ink">Strategic Overviews</h4>
                         <p class="text-[10px] uppercase tracking-widest text-brand-muted mt-2 font-medium">A 25-Year Editorial Perspective</p>
                     </div>
                     <div class="flex gap-4">
-                        <button onclick="scrollCarousel('left')" class="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll left">
+                        <button type="button" onclick="scrollCarousel('left')" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll left">
                             <i class="fas fa-chevron-left text-sm" aria-hidden="true"></i>
                         </button>
-                        <button onclick="scrollCarousel('right')" class="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll right">
+                        <button type="button" onclick="scrollCarousel('right')" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll right">
                             <i class="fas fa-chevron-right text-sm" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -615,28 +606,27 @@
     </section>
 
     <!-- STRATEGIC FIT EVALUATOR (AI INTEGRATION) -->
-    <section id="evaluate" class="py-16 md:py-20 bg-white relative overflow-hidden">
-        <!-- Decorative bg elements -->
-        <div class="absolute top-0 right-0 w-1/3 h-full bg-brand-pearl/50 -skew-x-12 translate-x-1/2"></div>
-        
-        <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 reveal">
-            <div class="text-center mb-16">
-                <h2 class="text-xs uppercase tracking-mega text-brand-accent font-semibold mb-4">AI Integration</h2>
-                <h3 class="text-4xl md:text-5xl font-serif font-medium text-brand-ink">Evaluate Synergy</h3>
+    <section id="evaluate" class="section-block bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-brand-pearl/50 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center section-intro">
+                <h2 class="eyebrow">AI Integration</h2>
+                <h3 class="section-title-lg text-brand-ink">Evaluate Synergy</h3>
             </div>
-            
-            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-black/5">
-                <p class="text-[15px] text-brand-ink/70 mb-8 font-light leading-relaxed text-center">
-                    Paste a target role description or strategic initiative below. The integrated Gemini AI will analyze the requirements against my 25-year track record to evaluate strategic fit.
+
+            <div class="bg-white card-pad rounded-2xl shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-black/5">
+                <p class="text-sm text-brand-ink/70 mb-4 font-light leading-relaxed text-center">
+                    Paste a role or initiative below. The AI twin analyzes fit against a 25-year track record.
                 </p>
-                <textarea id="jd-input" rows="5" class="w-full p-5 bg-brand-pearl rounded-xl border border-transparent focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:bg-white transition-all outline-none resize-none font-light text-sm mb-6 text-brand-ink placeholder-brand-muted/70" placeholder="E.g., Seeking a VP of Engineering to lead digital transformation, cloud migrations, and manage global e-commerce development teams..." aria-label="Paste Job Description"></textarea>
-                
-                <button id="evaluate-btn" onclick="evaluateFit()" class="w-full py-4 bg-brand-ink text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-brand-charcoal hover:shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 flex justify-center items-center gap-3 group">
+                <textarea id="jd-input" rows="4" class="w-full p-4 bg-brand-pearl rounded-xl border border-transparent focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:bg-white transition-all outline-none resize-none font-light text-sm mb-4 text-brand-ink placeholder-brand-muted/70" placeholder="E.g., VP Engineering — digital transformation, cloud, global e-commerce..." aria-label="Paste Job Description"></textarea>
+
+                <button id="evaluate-btn" onclick="evaluateFit()" class="w-full py-3 bg-brand-ink text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-brand-charcoal hover:shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 flex justify-center items-center gap-2 group">
                     <i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform"></i> Generate Alignment Brief
                 </button>
 
-                <div id="evaluation-result" class="hidden mt-10 pt-10 border-t border-black/5">
-                    <div class="flex items-center gap-3 mb-6">
+                <div id="evaluation-result" class="hidden mt-6 pt-6 border-t border-black/5">
+                    <div class="flex items-center gap-2 mb-4">
                         <div class="w-8 h-8 rounded-full bg-brand-accent/10 flex justify-center items-center">
                             <i class="fas fa-robot text-brand-accent"></i>
                         </div>
@@ -651,59 +641,58 @@
     </section>
 
     <!-- CONTACT & CALL TO ACTION -->
-    <section id="contact" class="py-16 md:py-20 bg-brand-ink text-white relative overflow-hidden">
+    <section id="contact" class="section-block bg-brand-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none"></div>
-        
-        <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center relative z-10 reveal">
-            <h2 class="text-5xl md:text-7xl font-serif font-medium mb-8">Let's Build <span class="italic text-brand-accent">The Future.</span></h2>
-            <p class="text-lg text-brand-pearl/70 mb-20 max-w-2xl mx-auto font-light leading-relaxed">
-                Available for strategic leadership opportunities, consulting, and discussions on digital modernization.
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="section-title-lg text-white mb-4">Let's Build <span class="italic text-brand-accent">The Future.</span></h2>
+            <p class="text-sm md:text-base text-brand-pearl/70 mb-10 max-w-xl mx-auto font-light leading-relaxed">
+                Strategic leadership, consulting, and digital modernization.
             </p>
-            
-            <!-- Grid Layout for Contacts -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-                <a href="mailto:sivaatwork@gmail.com" class="glass-dark p-8 rounded-2xl border border-white/5 hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 group">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-5 group-hover:bg-brand-accent/20 transition-colors">
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-10">
+                <a href="mailto:sivaatwork@gmail.com" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
                         <i class="fas fa-envelope text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
                     </div>
                     <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Email</span>
                     <span class="text-sm font-light tracking-wide">sivaatwork@gmail.com</span>
                 </a>
 
-                <a href="tel:+17187364762" class="glass-dark p-8 rounded-2xl border border-white/5 hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 group">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-5 group-hover:bg-brand-accent/20 transition-colors">
+                <a href="tel:+17187364762" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
                         <i class="fas fa-phone text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
                     </div>
                     <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Phone</span>
                     <span class="text-sm font-light tracking-wide">718.736.4762</span>
                 </a>
 
-                <a href="https://www.linkedin.com/in/sivaatwork" target="_blank" rel="noopener noreferrer" class="glass-dark p-8 rounded-2xl border border-white/5 hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 group">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-5 group-hover:bg-brand-accent/20 transition-colors">
+                <a href="https://www.linkedin.com/in/sivaatwork" target="_blank" rel="noopener noreferrer" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
                         <i class="fab fa-linkedin-in text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
                     </div>
                     <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">LinkedIn</span>
                     <span class="text-sm font-light tracking-wide">/in/sivaatwork</span>
                 </a>
 
-                <a href="https://twitter.com/sivaatwork" target="_blank" rel="noopener noreferrer" class="glass-dark p-8 rounded-2xl border border-white/5 hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 group">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-5 group-hover:bg-brand-accent/20 transition-colors">
+                <a href="https://twitter.com/sivaatwork" target="_blank" rel="noopener noreferrer" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
                         <i class="fab fa-twitter text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
                     </div>
                     <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Twitter</span>
                     <span class="text-sm font-light tracking-wide">@sivaatwork</span>
                 </a>
 
-                <a href="https://www.facebook.com/iluchandru" target="_blank" rel="noopener noreferrer" class="glass-dark p-8 rounded-2xl border border-white/5 hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 group">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-5 group-hover:bg-brand-accent/20 transition-colors">
+                <a href="https://www.facebook.com/iluchandru" target="_blank" rel="noopener noreferrer" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
                         <i class="fab fa-facebook-f text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
                     </div>
                     <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Facebook</span>
                     <span class="text-sm font-light tracking-wide">/sivaatwork</span>
                 </a>
 
-                <div class="glass-dark p-8 rounded-2xl border border-white/5 cursor-default group">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-5">
+                <div class="glass-dark contact-card rounded-xl border border-white/5 cursor-default group">
+                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3">
                         <i class="fas fa-map-marker-alt text-xl text-brand-pearl"></i>
                     </div>
                     <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Location</span>
@@ -712,31 +701,30 @@
             </div>
 
             <!-- AI CTA -->
-            <button onclick="openChatModal()" class="inline-flex items-center gap-3 px-10 py-5 bg-brand-pearl text-brand-ink rounded-full text-xs font-semibold uppercase tracking-widest hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
-                <i class="fas fa-comment-dots text-brand-accent text-lg"></i> Interview AI Twin
+            <button type="button" onclick="openChatModal()" class="btn-primary inline-flex items-center gap-2 bg-brand-pearl text-brand-ink rounded-full hover:bg-white transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
+                <i class="fas fa-comment-dots text-brand-accent" aria-hidden="true"></i> Interview AI Twin
             </button>
         </div>
     </section>
 
 <!-- FOOTER -->
   </main>
-    <footer class="bg-black text-brand-pearl/40 py-8 text-center text-[10px] uppercase tracking-widest border-t border-white/5">
+    <footer class="bg-black text-brand-pearl/40 py-5 text-center text-[10px] uppercase tracking-widest border-t border-white/5">
         <p>&copy; 2025 Sivachandar Bagavathiappan. All rights reserved.</p>
     </footer>
 
     <!-- AI DIGITAL TWIN MODAL -->
     <div id="ai-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-brand-ink/90 backdrop-blur-md p-4 transition-opacity duration-400 opacity-0">
-        <div class="bg-brand-pearl w-full max-w-2xl h-[85vh] rounded-2xl flex flex-col shadow-2xl overflow-hidden relative transform transition-all duration-400 scale-95 translate-y-4" id="ai-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            
-            <!-- Header -->
-            <div class="flex justify-between items-center px-8 py-6 bg-white border-b border-black/5">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center">
-                        <i class="fas fa-robot"></i>
+        <div class="bg-brand-pearl w-full max-w-2xl h-[min(85vh,40rem)] rounded-2xl flex flex-col shadow-2xl overflow-hidden relative transform transition-all duration-400 scale-95 translate-y-4" id="ai-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+            <div class="flex justify-between items-center px-5 py-4 bg-white border-b border-black/5">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center text-sm">
+                        <i class="fas fa-robot" aria-hidden="true"></i>
                     </div>
                     <div>
-                        <h3 id="modal-title" class="font-serif font-medium text-xl text-brand-ink">S.B. Digital Twin</h3>
-                        <p class="text-[10px] uppercase tracking-widest text-brand-muted mt-1 font-medium">Interactive AI Persona</p>
+                        <h3 id="modal-title" class="font-serif font-medium text-lg text-brand-ink">S.B. Digital Twin</h3>
+                        <p class="text-[10px] uppercase tracking-widest text-brand-muted font-medium">Interactive AI Persona</p>
                     </div>
                 </div>
                 <button onclick="closeChatModal()" class="text-brand-muted hover:text-brand-ink hover:rotate-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full w-8 h-8 flex items-center justify-center transition-all" aria-label="Close chat modal">
@@ -745,21 +733,21 @@
             </div>
             
             <!-- Chat Body -->
-            <div id="chat-messages" aria-live="polite" class="flex-1 overflow-y-auto p-8 space-y-6 bg-brand-pearl font-light text-[15px]">
+            <div id="chat-messages" aria-live="polite" class="flex-1 overflow-y-auto p-5 space-y-4 bg-brand-pearl font-light text-sm">
                 <div class="flex gap-4">
                     <div class="w-8 h-8 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center flex-shrink-0 text-xs shadow-md">
                         <i class="fas fa-robot"></i>
                     </div>
-                    <div class="bg-white p-5 rounded-2xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] leading-relaxed">
+                    <div class="bg-white p-4 rounded-xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] leading-relaxed">
                         Hello. I am the AI counterpart to Sivachandar Bagavathiappan. I can answer questions about his 25-year career in digital transformation, technical stack, or strategic philosophy. What would you like to know?
                     </div>
                 </div>
             </div>
 
             <!-- Chat Input -->
-            <div class="p-6 bg-white border-t border-black/5">
-                <form id="chat-form" class="flex gap-4 relative">
-                    <input type="text" id="chat-input" class="flex-1 py-4 pl-6 pr-16 bg-brand-pearl rounded-full border border-black/5 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:bg-white transition-all outline-none text-sm font-light placeholder-brand-muted" placeholder="Ask about Kubernetes, budgeting, or FreshDirect..." aria-label="Type your message to the AI" required>
+            <div class="p-4 bg-white border-t border-black/5">
+                <form id="chat-form" class="flex gap-3 relative">
+                    <input type="text" id="chat-input" class="flex-1 py-3 pl-5 pr-14 bg-brand-pearl rounded-full border border-black/5 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:bg-white transition-all outline-none text-sm font-light placeholder-brand-muted" placeholder="Ask about leadership, stack, or experience..." aria-label="Type your message to the AI" required>
                     <button type="submit" class="absolute right-2 top-2 bottom-2 w-10 h-10 bg-brand-ink text-brand-pearl rounded-full flex items-center justify-center hover:bg-brand-accent hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
                         <i class="fas fa-paper-plane text-xs relative -left-0.5" aria-hidden="true"></i>
                     </button>

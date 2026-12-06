@@ -76,7 +76,7 @@
         avatar.innerHTML = isUser ? 'You' : '<i class="fas fa-robot"></i>';
 
         const bubble = document.createElement('div');
-        bubble.className = `p-5 rounded-2xl shadow-sm text-[15px] font-light leading-relaxed max-w-[85%] ${isUser ? 'bg-brand-ink text-white rounded-tr-sm' : 'bg-white border border-black/5 text-brand-ink rounded-tl-sm'}`;
+        bubble.className = `p-4 rounded-xl shadow-sm text-sm font-light leading-relaxed max-w-[85%] ${isUser ? 'bg-brand-ink text-white rounded-tr-sm' : 'bg-white border border-black/5 text-brand-ink rounded-tl-sm'}`;
         setTextWithLineBreaks(bubble, text);
 
         msgDiv.appendChild(avatar);
@@ -97,7 +97,7 @@
         avatar.innerHTML = '<i class="fas fa-robot"></i>';
 
         const bubble = document.createElement('div');
-        bubble.className = 'p-5 rounded-2xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] text-[15px] font-light';
+        bubble.className = 'p-4 rounded-xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] text-sm font-light';
         const span = document.createElement('span');
         span.className = 'text-red-500';
         span.textContent = message;
@@ -121,7 +121,7 @@
             <div class="w-8 h-8 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center flex-shrink-0 text-xs shadow-md">
                 <i class="fas fa-robot"></i>
             </div>
-            <div class="bg-white p-5 rounded-2xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] flex items-center">
+            <div class="bg-white p-4 rounded-xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] flex items-center">
                 <div class="typing-indicator"><span></span><span></span><span></span></div>
             </div>
         `;
