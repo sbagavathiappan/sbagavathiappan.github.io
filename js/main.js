@@ -21,6 +21,34 @@
         };
     }
 
+    function initLogo3d() {
+        const link = document.querySelector('[data-logo-cube]');
+        const cube = link?.querySelector('.logo-cube');
+        if (!link || !cube) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let frame = 0;
+        const tilt = (event) => {
+            const rect = link.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            link.classList.add('is-tilting');
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                cube.style.transform = `rotateX(${(-12 + y * -32).toFixed(2)}deg) rotateY(${(x * 48).toFixed(2)}deg)`;
+            });
+        };
+
+        const resetTilt = () => {
+            link.classList.remove('is-tilting');
+            cube.style.transform = '';
+            cancelAnimationFrame(frame);
+        };
+
+        link.addEventListener('mousemove', tilt);
+        link.addEventListener('mouseleave', resetTilt);
+    }
+
     function initMobileMenu() {
         const menuBtn = document.querySelector('[data-nav-toggle]');
         const navLinks = document.getElementById('nav-links');
@@ -39,6 +67,7 @@
     function init() {
         initScrollReveal();
         initCarousel();
+        initLogo3d();
         initMobileMenu();
     }
 

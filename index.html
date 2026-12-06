@@ -263,8 +263,18 @@
     <nav class="site-nav fixed w-full z-50 glass border-b border-black/5 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
             <div class="flex justify-between items-center h-full">
-                <a href="#home" aria-label="Home" class="flex-shrink-0 font-serif font-medium text-xl tracking-tight" aria-current="page">
-                    SB<span class="text-brand-accent italic">.</span>
+                <a href="#home" data-logo-cube class="logo-3d-link flex-shrink-0" aria-current="page">
+                    <span class="logo-3d-scene" aria-hidden="true">
+                        <span class="logo-cube">
+                            <span class="logo-face logo-face--front">SB</span>
+                            <span class="logo-face logo-face--back"><span class="text-brand-accent italic">.</span></span>
+                            <span class="logo-face logo-face--right">S</span>
+                            <span class="logo-face logo-face--left">B</span>
+                            <span class="logo-face logo-face--top"></span>
+                            <span class="logo-face logo-face--bottom"></span>
+                        </span>
+                    </span>
+                    <span class="sr-only">Home — Sivachandar Bagavathiappan</span>
                 </a>
                 <div id="nav-links" class="hidden md:flex md:items-center md:space-x-8">
                     <a href="#home" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Home</a>
@@ -601,104 +611,93 @@
     </section>
 
     <!-- STRATEGIC FIT EVALUATOR (AI INTEGRATION) -->
-    <section id="evaluate" class="section-block bg-white relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-1/3 h-full bg-brand-pearl/50 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+    <section id="evaluate" class="evaluate-section bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/4 h-full bg-brand-pearl/60 -skew-x-12 translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
 
-        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="text-center section-intro">
-                <h2 class="eyebrow">AI Integration</h2>
-                <h3 class="section-title-lg text-brand-ink">Evaluate Synergy</h3>
+        <div class="evaluate-inner max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
+            <div class="evaluate-head">
+                <p class="eyebrow mb-1">AI Integration</p>
+                <h3 class="evaluate-title">Evaluate Synergy</h3>
+                <p class="evaluate-lede">Paste a role or initiative—the AI twin scores fit against a 25-year track record.</p>
             </div>
 
-            <div class="bg-white card-pad rounded-2xl shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-black/5">
-                <p class="text-sm text-brand-ink/70 mb-4 font-light leading-relaxed text-center">
-                    Paste a role or initiative below. The AI twin analyzes fit against a 25-year track record.
-                </p>
-                <textarea id="jd-input" rows="4" class="w-full p-4 bg-brand-pearl rounded-xl border border-transparent focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:bg-white transition-all outline-none resize-none font-light text-sm mb-4 text-brand-ink placeholder-brand-muted/70" placeholder="E.g., VP Engineering — digital transformation, cloud, global e-commerce..." aria-label="Paste Job Description"></textarea>
+            <div class="evaluate-panel border border-black/5 rounded-xl bg-brand-pearl/40">
+                <div class="evaluate-compose">
+                    <textarea id="jd-input" rows="3" class="evaluate-input" placeholder="VP Engineering — digital transformation, cloud, global e-commerce…" aria-label="Paste job description or initiative"></textarea>
+                    <button id="evaluate-btn" type="button" onclick="evaluateFit()" class="evaluate-submit group">
+                        <i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform" aria-hidden="true"></i>
+                        <span>Generate Brief</span>
+                    </button>
+                </div>
 
-                <button id="evaluate-btn" onclick="evaluateFit()" class="w-full py-3 bg-brand-ink text-white rounded-xl text-xs font-semibold uppercase tracking-widest hover:bg-brand-charcoal hover:shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 flex justify-center items-center gap-2 group">
-                    <i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform"></i> Generate Alignment Brief
-                </button>
-
-                <div id="evaluation-result" class="hidden mt-6 pt-6 border-t border-black/5">
-                    <div class="flex items-center gap-2 mb-4">
-                        <div class="w-8 h-8 rounded-full bg-brand-accent/10 flex justify-center items-center">
-                            <i class="fas fa-robot text-brand-accent"></i>
-                        </div>
-                        <h4 class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Strategic Assessment</h4>
-                    </div>
-                    <div id="evaluation-content" aria-live="polite" class="text-[15px] text-brand-ink/80 font-light leading-relaxed space-y-4">
-                        <!-- Content injected by Gemini -->
-                    </div>
+                <div id="evaluation-result" class="evaluate-result hidden">
+                    <h4 class="evaluate-result-label"><i class="fas fa-robot text-brand-accent" aria-hidden="true"></i> Strategic assessment</h4>
+                    <div id="evaluation-content" aria-live="polite" class="evaluate-result-body"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CONTACT & CALL TO ACTION -->
-    <section id="contact" class="section-block bg-brand-ink text-white relative overflow-hidden">
+    <section id="contact" class="contact-section bg-brand-ink text-white relative overflow-hidden">
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none"></div>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
-            <h2 class="section-title-lg text-white mb-4">Let's Build <span class="italic text-brand-accent">The Future.</span></h2>
-            <p class="text-sm md:text-base text-brand-pearl/70 mb-10 max-w-xl mx-auto font-light leading-relaxed">
-                Strategic leadership, consulting, and digital modernization.
-            </p>
-
-            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-10">
-                <a href="mailto:sivaatwork@gmail.com" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
-                        <i class="fas fa-envelope text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Email</span>
-                    <span class="text-sm font-light tracking-wide">sivaatwork@gmail.com</span>
-                </a>
-
-                <a href="tel:+17187364762" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
-                        <i class="fas fa-phone text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Phone</span>
-                    <span class="text-sm font-light tracking-wide">718.736.4762</span>
-                </a>
-
-                <a href="https://www.linkedin.com/in/sivaatwork" target="_blank" rel="noopener noreferrer" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
-                        <i class="fab fa-linkedin-in text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">LinkedIn</span>
-                    <span class="text-sm font-light tracking-wide">/in/sivaatwork</span>
-                </a>
-
-                <a href="https://twitter.com/sivaatwork" target="_blank" rel="noopener noreferrer" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
-                        <i class="fab fa-twitter text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Twitter</span>
-                    <span class="text-sm font-light tracking-wide">@sivaatwork</span>
-                </a>
-
-                <a href="https://www.facebook.com/iluchandru" target="_blank" rel="noopener noreferrer" class="glass-dark contact-card rounded-xl border border-white/5 hover:border-brand-accent/50 transition-all duration-300 group">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-brand-accent/20 transition-colors">
-                        <i class="fab fa-facebook-f text-xl text-brand-pearl group-hover:text-brand-accent transition-colors"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Facebook</span>
-                    <span class="text-sm font-light tracking-wide">/sivaatwork</span>
-                </a>
-
-                <div class="glass-dark contact-card rounded-xl border border-white/5 cursor-default group">
-                    <div class="w-10 h-10 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-3">
-                        <i class="fas fa-map-marker-alt text-xl text-brand-pearl"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-pearl/50 block mb-1">Location</span>
-                    <span class="text-sm font-light tracking-wide">Plainsboro, NJ</span>
+        <div class="contact-inner max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
+            <div class="contact-head">
+                <div class="contact-head-text">
+                    <p class="eyebrow text-brand-accent mb-1">Contact</p>
+                    <h2 class="contact-title">Let's Build <span class="italic text-brand-accent">The Future.</span></h2>
+                    <p class="contact-lede">Leadership, consulting, and digital modernization.</p>
                 </div>
+                <button type="button" onclick="openChatModal()" class="contact-cta btn-primary inline-flex items-center gap-2 bg-brand-pearl text-brand-ink rounded-full hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink shrink-0">
+                    <i class="fas fa-comment-dots text-brand-accent" aria-hidden="true"></i> AI Twin
+                </button>
             </div>
 
-            <!-- AI CTA -->
-            <button type="button" onclick="openChatModal()" class="btn-primary inline-flex items-center gap-2 bg-brand-pearl text-brand-ink rounded-full hover:bg-white transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
-                <i class="fas fa-comment-dots text-brand-accent" aria-hidden="true"></i> Interview AI Twin
-            </button>
+            <div class="contact-grid">
+                <a href="mailto:sivaatwork@gmail.com" class="contact-link glass-dark group">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+                    <span class="contact-link-body">
+                        <span class="contact-link-label">Email</span>
+                        <span class="contact-link-value">sivaatwork@gmail.com</span>
+                    </span>
+                </a>
+                <a href="tel:+17187364762" class="contact-link glass-dark group">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
+                    <span class="contact-link-body">
+                        <span class="contact-link-label">Phone</span>
+                        <span class="contact-link-value">718.736.4762</span>
+                    </span>
+                </a>
+                <a href="https://www.linkedin.com/in/sivaatwork" target="_blank" rel="noopener noreferrer" class="contact-link glass-dark group">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fab fa-linkedin-in"></i></span>
+                    <span class="contact-link-body">
+                        <span class="contact-link-label">LinkedIn</span>
+                        <span class="contact-link-value">/in/sivaatwork</span>
+                    </span>
+                </a>
+                <a href="https://twitter.com/sivaatwork" target="_blank" rel="noopener noreferrer" class="contact-link glass-dark group">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fab fa-twitter"></i></span>
+                    <span class="contact-link-body">
+                        <span class="contact-link-label">Twitter</span>
+                        <span class="contact-link-value">@sivaatwork</span>
+                    </span>
+                </a>
+                <a href="https://www.facebook.com/iluchandru" target="_blank" rel="noopener noreferrer" class="contact-link glass-dark group">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
+                    <span class="contact-link-body">
+                        <span class="contact-link-label">Facebook</span>
+                        <span class="contact-link-value">/sivaatwork</span>
+                    </span>
+                </a>
+                <div class="contact-link glass-dark contact-link--static" aria-label="Location Plainsboro New Jersey">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                    <span class="contact-link-body">
+                        <span class="contact-link-label">Location</span>
+                        <span class="contact-link-value">Plainsboro, NJ</span>
+                    </span>
+                </div>
+            </div>
         </div>
     </section>
 

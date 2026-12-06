@@ -29,7 +29,7 @@
         }
         blocks.forEach((block) => {
             const p = document.createElement('p');
-            p.className = 'mb-4';
+            p.className = '';
             setTextWithLineBreaks(p, block);
             container.appendChild(p);
         });
@@ -197,7 +197,7 @@
         if (!jdInput || !btn || !resultBox || !resultContent) return;
 
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Analyzing...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Analyzing…</span>';
         btn.classList.add('opacity-75', 'cursor-not-allowed');
 
         resultBox.classList.remove('hidden');
@@ -222,7 +222,7 @@
             resultContent.appendChild(p);
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform"></i> Generate Alignment Brief';
+            btn.innerHTML = '<i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform" aria-hidden="true"></i><span>Generate Brief</span>';
             btn.classList.remove('opacity-75', 'cursor-not-allowed');
         }
     };
