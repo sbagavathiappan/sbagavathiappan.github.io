@@ -58,6 +58,33 @@ Per [maintainer-principles.md](./maintainer-principles.md): propose architecture
 
 Infographics load from `images/info1.png` … `info7.png`. Ensure files exist before release or carousel slides 404.
 
+## Troubleshooting: chat or `/api/chat` errors
+
+Smoke-test the API (bash):
+
+```bash
+curl -s -w "\nHTTP:%{http_code}" -X POST "https://sivachandar-portfolio.pages.dev/api/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"mode":"chat","messages":[{"role":"user","content":"hi"}]}'
+```
+
+On **Windows PowerShell**, inline JSON in `curl -d` often yields `400 Invalid JSON body`. Use a file instead:
+
+```powershell
+Set-Content -Path $env:TEMP\chat.json -Value '{"mode":"chat","messages":[{"role":"user","content":"hi"}]}' -NoNewline
+curl.exe -s -w "`nHTTP:%{http_code}" -X POST "https://sivachandar-portfolio.pages.dev/api/chat" `
+  -H "Content-Type: application/json" -d "@$env:TEMP\chat.json"
+```
+
+| Response `error` | What to do |
+|------------------|------------|
+| `API not configured` | Set `OPENROUTER_API_KEY` in Cloudflare Pages (Production) or in local `.dev.vars`, then redeploy |
+| `AI provider rejected credentials` | Key revoked or typo — create a new OpenRouter key, update the Pages secret, redeploy |
+| `AI provider credits required` | Add credits at [openrouter.ai](https://openrouter.ai) or change model in `functions/_lib/openrouter.js` |
+| `AI provider unavailable` / `unreachable` | Check [OpenRouter status](https://status.openrouter.ai); read **Real-time logs** on the Pages project for `OpenRouter error` lines |
+
+Local loop: `npm run dev`, then POST to `http://localhost:8788/api/chat` with the same JSON body.
+
 ## Related
 
 - [architecture.md](./architecture.md)

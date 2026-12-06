@@ -60,8 +60,10 @@ Server builds the user message from `buildEvaluateUserPrompt()`; response is pla
 |--------|----------------|
 | 400 | Invalid JSON, wrong `mode`, validation failure |
 | 413 | Body larger than 16 KB |
-| 500 | Missing `OPENROUTER_API_KEY` or OpenRouter failure |
-| 502 | Empty model response |
+| 429 | OpenRouter rate limit (`Rate limited; try again shortly`) |
+| 500 | Missing `OPENROUTER_API_KEY` (`API not configured`) |
+| 502 | OpenRouter rejected credentials, bad model, empty completion, or other upstream error |
+| 503 | OpenRouter credits / billing required (`AI provider credits required`) |
 
 ## Validation limits
 

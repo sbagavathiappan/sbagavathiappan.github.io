@@ -1,5 +1,5 @@
 import { SIVA_SYSTEM_PROMPT, buildEvaluateUserPrompt } from '../_lib/prompt.js';
-import { chatCompletion } from '../_lib/openrouter.js';
+import { chatCompletion, upstreamErrorResponse } from '../_lib/openrouter.js';
 import {
     parseJsonBody,
     validateChatPayload,
@@ -57,7 +57,9 @@ export async function onRequestPost(context) {
         }
         return jsonResponse({ content });
     } catch (err) {
-        console.error('Chat API error:', err);
-        return jsonResponse({ error: 'Failed to generate response' }, 500);
+        const { responseStatus, error } = upstreamErrorResponse(err);
+        const logDetail = err && typeof err === 'object' && 'logDetail' in err ? err.logDetail : err;
+        console.error('Chat API error:', logDetail);
+        return jsonResponse({ error }, responseStatus);
     }
 }
