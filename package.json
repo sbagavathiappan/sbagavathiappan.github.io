@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vercel dev",
-    "build": "echo 'No build required for static site'",
-    "start": "npx serve resume"
+    "dev": "wrangler pages dev .",
+    "build": "echo No build required for static site",
+    "start": "npx serve ."
   },
   "devDependencies": {
-    "serve": "^14.2.0"
+    "serve": "^14.2.0",
+    "wrangler": "^3.94.0"
   }
 }
