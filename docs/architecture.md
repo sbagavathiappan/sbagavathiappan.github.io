@@ -42,7 +42,7 @@ flowchart TB
     HTML --> CDN
 ```
 
-GitHub hosts the **source repository**; Cloudflare Pages deploys from Git. Domain **registration** may stay at Namecheap; **DNS** is served by Cloudflare (see [deployment.md](./deployment.md)).
+GitHub hosts the **source repository**. Pushes to **`main`** run [.github/workflows/deploy-cloudflare-pages.yml](../.github/workflows/deploy-cloudflare-pages.yml) to deploy to Cloudflare Pages. Domain **registration** may stay at Namecheap; **DNS** is served by Cloudflare (see [deployment.md](./deployment.md)).
 
 ## Request flow (AI)
 
