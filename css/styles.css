@@ -774,12 +774,55 @@ p:last-child {
     border-bottom: 1px solid var(--border-subtle);
 }
 
-#ai-modal { transition: opacity 0.4s ease; }
-#ai-modal.hidden { display: none; }
-#ai-modal.opacity-0 { opacity: 0; }
-#ai-modal-content { transition: all 0.4s ease; }
-#ai-modal-content.scale-95 { transform: scale(0.95); }
-#ai-modal-content.translate-y-4 { transform: translateY(1rem); }
+/* Centered chat dialog — light scrim so the page stays visible behind */
+#ai-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(10, 10, 10, 0.28);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: opacity 0.4s ease;
+}
+
+#ai-modal.flex {
+    display: flex;
+}
+
+#ai-modal.hidden {
+    display: none;
+}
+
+#ai-modal.opacity-0 {
+    opacity: 0;
+}
+
+#ai-modal-content {
+    width: 100%;
+    max-width: 38rem;
+    height: min(72vh, 34rem);
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--brand-pearl);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.04);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+#ai-modal-content.scale-95 {
+    transform: scale(0.96);
+}
+
+#ai-modal-content.translate-y-4 {
+    transform: scale(0.96) translateY(0.75rem);
+}
 
 .card-pad {
     padding: 1.25rem;
