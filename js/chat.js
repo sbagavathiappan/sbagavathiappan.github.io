@@ -115,6 +115,7 @@
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
         void modal.offsetWidth;
         modal.classList.remove('opacity-0');
@@ -134,6 +135,7 @@
         setTimeout(() => {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            modal.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-open');
         }, 400);
     }
@@ -243,6 +245,12 @@
 
     function initChatActions() {
         document.addEventListener('click', (event) => {
+            const modal = document.getElementById('ai-modal');
+            if (modal && event.target === modal) {
+                closeChatModal();
+                return;
+            }
+
             const trigger = event.target.closest('[data-action]');
             if (!trigger) return;
 
