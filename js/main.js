@@ -12,13 +12,11 @@
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     }
 
-    function initCarousel() {
-        window.scrollCarousel = function(direction) {
-            const carousel = document.getElementById('info-carousel');
-            if (!carousel) return;
-            const scrollAmount = carousel.clientWidth > 800 ? 832 : carousel.clientWidth * 0.85 + 24;
-            carousel.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: 'smooth' });
-        };
+    function scrollCarousel(direction) {
+        const carousel = document.getElementById('info-carousel');
+        if (!carousel) return;
+        const scrollAmount = carousel.clientWidth > 800 ? 832 : carousel.clientWidth * 0.85 + 24;
+        carousel.scrollBy({ left: direction === 'left' ? -scrollAmount : scrollAmount, behavior: 'smooth' });
     }
 
     function initLogo3d() {
@@ -66,11 +64,22 @@
         });
     }
 
+    function initActionDelegation() {
+        document.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-action="carousel"]');
+            if (!trigger) return;
+            const direction = trigger.getAttribute('data-direction');
+            if (direction === 'left' || direction === 'right') {
+                scrollCarousel(direction);
+            }
+        });
+    }
+
     function init() {
         initScrollReveal();
-        initCarousel();
         initLogo3d();
         initMobileMenu();
+        initActionDelegation();
     }
 
     if (document.readyState === 'loading') {

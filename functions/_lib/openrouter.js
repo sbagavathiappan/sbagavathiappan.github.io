@@ -5,6 +5,15 @@ const SITE_URL = 'https://www.sivachandar.com';
 // and returns that slug in the response `model` field. Do not add a paid fallback.
 const FREE_MODEL = 'openrouter/free';
 
+const UPSTREAM_STATUS = {
+    401: { client: 'AI provider rejected credentials', http: 502 },
+    402: { client: 'AI provider credits required', http: 503 },
+    404: { client: 'AI model unavailable', http: 502 },
+    429: { client: 'Rate limited; try again shortly', http: 429 },
+};
+
+const DEFAULT_UPSTREAM = { client: 'AI provider unavailable', http: 502 };
+
 export class UpstreamError extends Error {
     /**
      * @param {number} upstreamStatus HTTP status from OpenRouter
@@ -20,37 +29,12 @@ export class UpstreamError extends Error {
     }
 }
 
-function clientMessageForUpstreamStatus(status) {
-    switch (status) {
-        case 401:
-            return 'AI provider rejected credentials';
-        case 402:
-            return 'AI provider credits required';
-        case 404:
-            return 'AI model unavailable';
-        case 429:
-            return 'Rate limited; try again shortly';
-        default:
-            return 'AI provider unavailable';
-    }
-}
-
-function httpStatusForUpstream(upstreamStatus) {
-    switch (upstreamStatus) {
-        case 429:
-            return 429;
-        case 402:
-            return 503;
-        default:
-            return 502;
-    }
-}
-
 /** @returns {{ responseStatus: number, error: string }} */
 export function upstreamErrorResponse(err) {
     if (err instanceof UpstreamError) {
+        const mapped = UPSTREAM_STATUS[err.upstreamStatus] ?? DEFAULT_UPSTREAM;
         return {
-            responseStatus: httpStatusForUpstream(err.upstreamStatus),
+            responseStatus: mapped.http,
             error: err.clientMessage,
         };
     }
@@ -84,7 +68,7 @@ export async function chatCompletion(apiKey, messages) {
     if (!response.ok) {
         const errorText = await response.text();
         const status = response.status;
-        const clientMessage = clientMessageForUpstreamStatus(status);
+        const mapped = UPSTREAM_STATUS[status] ?? DEFAULT_UPSTREAM;
         let logDetail = `OpenRouter error ${status}: ${errorText.slice(0, 500)}`;
         try {
             const parsed = JSON.parse(errorText);
@@ -99,7 +83,7 @@ export async function chatCompletion(apiKey, messages) {
             // keep logDetail from raw body
         }
         console.error(logDetail);
-        throw new UpstreamError(status, clientMessage, logDetail);
+        throw new UpstreamError(status, mapped.client, logDetail);
     }
 
     let data;
