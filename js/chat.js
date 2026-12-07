@@ -63,7 +63,13 @@
         }, 400);
     };
 
-    function appendMessage(role, text) {
+    function setChatModelStatus(model) {
+        const status = document.getElementById('chat-model-status');
+        if (!status || !model) return;
+        status.textContent = 'Using ' + model;
+    }
+
+    function appendMessage(role, text, model) {
         const chatMessages = document.getElementById('chat-messages');
         if (!chatMessages) return;
 
@@ -78,6 +84,14 @@
         const bubble = document.createElement('div');
         bubble.className = `p-4 rounded-xl shadow-sm text-sm font-light leading-relaxed max-w-[85%] ${isUser ? 'bg-brand-ink text-white rounded-tr-sm' : 'bg-white border border-black/5 text-brand-ink rounded-tl-sm'}`;
         setTextWithLineBreaks(bubble, text);
+
+        if (!isUser && model) {
+            const note = document.createElement('p');
+            note.className = 'mt-3 text-[10px] uppercase tracking-widest text-brand-muted';
+            note.textContent = 'Model in use: ' + model;
+            bubble.appendChild(note);
+            setChatModelStatus(model);
+        }
 
         msgDiv.appendChild(avatar);
         msgDiv.appendChild(bubble);
@@ -141,22 +155,25 @@
         if (!response.ok) {
             throw new Error(data.error || `Request failed (${response.status})`);
         }
-        return data.content;
+        return {
+            content: data.content,
+            model: typeof data.model === 'string' ? data.model : '',
+        };
     }
 
     async function sendMessage(message) {
         conversationHistory.push({ role: 'user', content: message });
 
-        const content = await postChat({
+        const result = await postChat({
             mode: 'chat',
             messages: conversationHistory,
         });
 
-        if (content) {
-            conversationHistory.push({ role: 'assistant', content });
+        if (result.content) {
+            conversationHistory.push({ role: 'assistant', content: result.content });
         }
 
-        return content;
+        return result;
     }
 
     window.handleChatSubmit = async function(e) {
@@ -172,11 +189,11 @@
         const typingId = appendTypingIndicator();
 
         try {
-            const responseText = await sendMessage(message);
+            const { content, model } = await sendMessage(message);
             if (typingId) document.getElementById(typingId)?.remove();
 
-            if (responseText) {
-                appendMessage('assistant', responseText);
+            if (content) {
+                appendMessage('assistant', content, model);
             } else {
                 appendErrorMessage('No response received.');
             }
@@ -208,7 +225,7 @@
         resultContent.appendChild(loader);
 
         try {
-            const content = await postChat({
+            const { content } = await postChat({
                 mode: 'evaluate',
                 jobDescription: jdInput,
             });

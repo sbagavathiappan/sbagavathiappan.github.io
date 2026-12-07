@@ -51,11 +51,11 @@ export async function onRequestPost(context) {
     }
 
     try {
-        const content = await chatCompletion(apiKey, messages);
+        const { content, model } = await chatCompletion(apiKey, messages);
         if (!content) {
             return jsonResponse({ error: 'No content in model response' }, 502);
         }
-        return jsonResponse({ content });
+        return jsonResponse({ content, model });
     } catch (err) {
         const { responseStatus, error } = upstreamErrorResponse(err);
         const logDetail = err && typeof err === 'object' && 'logDetail' in err ? err.logDetail : err;

@@ -44,9 +44,12 @@ Server builds the user message from `buildEvaluateUserPrompt()`; response is pla
 
 ```json
 {
-  "content": "Model-generated text"
+  "content": "Model-generated text",
+  "model": "google/gemma-4-31b-it:free"
 }
 ```
+
+`model` is the free model OpenRouter actually selected for that request. The chat UI shows it on the reply and in the modal header. It can change from one message to the next.
 
 **Error (4xx / 5xx):**
 
@@ -62,7 +65,7 @@ Server builds the user message from `buildEvaluateUserPrompt()`; response is pla
 | 413 | Body larger than 16 KB |
 | 429 | OpenRouter rate limit (`Rate limited; try again shortly`) |
 | 500 | Missing `OPENROUTER_API_KEY` (`API not configured`) |
-| 502 | OpenRouter rejected credentials, bad model, empty completion, or other upstream error |
+| 502 | OpenRouter rejected credentials, unknown model (`AI model unavailable`), empty completion, or other upstream error |
 | 503 | OpenRouter credits / billing required (`AI provider credits required`) |
 
 ## Validation limits
@@ -81,7 +84,7 @@ Adjust limits in one file and document changes here.
 ## Upstream (OpenRouter)
 
 - URL: `https://openrouter.ai/api/v1/chat/completions`
-- Model: set in [functions/_lib/openrouter.js](../functions/_lib/openrouter.js) (currently `openai/gpt-3.5-turbo`)
+- Model: `openrouter/free` in [functions/_lib/openrouter.js](../functions/_lib/openrouter.js). That router selects an available free model at random and reports the slug in the response `model` field. Do not add a paid fallback — OpenRouter will bill it.
 - Headers: `Authorization`, `HTTP-Referer` (`https://www.sivachandar.com`), `X-Title`
 
 ## Client usage

@@ -81,6 +81,7 @@ curl.exe -s -w "`nHTTP:%{http_code}" -X POST "https://sivachandar-portfolio.page
 | `API not configured` | Set `OPENROUTER_API_KEY` in Cloudflare Pages (Production) or in local `.dev.vars`, then redeploy |
 | `AI provider rejected credentials` | Key revoked or typo — create a new OpenRouter key, update the Pages secret, redeploy |
 | `AI provider credits required` | Add credits at [openrouter.ai](https://openrouter.ai) or change model in `functions/_lib/openrouter.js` |
+| `AI model unavailable` | `FREE_MODEL` in `functions/_lib/openrouter.js` should stay `openrouter/free` |
 | `AI provider unavailable` / `unreachable` | Check [OpenRouter status](https://status.openrouter.ai); read **Real-time logs** on the Pages project for `OpenRouter error` lines |
 
 Local loop: `npm run dev`, then POST to `http://localhost:8788/api/chat` with the same JSON body.

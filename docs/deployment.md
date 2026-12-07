@@ -113,7 +113,7 @@ After setting or rotating `OPENROUTER_API_KEY`:
 1. **Name** must be exactly `OPENROUTER_API_KEY` (see [functions/api/chat.js](../functions/api/chat.js)).
 2. **Environment:** Production (the `*.pages.dev` production URL uses Production secrets).
 3. **Redeploy** — push to `main` or re-run the GitHub Actions workflow so bindings refresh.
-4. **OpenRouter dashboard** — confirm the key is active, the account has credits (paid models such as `openai/gpt-3.5-turbo` require balance), and usage shows requests after smoke tests.
+4. **OpenRouter dashboard** — confirm the key is active. Chat uses free models only, so a credit balance is not required. Free-model requests are still rate-limited (20 per minute; 50 per day until the account has purchased at least 10 credits, then 1,000 per day). Usage should show requests after smoke tests.
 5. **Logs** — Workers & Pages → `sivachandar-portfolio` → **Logs** / **Real-time logs**; failed upstream calls log `OpenRouter error <status>: …` (never returned to the browser).
 
 See [development.md](./development.md#troubleshooting-chat-or-apichat-errors) for curl examples and error-message meanings.

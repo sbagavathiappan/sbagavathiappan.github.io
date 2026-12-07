@@ -1,6 +1,9 @@
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const DEFAULT_MODEL = 'openai/gpt-3.5-turbo';
 const SITE_URL = 'https://www.sivachandar.com';
+
+// Free Models Router. OpenRouter picks an available free model per request
+// and returns that slug in the response `model` field. Do not add a paid fallback.
+const FREE_MODEL = 'openrouter/free';
 
 export class UpstreamError extends Error {
     /**
@@ -23,6 +26,8 @@ function clientMessageForUpstreamStatus(status) {
             return 'AI provider rejected credentials';
         case 402:
             return 'AI provider credits required';
+        case 404:
+            return 'AI model unavailable';
         case 429:
             return 'Rate limited; try again shortly';
         default:
@@ -55,7 +60,7 @@ export function upstreamErrorResponse(err) {
     };
 }
 
-export async function chatCompletion(apiKey, messages, model = DEFAULT_MODEL) {
+export async function chatCompletion(apiKey, messages) {
     let response;
     try {
         response = await fetch(OPENROUTER_URL, {
@@ -66,7 +71,10 @@ export async function chatCompletion(apiKey, messages, model = DEFAULT_MODEL) {
                 'HTTP-Referer': SITE_URL,
                 'X-Title': 'Sivachandar Resume',
             },
-            body: JSON.stringify({ model, messages }),
+            body: JSON.stringify({
+                model: FREE_MODEL,
+                messages,
+            }),
         });
     } catch (fetchErr) {
         const detail = fetchErr instanceof Error ? fetchErr.message : String(fetchErr);
@@ -102,5 +110,12 @@ export async function chatCompletion(apiKey, messages, model = DEFAULT_MODEL) {
         throw new UpstreamError(0, 'AI provider unavailable', `OpenRouter invalid JSON: ${detail}`);
     }
 
-    return data.choices?.[0]?.message?.content ?? '';
+    const model = typeof data.model === 'string' ? data.model : '';
+    if (model) {
+        console.log('OpenRouter served model:', model);
+    }
+    return {
+        content: data.choices?.[0]?.message?.content ?? '',
+        model,
+    };
 }
