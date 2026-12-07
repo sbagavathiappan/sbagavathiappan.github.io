@@ -4,6 +4,9 @@
 
     const API_CHAT = '/api/chat';
 
+    const AVATAR_BASE = 'w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs shadow-md';
+    const BUBBLE_BASE = 'p-4 rounded-xl shadow-sm text-sm font-light max-w-[85%]';
+
     /** @type {{ role: 'user' | 'assistant', content: string }[]} */
     let conversationHistory = [];
 
@@ -29,18 +32,89 @@
         }
         blocks.forEach((block) => {
             const p = document.createElement('p');
-            p.className = '';
             setTextWithLineBreaks(p, block);
             container.appendChild(p);
         });
     }
 
-    window.openChatModal = function() {
+    function getChatMessagesEl() {
+        return document.getElementById('chat-messages');
+    }
+
+    function scrollChatToBottom(chatMessages) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function createTypingIndicatorMarkup() {
+        return '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+    }
+
+    function setChatModelStatus(model) {
+        const status = document.getElementById('chat-model-status');
+        if (!status || !model) return;
+        status.textContent = 'Using ' + model;
+    }
+
+    /**
+     * @param {{ variant: 'user' | 'assistant' | 'error' | 'typing', text?: string, model?: string }} options
+     * @returns {string | null} row element id when variant is typing
+     */
+    function appendChatRow(options) {
+        const chatMessages = getChatMessagesEl();
+        if (!chatMessages) return null;
+
+        const { variant, text = '', model } = options;
+        const isUser = variant === 'user';
+
+        const msgDiv = document.createElement('div');
+        if (variant === 'typing') {
+            msgDiv.id = 'typing-' + Date.now();
+        }
+        msgDiv.className = `flex gap-4 ${isUser ? 'flex-row-reverse' : ''}`;
+
+        const avatar = document.createElement('div');
+        avatar.className = `${AVATAR_BASE} ${
+            isUser ? 'bg-brand-accent text-white font-medium' : 'bg-brand-ink text-brand-accent'
+        }`;
+        avatar.innerHTML = isUser ? 'You' : '<i class="fas fa-robot"></i>';
+
+        const bubble = document.createElement('div');
+        if (variant === 'typing') {
+            bubble.className = `${BUBBLE_BASE} bg-white border border-black/5 text-brand-ink rounded-tl-sm flex items-center`;
+            bubble.innerHTML = createTypingIndicatorMarkup();
+        } else if (variant === 'error') {
+            bubble.className = `${BUBBLE_BASE} rounded-tl-sm border border-black/5 text-brand-ink`;
+            const span = document.createElement('span');
+            span.className = 'text-red-500';
+            span.textContent = text;
+            bubble.appendChild(span);
+        } else {
+            bubble.className = `${BUBBLE_BASE} leading-relaxed ${
+                isUser
+                    ? 'bg-brand-ink text-white rounded-tr-sm'
+                    : 'bg-white border border-black/5 text-brand-ink rounded-tl-sm'
+            }`;
+            setTextWithLineBreaks(bubble, text);
+            if (!isUser && model) {
+                setChatModelStatus(model);
+            }
+        }
+
+        msgDiv.appendChild(avatar);
+        msgDiv.appendChild(bubble);
+        chatMessages.appendChild(msgDiv);
+        scrollChatToBottom(chatMessages);
+
+        return variant === 'typing' ? msgDiv.id : null;
+    }
+
+    function openChatModal() {
         const modal = document.getElementById('ai-modal');
         const modalContent = document.getElementById('ai-modal-content');
         if (!modal || !modalContent) return;
 
         modal.classList.remove('hidden');
+        modal.classList.add('flex');
         document.body.classList.add('modal-open');
         void modal.offsetWidth;
         modal.classList.remove('opacity-0');
@@ -48,9 +122,9 @@
 
         const chatInput = document.getElementById('chat-input');
         if (chatInput) chatInput.focus();
-    };
+    }
 
-    window.closeChatModal = function() {
+    function closeChatModal() {
         const modal = document.getElementById('ai-modal');
         const modalContent = document.getElementById('ai-modal-content');
         if (!modal || !modalContent) return;
@@ -59,89 +133,9 @@
         modalContent.classList.add('scale-95', 'translate-y-4');
         setTimeout(() => {
             modal.classList.add('hidden');
+            modal.classList.remove('flex');
             document.body.classList.remove('modal-open');
         }, 400);
-    };
-
-    function setChatModelStatus(model) {
-        const status = document.getElementById('chat-model-status');
-        if (!status || !model) return;
-        status.textContent = 'Using ' + model;
-    }
-
-    function appendMessage(role, text, model) {
-        const chatMessages = document.getElementById('chat-messages');
-        if (!chatMessages) return;
-
-        const isUser = role === 'user';
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `flex gap-4 ${isUser ? 'flex-row-reverse' : ''}`;
-
-        const avatar = document.createElement('div');
-        avatar.className = `w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs shadow-md ${isUser ? 'bg-brand-accent text-white font-medium' : 'bg-brand-ink text-brand-accent'}`;
-        avatar.innerHTML = isUser ? 'You' : '<i class="fas fa-robot"></i>';
-
-        const bubble = document.createElement('div');
-        bubble.className = `p-4 rounded-xl shadow-sm text-sm font-light leading-relaxed max-w-[85%] ${isUser ? 'bg-brand-ink text-white rounded-tr-sm' : 'bg-white border border-black/5 text-brand-ink rounded-tl-sm'}`;
-        setTextWithLineBreaks(bubble, text);
-
-        if (!isUser && model) {
-            const note = document.createElement('p');
-            note.className = 'mt-3 text-[10px] uppercase tracking-widest text-brand-muted';
-            note.textContent = 'Model in use: ' + model;
-            bubble.appendChild(note);
-            setChatModelStatus(model);
-        }
-
-        msgDiv.appendChild(avatar);
-        msgDiv.appendChild(bubble);
-        chatMessages.appendChild(msgDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function appendErrorMessage(message) {
-        const chatMessages = document.getElementById('chat-messages');
-        if (!chatMessages) return;
-
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'flex gap-4';
-
-        const avatar = document.createElement('div');
-        avatar.className = 'w-8 h-8 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center flex-shrink-0 text-xs shadow-md';
-        avatar.innerHTML = '<i class="fas fa-robot"></i>';
-
-        const bubble = document.createElement('div');
-        bubble.className = 'p-4 rounded-xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] text-sm font-light';
-        const span = document.createElement('span');
-        span.className = 'text-red-500';
-        span.textContent = message;
-
-        bubble.appendChild(span);
-        msgDiv.appendChild(avatar);
-        msgDiv.appendChild(bubble);
-        chatMessages.appendChild(msgDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function appendTypingIndicator() {
-        const chatMessages = document.getElementById('chat-messages');
-        if (!chatMessages) return null;
-
-        const id = 'typing-' + Date.now();
-        const msgDiv = document.createElement('div');
-        msgDiv.id = id;
-        msgDiv.className = 'flex gap-4';
-        msgDiv.innerHTML = `
-            <div class="w-8 h-8 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center flex-shrink-0 text-xs shadow-md">
-                <i class="fas fa-robot"></i>
-            </div>
-            <div class="bg-white p-4 rounded-xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] flex items-center">
-                <div class="typing-indicator"><span></span><span></span><span></span></div>
-            </div>
-        `;
-        chatMessages.appendChild(msgDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        return id;
     }
 
     async function postChat(body) {
@@ -176,7 +170,7 @@
         return result;
     }
 
-    window.handleChatSubmit = async function(e) {
+    async function handleChatSubmit(e) {
         e.preventDefault();
         const chatInput = document.getElementById('chat-input');
         if (!chatInput) return;
@@ -184,28 +178,31 @@
         const message = chatInput.value.trim();
         if (!message) return;
 
-        appendMessage('user', message);
+        appendChatRow({ variant: 'user', text: message });
         chatInput.value = '';
-        const typingId = appendTypingIndicator();
+        const typingId = appendChatRow({ variant: 'typing' });
 
         try {
             const { content, model } = await sendMessage(message);
             if (typingId) document.getElementById(typingId)?.remove();
 
             if (content) {
-                appendMessage('assistant', content, model);
+                appendChatRow({ variant: 'assistant', text: content, model });
             } else {
-                appendErrorMessage('No response received.');
+                appendChatRow({ variant: 'error', text: 'No response received.' });
             }
         } catch (error) {
             if (typingId) document.getElementById(typingId)?.remove();
-            appendErrorMessage('Error: ' + (error.message || 'Unknown error'));
+            appendChatRow({
+                variant: 'error',
+                text: 'Error: ' + (error.message || 'Unknown error'),
+            });
             conversationHistory.pop();
             console.error(error);
         }
-    };
+    }
 
-    window.evaluateFit = async function() {
+    async function evaluateFit() {
         const jdInput = document.getElementById('jd-input')?.value.trim();
         const btn = document.getElementById('evaluate-btn');
         const resultBox = document.getElementById('evaluation-result');
@@ -220,8 +217,8 @@
         resultBox.classList.remove('hidden');
         resultContent.textContent = '';
         const loader = document.createElement('div');
-        loader.className = 'typing-indicator my-2';
-        loader.innerHTML = '<span></span><span></span><span></span>';
+        loader.className = 'my-2';
+        loader.innerHTML = createTypingIndicatorMarkup();
         resultContent.appendChild(loader);
 
         try {
@@ -242,12 +239,32 @@
             btn.innerHTML = '<i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform" aria-hidden="true"></i><span>Generate Brief</span>';
             btn.classList.remove('opacity-75', 'cursor-not-allowed');
         }
-    };
+    }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function initChatActions() {
+        document.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-action]');
+            if (!trigger) return;
+
+            const action = trigger.getAttribute('data-action');
+            if (action === 'open-chat') {
+                openChatModal();
+            } else if (action === 'close-chat') {
+                closeChatModal();
+            } else if (action === 'evaluate-fit') {
+                evaluateFit();
+            }
+        });
+
         const chatForm = document.getElementById('chat-form');
         if (chatForm) {
-            chatForm.addEventListener('submit', window.handleChatSubmit);
+            chatForm.addEventListener('submit', handleChatSubmit);
         }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChatActions);
+    } else {
+        initChatActions();
+    }
 })();

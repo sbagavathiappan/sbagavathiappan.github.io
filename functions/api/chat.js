@@ -1,16 +1,23 @@
 import { SIVA_SYSTEM_PROMPT, buildEvaluateUserPrompt } from '../_lib/prompt.js';
 import { chatCompletion, upstreamErrorResponse } from '../_lib/openrouter.js';
-import {
-    parseJsonBody,
-    validateChatPayload,
-    validateEvaluatePayload,
-} from '../_lib/validate.js';
+import { parseJsonBody, validatePayload } from '../_lib/validate.js';
 
 function jsonResponse(data, status = 200) {
     return new Response(JSON.stringify(data), {
         status,
         headers: { 'Content-Type': 'application/json' },
     });
+}
+
+function buildMessages(mode, validated) {
+    const system = { role: 'system', content: SIVA_SYSTEM_PROMPT };
+    if (mode === 'chat') {
+        return [system, ...validated.messages];
+    }
+    return [
+        system,
+        { role: 'user', content: buildEvaluateUserPrompt(validated.jobDescription) },
+    ];
 }
 
 export async function onRequestPost(context) {
@@ -26,29 +33,17 @@ export async function onRequestPost(context) {
     }
 
     const { body } = parsed;
-    let messages;
-
-    if (body.mode === 'chat') {
-        const validated = validateChatPayload(body);
-        if (validated.error) {
-            return jsonResponse({ error: validated.error }, validated.status);
-        }
-        messages = [
-            { role: 'system', content: SIVA_SYSTEM_PROMPT },
-            ...validated.messages,
-        ];
-    } else if (body.mode === 'evaluate') {
-        const validated = validateEvaluatePayload(body);
-        if (validated.error) {
-            return jsonResponse({ error: validated.error }, validated.status);
-        }
-        messages = [
-            { role: 'system', content: SIVA_SYSTEM_PROMPT },
-            { role: 'user', content: buildEvaluateUserPrompt(validated.jobDescription) },
-        ];
-    } else {
+    const mode = body.mode;
+    if (mode !== 'chat' && mode !== 'evaluate') {
         return jsonResponse({ error: 'mode must be "chat" or "evaluate"' }, 400);
     }
+
+    const validated = validatePayload(mode, body);
+    if (validated.error) {
+        return jsonResponse({ error: validated.error }, validated.status);
+    }
+
+    const messages = buildMessages(mode, validated);
 
     try {
         const { content, model } = await chatCompletion(apiKey, messages);

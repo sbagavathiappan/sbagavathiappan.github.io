@@ -17,17 +17,14 @@ export function parseJsonBody(rawBody) {
     return { body };
 }
 
-export function validateChatPayload(body) {
-    if (body.mode !== 'chat') {
-        return { error: 'Invalid mode', status: 400 };
-    }
-    if (!Array.isArray(body.messages) || body.messages.length === 0) {
+function validateChatMessages(messages) {
+    if (!Array.isArray(messages) || messages.length === 0) {
         return { error: 'messages array is required', status: 400 };
     }
-    if (body.messages.length > MAX_MESSAGES) {
+    if (messages.length > MAX_MESSAGES) {
         return { error: 'Too many messages', status: 400 };
     }
-    for (const msg of body.messages) {
+    for (const msg of messages) {
         if (!msg || typeof msg !== 'object') {
             return { error: 'Invalid message entry', status: 400 };
         }
@@ -41,18 +38,26 @@ export function validateChatPayload(body) {
             return { error: 'Message too long', status: 400 };
         }
     }
-    return { messages: body.messages };
+    return { messages };
 }
 
-export function validateEvaluatePayload(body) {
-    if (body.mode !== 'evaluate') {
-        return { error: 'Invalid mode', status: 400 };
-    }
-    if (typeof body.jobDescription !== 'string' || !body.jobDescription.trim()) {
+function validateJobDescription(jobDescription) {
+    if (typeof jobDescription !== 'string' || !jobDescription.trim()) {
         return { error: 'jobDescription is required', status: 400 };
     }
-    if (body.jobDescription.length > MAX_JOB_DESCRIPTION) {
+    if (jobDescription.length > MAX_JOB_DESCRIPTION) {
         return { error: 'Job description too long', status: 400 };
     }
-    return { jobDescription: body.jobDescription.trim() };
+    return { jobDescription: jobDescription.trim() };
+}
+
+/** @param {'chat' | 'evaluate'} mode */
+export function validatePayload(mode, body) {
+    if (mode === 'chat') {
+        return validateChatMessages(body.messages);
+    }
+    if (mode === 'evaluate') {
+        return validateJobDescription(body.jobDescription);
+    }
+    return { error: 'mode must be "chat" or "evaluate"', status: 400 };
 }

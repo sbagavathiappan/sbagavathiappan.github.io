@@ -216,6 +216,9 @@
     }
     </script>
 
+    <!-- Brand tokens: canonical hex values in css/styles.css :root (Tailwind brand-* maps to those vars) -->
+    <link rel="stylesheet" href="css/styles.css">
+
     <!-- LIBRARIES -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -235,13 +238,13 @@
                     },
                     colors: {
                         brand: {
-                            ink: '#0a0a0a',
-                            charcoal: '#1a1a1a', 
-                            pearl: '#faf9f6',
-                            surface: '#ffffff',
-                            accent: '#c2a676',
-                            muted: '#888888',
-                            border: '#e0e0e0'
+                            ink: 'var(--brand-ink)',
+                            charcoal: 'var(--brand-charcoal)',
+                            pearl: 'var(--brand-pearl)',
+                            surface: 'var(--brand-surface)',
+                            accent: 'var(--brand-accent)',
+                            muted: 'var(--brand-muted)',
+                            border: 'var(--brand-border)'
                         }
                     },
                     letterSpacing: {
@@ -252,10 +255,6 @@
             }
         }
   </script>
-
-    
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="font-sans text-brand-ink selection:bg-brand-accent selection:text-white">
 
@@ -269,12 +268,12 @@
                     <span class="sr-only">Home — Sivachandar Bagavathiappan</span>
                 </a>
                 <div id="nav-links" class="hidden md:flex md:items-center md:space-x-8">
-                    <a href="#home" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Home</a>
-                    <a href="#about" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">About</a>
-                    <a href="#experience" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Experience</a>
-                    <a href="#visuals" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Expertise</a>
-                    <a href="#evaluate" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">AI Alignment</a>
-                    <a href="#contact" class="nav-link link-hover text-brand-ink/80 hover:text-brand-ink transition-colors">Contact</a>
+                    <a href="#home" class="nav-link link-hover">Home</a>
+                    <a href="#about" class="nav-link link-hover">About</a>
+                    <a href="#experience" class="nav-link link-hover">Experience</a>
+                    <a href="#visuals" class="nav-link link-hover">Expertise</a>
+                    <a href="#evaluate" class="nav-link link-hover">AI Alignment</a>
+                    <a href="#contact" class="nav-link link-hover">Contact</a>
                 </div>
                 <div class="md:hidden flex items-center">
                     <button type="button" data-nav-toggle class="text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded p-2" aria-label="Toggle menu" aria-expanded="false">
@@ -308,7 +307,7 @@
             <div class="flex flex-col sm:flex-row justify-center items-center btn-row reveal reveal-delay-2">
                 <a href="#experience" class="btn btn--solid">View career milestones</a>
                 <a href="#evaluate" class="btn btn--outline-light">Evaluate role fit</a>
-                <button type="button" onclick="openChatModal()" class="btn btn--outline-light">
+                <button type="button" data-action="open-chat" class="btn btn--outline-light">
                     <i class="fas fa-sparkles text-brand-accent text-xs" aria-hidden="true"></i> AI Twin
                 </button>
             </div>
@@ -454,10 +453,10 @@
                                 <i class="fas fa-layer-group text-brand-accent"></i> Core Focus
                             </h4>
                             <div class="flex flex-wrap gap-2">
-                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">E-Commerce</span>
-                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">Logistics</span>
-                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">Health Care</span>
-                                <span class="tag bg-brand-pearl text-brand-ink font-medium border border-black/5">Financial Services</span>
+                                <span class="tag tag--light">E-Commerce</span>
+                                <span class="tag tag--light">Logistics</span>
+                                <span class="tag tag--light">Health Care</span>
+                                <span class="tag tag--light">Financial Services</span>
                             </div>
                         </div>
 
@@ -466,11 +465,11 @@
                                 <i class="fas fa-microchip text-brand-accent"></i> Tech Ecosystem
                             </h4>
                             <div class="flex flex-wrap gap-2">
-                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Enterprise Arch</span>
-                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Cloud Computing</span>
-                                <span class="tag bg-brand-ink text-white font-medium shadow-md">AI / Predictive Seg</span>
-                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Java / JEE</span>
-                                <span class="tag bg-brand-ink text-white font-medium shadow-md">Modern JS (React)</span>
+                                <span class="tag tag--dark">Enterprise Arch</span>
+                                <span class="tag tag--dark">Cloud Computing</span>
+                                <span class="tag tag--dark">AI / Predictive Seg</span>
+                                <span class="tag tag--dark">Java / JEE</span>
+                                <span class="tag tag--dark">Modern JS (React)</span>
                             </div>
                         </div>
 
@@ -507,10 +506,10 @@
                         <h4 class="section-title text-brand-ink" style="font-size: clamp(1.15rem, 2vw + 0.5rem, 1.5rem);">Strategic overviews</h4>
                     </header>
                     <div class="flex gap-4">
-                        <button type="button" onclick="scrollCarousel('left')" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll left">
+                        <button type="button" data-action="carousel" data-direction="left" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll left">
                             <i class="fas fa-chevron-left text-sm" aria-hidden="true"></i>
                         </button>
-                        <button type="button" onclick="scrollCarousel('right')" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll right">
+                        <button type="button" data-action="carousel" data-direction="right" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll right">
                             <i class="fas fa-chevron-right text-sm" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -603,7 +602,7 @@
             <div class="evaluate-panel surface-panel evaluate-panel--soft">
                 <div class="evaluate-compose">
                     <textarea id="jd-input" rows="3" class="evaluate-input" placeholder="VP Engineering — digital transformation, cloud, global e-commerce…" aria-label="Paste job description or initiative"></textarea>
-                    <button id="evaluate-btn" type="button" onclick="evaluateFit()" class="evaluate-submit group">
+                    <button id="evaluate-btn" type="button" data-action="evaluate-fit" class="evaluate-submit group">
                         <i class="fas fa-magic text-brand-accent group-hover:rotate-12 transition-transform" aria-hidden="true"></i>
                         <span>Generate Brief</span>
                     </button>
@@ -628,7 +627,7 @@
                     <h2 class="contact-title">Let's build <span class="italic text-brand-accent">the future</span></h2>
                     <p class="contact-lede">Leadership, consulting, and digital modernization.</p>
                 </header>
-                <button type="button" onclick="openChatModal()" class="contact-cta btn btn--solid shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
+                <button type="button" data-action="open-chat" class="contact-cta btn btn--solid shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
                     <i class="fas fa-comment-dots text-brand-accent" aria-hidden="true"></i> AI Twin
                 </button>
             </div>
@@ -700,7 +699,7 @@
                         <p id="chat-model-status" class="text-[10px] uppercase tracking-widest text-brand-muted font-medium">Interactive AI Persona</p>
                     </div>
                 </div>
-                <button onclick="closeChatModal()" class="text-brand-muted hover:text-brand-ink hover:rotate-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full w-8 h-8 flex items-center justify-center transition-all" aria-label="Close chat modal">
+                <button type="button" data-action="close-chat" class="text-brand-muted hover:text-brand-ink hover:rotate-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full w-8 h-8 flex items-center justify-center transition-all" aria-label="Close chat modal">
                     <i class="fas fa-times text-xl" aria-hidden="true"></i>
                 </button>
             </div>

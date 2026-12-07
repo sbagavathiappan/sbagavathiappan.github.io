@@ -23,7 +23,7 @@ OPENROUTER_API_KEY=your_key_here
 | Command | Use |
 |---------|-----|
 | `npm run dev` | `wrangler pages dev .` — static site + `/api/chat` (default `http://localhost:8788`) |
-| `npm start` | `npx serve .` — static only; AI endpoints will fail |
+| `npm run start:static` | `npx serve .` — static only; AI endpoints will fail |
 | `npm run build` | No-op placeholder for CI/Pages |
 
 ## Repository layout

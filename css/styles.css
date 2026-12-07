@@ -250,6 +250,14 @@ p:last-child {
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
+    color: rgba(10, 10, 10, 0.8);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+    color: var(--brand-ink);
 }
 
 @media (max-width: 767px) {
@@ -473,14 +481,6 @@ p:last-child {
     transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-.btn-primary {
-    padding: 0.55rem 1rem;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
 .btn--solid {
     background: var(--brand-pearl);
     color: var(--brand-ink);
@@ -499,15 +499,6 @@ p:last-child {
 .btn--outline-light:hover {
     border-color: var(--brand-accent);
     background: rgba(194, 166, 118, 0.12);
-}
-
-.btn--dark {
-    background: var(--brand-ink);
-    color: var(--brand-pearl);
-}
-
-.btn--dark:hover {
-    background: var(--brand-charcoal);
 }
 
 .prose-compact {
@@ -1096,7 +1087,21 @@ a.contact-link:focus-visible .contact-link-icon {
 }
 
 .tag {
+    display: inline-block;
     padding: 0.375rem 0.75rem;
     font-size: 0.6875rem;
+    font-weight: 500;
     border-radius: 9999px;
+}
+
+.tag--light {
+    background: var(--brand-pearl);
+    color: var(--brand-ink);
+    border: 1px solid var(--border-subtle);
+}
+
+.tag--dark {
+    background: var(--brand-ink);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
