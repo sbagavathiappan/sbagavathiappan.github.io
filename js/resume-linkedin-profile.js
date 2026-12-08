@@ -12,7 +12,9 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
     secondaryTitle:
         'Director, Product & Technology — International & Premium Brands, American Eagle Outfitters',
     tagline:
-        'Digital & data transformation · global omni-channel commerce · supply chain · CRM/CDP · multi-cloud platforms',
+        'Product and engineering executive aligning business strategy with platform execution—global omni-channel commerce (web, mobile, POS), international marketplaces, CRM and personalization, PLM, WMS/OMS, 3PL logistics, and modern data platforms on GCP, AWS, and Azure.',
+    expertiseLine:
+        'Twenty-five years delivering digital transformation, cloud-native modernization, and high-availability integration across specialty retail, grocery and on-demand delivery, supply chain, healthcare, and public sector—including $5M+ P&L stewardship, teams of 50+, and award-winning customer experiences.',
     headerHighlights: [
         { value: '25+ Yrs', label: 'Tech leadership' },
         { value: '$5M+', label: 'P&L managed' },
