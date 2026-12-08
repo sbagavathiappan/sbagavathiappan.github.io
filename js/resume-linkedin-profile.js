@@ -1,7 +1,6 @@
 /**
  * Executive resume content aligned with public LinkedIn profile:
  * https://www.linkedin.com/in/sivachandarb/
- * Enriched for PDF output; site DOM data is merged in resume-source.js.
  */
 export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/sivachandarb/';
 
@@ -23,9 +22,7 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
         { value: 'Webby', label: 'UX honoree' },
     ],
     executiveSummary: [
-        'Performance-driven technology executive with 25+ years leading enterprise engineering, product delivery, and multi-year digital transformation across retail, logistics, healthcare, and financial services.',
-        'Translates business vision into scalable platforms—global e-commerce, POS, CRM, WMS/OMS, and analytics—while building high-trust customer partnerships and disciplined P&L execution.',
-        'Track record modernizing legacy landscapes (FreshDirect, American Eagle) with cloud-native architecture, actionable BI, and teams up to 50+ professionals and $5M annual budgets.',
+        'Technology executive with 25+ years leading product engineering, platform modernization, and global digital programs across retail, grocery, logistics, healthcare, and financial services. Known for translating CEO-level growth agendas into dependable omni-channel platforms—international e-commerce, POS, CRM/CDP, supply chain, and analytics—while mentoring teams of 50+ and stewarding multi-million-dollar P&L.',
     ],
     competencyColumns: [
         {
@@ -63,11 +60,11 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
             location: 'New York City Metro',
             dates: 'Jul 2024 – Present',
             bullets: [
-                'Own international customer & associate technology strategy—web, mobile, POS, CRM, PLM, WMS, and OMS—aligned to AEO global growth across American Eagle, Aerie, OFFL/NE, Todd Snyder, and Unsubscribed.',
-                'Integrate localized commerce experiences on Shopify, custom ATG, and Bloomreach; drive consistent engagement across global touchpoints.',
-                'Scale supply-chain operations via BambooRose PLM, Sterling OMS, Manhattan WMS, Anaplan planning, and 3PL integrations (DHL, Maersk).',
-                'Advance data engineering with BigQuery, Airflow, and DataFusion; enable executive decisions through Tableau and MetricsInsights.',
-                'Deliver partner and marketplace capabilities on GCP microservices with security, reliability, and international compliance.',
+                'Own international customer and associate technology—web, mobile, POS, CRM, PLM, WMS, and OMS—for American Eagle, Aerie, OFFL/NE, Todd Snyder, and Unsubscribed across NA, EMEA, and APAC.',
+                'Deliver localized omni-channel experiences on Shopify, custom ATG, and Bloomreach with personalization, loyalty, and market-specific regulatory controls.',
+                'Modernize global supply chain with BambooRose PLM, Sterling OMS, Manhattan WMS, Anaplan planning, and 3PL integrations (DHL, Maersk) to improve in-stock and fulfillment SLAs.',
+                'Stand up GCP data engineering (BigQuery, Airflow, DataFusion) and executive dashboards (Tableau, MetricsInsights) for merchandising, operations, and finance decisions.',
+                'Launch partner and marketplace APIs on secure microservices; synchronize planning, inventory, and customer profiles across brands and regions.',
             ],
         },
         {
@@ -76,21 +73,23 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
             location: 'Bronx, NY',
             dates: 'Jan 2016 – Jul 2024',
             bullets: [
-                'Led digital modernization across e-commerce, logistics, and back-office (CMS/PIM/CRM)—Next.js, React, React Native, Kubernetes, MongoDB, Redis, and edge delivery.',
-                'Launched on-demand 2-hour delivery (#Foodkick #Express) and flagship 700K sq ft DC with Manhattan WMS and Honeywell WES—doubling capacity.',
-                'Scaled online grocery delivery 43% via unified customer experience, loyalty, personalization, and customer data platform initiatives.',
-                'Reduced operating cost through open-source stack migration while improving release quality, observability, and PCI-compliant operations.',
+                'Led e-commerce, logistics, and back-office engineering (CMS/PIM/CRM/WMS); modernized to cloud-native Next.js, React, React Native, Kubernetes, MongoDB, Redis, and global CDN delivery.',
+                'Launched on-demand 2-hour delivery (Foodkick Express) and 700K sq ft Bronx flagship DC with Manhattan WMS and Honeywell WES—doubling throughput and pick accuracy.',
+                'Achieved 43% online delivery growth via unified CX, loyalty, CDP-driven personalization, and analytics-led merchandising and promo optimization.',
+                'Reduced operating expense through open-source migration, CI/CD automation, observability, and PCI DSS payment, fraud, and security hardening.',
+                'Aligned product roadmaps with marketing, operations, and finance; scaled Genesys, Twilio, and fleet/telematics integrations for high-volume peak seasons.',
             ],
         },
         {
-            title: 'Manager & Lead Developer — Application Development (earlier tenure)',
+            title: 'Manager & Lead Developer — Application Development',
             org: 'FreshDirect LLC',
             location: 'New York Metro',
             dates: 'Jan 2007 – Jan 2016',
             bullets: [
-                'Progressed from Lead Developer to Manager; grew engineering team from 3 to 25+ and managed ~$5M annual budget with 20% YOY headcount growth.',
-                'Delivered Roadnet-based logistics engine, custom pick-cart systems, early iOS commerce, and multi-plant / zone-pricing programs.',
-                'Earned Webby Official Honoree (Best User Experience & Shopping) and Supermarket News Best Online Experience accolades.',
+                'Advanced from Lead Developer to Manager; grew team from 3 to 25+ engineers and managed ~$5M annual budget with ~20% YOY headcount growth.',
+                'Built Roadnet logistics routing, custom pick-cart fulfillment, iOS commerce, multi-plant expansion, zone pricing, and promotion engine programs.',
+                'Institutionalized Agile SDLC, QA release gates, 24×7 support SLAs, CDN, load testing, and sales-tax/fraud processing for high-volume grocery peaks.',
+                'Recognized with Webby Official Honoree (UX & Shopping) and Supermarket News Best Online Experience; delivered Oracle/WebLogic and PCI compliance upgrades.',
             ],
         },
         {
@@ -99,8 +98,9 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
             location: 'US · UAE',
             dates: 'Jan 2005 – Jan 2007',
             bullets: [
-                'Delivered NY State Dept. of Health Outbreak Management & Countermeasure systems in under six months with HA deployment planning.',
-                'Led Chameleon cargo platform performance tuning and Veritas/WebLogic clustering for DNata, Emirates SkyCargo, and NAS Kuwait.',
+                'Architected NY State Dept. of Health Outbreak Management and Countermeasure Response systems delivered in under six months with HA deployment playbooks.',
+                'Tuned Chameleon cargo platforms for DNata and Emirates SkyCargo; implemented WebLogic clusters and Veritas failover cutting planned downtime.',
+                'Authored integration requirements, technical architectures, and survey/form frameworks (GWT/DOJO) for enterprise data collection at state scale.',
             ],
         },
         {
@@ -109,8 +109,8 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
             location: 'Chennai, India',
             dates: 'Jan 2002 – Jan 2005',
             bullets: [
-                'Led international delivery for Deloitte & Touche Tax Technologies, Waste Management, and Wyndham—architecture, design authority, and client negotiation.',
-                'Delivered enterprise Java/J2EE solutions across SAP NetWeaver, Oracle, and XML integration stacks.',
+                'Led offshore teams delivering Java/J2EE solutions for Deloitte Tax Technologies, Waste Management, and Wyndham—design authority and client negotiations.',
+                'Modernized corporate tax UI and integration layers using SAP NetWeaver, Oracle, XML, Struts, and Maven-based build and release tooling.',
             ],
         },
     ],
