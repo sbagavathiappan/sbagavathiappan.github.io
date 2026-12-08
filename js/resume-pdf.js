@@ -7,11 +7,22 @@ const CONTENT_W = PAGE_W - MARGIN * 2;
 const TEXT_X = CONTENT_X;
 const TEXT_W = CONTENT_W;
 const TEXT_RIGHT = TEXT_X + TEXT_W;
+const BODY_TEXT_X = CONTENT_X;
+const BODY_TEXT_W = CONTENT_W;
+const PANEL_ACCENT_W = 0.045;
+const INSET_L = 0.14;
+const INSET_R = 0.08;
+const PANEL_TEXT_X = CONTENT_X + INSET_L;
+const PANEL_TEXT_W = CONTENT_W - INSET_L - INSET_R;
 const BULLET_INDENT = 0.13;
 const CHROME_H = 0.12;
+const BODY_TOP_P1 = CHROME_H + 0.14;
+const BODY_TOP_CONT = BODY_TOP_P1;
 const FOOTER_Y = PAGE_H - 0.4;
-const BODY_BOTTOM = FOOTER_Y - 0.18;
-const BODY_TOP_CONT = CHROME_H + 0.2;
+const BODY_BOTTOM = FOOTER_Y - 0.2;
+const SECTION_GAP = 0.08;
+const PANEL_PAD_Y = 0.11;
+const BANNER_COL_GAP = 0.1;
 
 const COLORS = {
     navy: [19, 32, 72],
@@ -28,7 +39,6 @@ const COLORS = {
 
 const LEFT_COL_W = CONTENT_W * 0.52;
 const RIGHT_COL_W = CONTENT_W * 0.44;
-const GUTTER = CONTENT_W - LEFT_COL_W - RIGHT_COL_W;
 const CONTACT_LABEL_W = 0.56;
 const CONTACT_PAD = 0.12;
 
@@ -69,13 +79,14 @@ function drawPageChrome(doc, pageNum) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7.5);
         doc.setTextColor(255, 255, 255);
-        doc.text('Sivachandar Bagavathiappan', TEXT_X, 0.078);
+        doc.text('Sivachandar Bagavathiappan', BODY_TEXT_X, 0.078);
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(6.75);
-        doc.setTextColor(...COLORS.accentLight);
-        doc.text('Senior Technology Executive', TEXT_X + 2.45, 0.078);
         doc.setFontSize(7);
-        doc.text('Resume', TEXT_RIGHT, 0.078, { align: 'right' });
+        doc.setTextColor(255, 255, 255);
+        doc.text('Resume', TEXT_RIGHT, 0.075, { align: 'right' });
+        doc.setFontSize(6.65);
+        doc.setTextColor(...COLORS.accentLight);
+        doc.text('Senior Technology Executive', TEXT_RIGHT, 0.102, { align: 'right' });
     }
 }
 
@@ -101,7 +112,7 @@ function drawTintedPanel(doc, x, y, w, h) {
     doc.setFillColor(...COLORS.pearl);
     doc.rect(x, y, w, h, 'F');
     doc.setFillColor(...COLORS.accent);
-    doc.rect(x, y, 0.045, h, 'F');
+    doc.rect(x, y, PANEL_ACCENT_W, h, 'F');
     doc.setDrawColor(...COLORS.accentLight);
     doc.setLineWidth(0.01);
     doc.rect(x, y, w, h, 'S');
@@ -136,12 +147,23 @@ function measureTextBlockHeight(doc, text, width, fontSize, lineHeight) {
 }
 
 /** @param {import('jspdf').jsPDF} doc */
+function measureColumnBlock(doc, col, colW) {
+    const itemW = colW - 0.12;
+    let h = 0.24;
+    doc.setFontSize(7.45);
+    col.items.forEach((item) => {
+        h += doc.splitTextToSize(item, itemW).length * 0.108 + 0.02;
+    });
+    return h;
+}
+
+/** @param {import('jspdf').jsPDF} doc */
 function drawExecutiveBanner(doc, data) {
-    const top = MARGIN;
-    const leftX = TEXT_X;
-    const leftTextW = LEFT_COL_W - 0.04;
-    const rightX = CONTENT_X + LEFT_COL_W + GUTTER;
+    const top = BODY_TOP_P1;
+    const leftX = PANEL_TEXT_X;
+    const leftTextW = CONTENT_X + LEFT_COL_W - leftX - BANNER_COL_GAP;
     const panelW = RIGHT_COL_W;
+    const panelX = TEXT_RIGHT - panelW;
 
     const leftBlockH =
         0.22 +
@@ -169,7 +191,6 @@ function drawExecutiveBanner(doc, data) {
 
     drawTintedPanel(doc, CONTENT_X, top, CONTENT_W, bannerH);
 
-    const panelX = rightX;
     doc.setFillColor(255, 255, 255);
     doc.rect(panelX, panelTop, panelW, panelInnerH, 'F');
     doc.setDrawColor(...COLORS.rule);
@@ -244,67 +265,60 @@ function drawExecutiveBanner(doc, data) {
         doc.text(labelLines[0] ?? '', cx, stripY + 0.24, { align: 'center' });
     });
 
-    return stripY + stripH + 0.11;
+    return stripY + stripH + SECTION_GAP + 0.03;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
 function drawExecutiveSummary(doc, text, y) {
     y = sectionTitle(doc, 'Executive Summary', y);
-    const padX = 0.14;
-    const padY = 0.11;
+    const lineH = 0.121;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.6);
-    const lines = doc.splitTextToSize(text, TEXT_W - padX * 2);
-    const blockH = lines.length * 0.121 + padY * 2;
-    drawTintedPanel(doc, TEXT_X, y, TEXT_W, blockH);
+    const lines = doc.splitTextToSize(text, PANEL_TEXT_W);
+    const blockH = lines.length * lineH + PANEL_PAD_Y * 2;
+    drawTintedPanel(doc, CONTENT_X, y, CONTENT_W, blockH);
     doc.setTextColor(...COLORS.body);
-    let ty = y + padY + 0.02;
+    let ty = y + PANEL_PAD_Y + 0.02;
     lines.forEach((line) => {
-        doc.text(line, TEXT_X + padX, ty);
-        ty += 0.121;
+        doc.text(line, PANEL_TEXT_X, ty);
+        ty += lineH;
     });
-    return y + blockH + 0.08;
+    return y + blockH + SECTION_GAP;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
 function drawCompetencies(doc, columns, y) {
     y = sectionTitle(doc, 'Core Competencies', y);
-    const pad = 0.12;
-    const colW = (TEXT_W - pad * 2) / columns.length;
-    const startY = y + 0.04;
+    const colW = PANEL_TEXT_W / columns.length;
+    const itemW = colW - 0.12;
+    const panelY = y;
+    const startY = panelY + PANEL_PAD_Y;
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.45);
-    let estH = 0.08;
-    columns.forEach((col) => {
-        estH += 0.14;
-        col.items.forEach((item) => {
-            estH += doc.splitTextToSize(item, colW - 0.12).length * 0.108 + 0.02;
-        });
-    });
-    const panelY = startY - 0.04;
-    drawTintedPanel(doc, TEXT_X, panelY, TEXT_W, estH + 0.14);
+    const colContentH = Math.max(...columns.map((col) => measureColumnBlock(doc, col, colW)));
+    drawTintedPanel(doc, CONTENT_X, panelY, CONTENT_W, colContentH + PANEL_PAD_Y * 2);
 
     const colBottoms = [];
     columns.forEach((col, index) => {
-        const x = TEXT_X + pad + index * colW;
+        const colX = PANEL_TEXT_X + index * colW;
         let cy = startY;
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7.65);
         doc.setTextColor(...COLORS.navy);
-        doc.text(col.title.toUpperCase(), x, cy);
+        doc.text(col.title.toUpperCase(), colX, cy);
         cy += 0.12;
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.45);
         doc.setTextColor(...COLORS.body);
         col.items.forEach((item) => {
-            const lines = doc.splitTextToSize(item, colW - 0.12);
+            const lines = doc.splitTextToSize(item, itemW);
             lines.forEach((line, li) => {
                 if (li === 0) {
                     doc.setFillColor(...COLORS.accent);
-                    doc.circle(x + 0.02, cy - 0.024, 0.012, 'F');
+                    doc.circle(colX + 0.02, cy - 0.024, 0.012, 'F');
                 }
-                doc.text(line, x + 0.1, cy);
+                doc.text(line, colX + 0.1, cy);
                 cy += 0.108;
             });
             cy += 0.02;
@@ -312,12 +326,13 @@ function drawCompetencies(doc, columns, y) {
         colBottoms.push(cy);
     });
 
-    return Math.max(...colBottoms) + 0.1;
+    return Math.max(...colBottoms) + SECTION_GAP + 0.02;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
 function drawRoleMeta(doc, role, y) {
     const dateW = 1.28;
+    const metaLineH = 0.102;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.25);
     doc.setTextColor(...COLORS.accent);
@@ -327,9 +342,11 @@ function drawRoleMeta(doc, role, y) {
     doc.setFontSize(7.4);
     doc.setTextColor(...COLORS.muted);
     const meta = `${role.org}  ·  ${role.location}`;
-    const metaLines = doc.splitTextToSize(meta, TEXT_W - dateW - 0.08);
-    doc.text(metaLines[0] ?? meta, TEXT_X, y);
-    return y + 0.115;
+    const metaLines = doc.splitTextToSize(meta, BODY_TEXT_W - dateW - 0.08);
+    metaLines.forEach((line, index) => {
+        doc.text(line, BODY_TEXT_X, y + index * metaLineH);
+    });
+    return y + metaLineH * metaLines.length + 0.02;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
@@ -427,10 +444,8 @@ function startContinuationPage(doc) {
     return BODY_TOP_CONT;
 }
 
-export async function buildExecutiveResumePdf(data) {
-    const { jsPDF } = await import('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/+esm');
-    const doc = new jsPDF({ unit: 'in', format: 'letter', compress: true });
-
+/** @param {import('jspdf').jsPDF} doc */
+export function renderExecutiveResume(doc, data) {
     const summaryText =
         data.executiveSummary.length === 1
             ? data.executiveSummary[0]
@@ -504,7 +519,12 @@ export async function buildExecutiveResumePdf(data) {
         doc.setPage(p);
         drawFooterDynamic(doc, p, totalPages);
     }
+}
 
+export async function buildExecutiveResumePdf(data) {
+    const { jsPDF } = await import('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/+esm');
+    const doc = new jsPDF({ unit: 'in', format: 'letter', compress: true });
+    renderExecutiveResume(doc, data);
     return doc.output('arraybuffer');
 }
 
