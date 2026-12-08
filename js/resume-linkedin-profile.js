@@ -8,8 +8,18 @@ export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/sivachandarb/';
 export const LINKEDIN_EXECUTIVE_PROFILE = {
     headline:
         'Director, Product & Technology — International & Premium Brands | Digital Transformation | Global E-Commerce',
+    primaryTitle: 'Senior Technology Executive',
+    secondaryTitle:
+        'Director, Product & Technology — International & Premium Brands, American Eagle Outfitters',
     tagline:
-        'Technology strategy · innovation · omni-channel retail · supply chain · data platforms · multi-cloud',
+        'Digital & data transformation · global omni-channel commerce · supply chain · CRM/CDP · multi-cloud platforms',
+    headerHighlights: [
+        { value: '25+ Yrs', label: 'Technology leadership' },
+        { value: '$5M+', label: 'Annual P&L managed' },
+        { value: '50+', label: 'Engineers & leaders led' },
+        { value: '43%', label: 'Online delivery growth' },
+        { value: 'Webby', label: 'Official UX honoree' },
+    ],
     executiveSummary: [
         'Performance-driven technology executive with 25+ years leading enterprise engineering, product delivery, and multi-year digital transformation across retail, logistics, healthcare, and financial services.',
         'Translates business vision into scalable platforms—global e-commerce, POS, CRM, WMS/OMS, and analytics—while building high-trust customer partnerships and disciplined P&L execution.',

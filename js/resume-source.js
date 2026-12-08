@@ -42,7 +42,10 @@ export function collectResumeData() {
     return {
         name: person?.name ?? 'Sivachandar Bagavathiappan',
         title: LINKEDIN_EXECUTIVE_PROFILE.headline,
+        primaryTitle: LINKEDIN_EXECUTIVE_PROFILE.primaryTitle,
+        secondaryTitle: LINKEDIN_EXECUTIVE_PROFILE.secondaryTitle,
         tagline: LINKEDIN_EXECUTIVE_PROFILE.tagline,
+        headerHighlights: LINKEDIN_EXECUTIVE_PROFILE.headerHighlights,
         contact: {
             email: emailFromDom,
             phone: phoneFromDom ?? person?.contactPoint?.telephone ?? '',
