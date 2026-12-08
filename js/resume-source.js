@@ -1,3 +1,5 @@
+import { LINKEDIN_EXECUTIVE_PROFILE, LINKEDIN_PROFILE_URL } from './resume-linkedin-profile.js';
+
 /** @returns {object | null} */
 function readJsonLdGraph() {
     const script = document.querySelector('script[type="application/ld+json"]');
@@ -18,64 +20,42 @@ function stripHtmlText(text) {
     return text.replace(/\s+/g, ' ').trim();
 }
 
-/** Builds resume payload from live portfolio markup and structured data. */
+/** Prefer LinkedIn-enriched copy; overlay live site contact fields. */
 export function collectResumeData() {
     const graph = readJsonLdGraph();
     const person = graph ? graphNode(graph, '#person') : null;
     const outcomesList = graph ? graphNode(graph, '#key-outcomes') : null;
 
-    const milestones = [...document.querySelectorAll('.milestone-card')].map((card) => ({
-        dates: card.querySelector('.milestone-dates')?.textContent?.trim() ?? '',
-        title: card.querySelector('.milestone-title')?.textContent?.trim() ?? '',
-        org: card.querySelector('.milestone-org')?.textContent?.trim() ?? '',
-        bullets: [...card.querySelectorAll('.milestone-points li')].map((li) =>
-            stripHtmlText(li.textContent ?? '')
-        ),
-    }));
-
-    const summaryParts = [
-        document.querySelector('.hero-lede')?.textContent?.trim(),
-        ...[...document.querySelectorAll('#about-detail p')].map((p) => p.textContent?.trim()),
-    ].filter(Boolean);
-
-    const competencyTags = [...document.querySelectorAll('#visuals .tag')].map((el) =>
-        el.textContent?.trim()
-    ).filter(Boolean);
-
-    const deliveryItems = [...document.querySelectorAll('#visuals .grid.grid-cols-2 > div')].map((el) =>
-        stripHtmlText(el.textContent ?? '')
-    ).filter(Boolean);
-
-    const education = [...document.querySelectorAll('#resume-education li')].map((li) =>
-        stripHtmlText(li.textContent ?? '')
-    );
-
-    const achievements = (outcomesList?.itemListElement ?? []).map((item) => item.name).filter(Boolean);
-
     const phoneFromDom = document.querySelector('a[href^="tel:"] .contact-link-value')?.textContent?.trim();
-    const contact = {
-        email: person?.contactPoint?.email ?? document.querySelector('a[href^="mailto:"]')?.textContent?.trim() ?? '',
-        phone: phoneFromDom ?? person?.contactPoint?.telephone ?? '',
-        linkedIn: person?.sameAs?.find((url) => url.includes('linkedin.com')) ?? 'https://www.linkedin.com/in/sivaatwork',
-        website: person?.url ?? 'https://www.sivachandar.com/',
-        location: [
-            person?.address?.addressLocality,
-            person?.address?.addressRegion,
-        ].filter(Boolean).join(', ') || 'Plainsboro, NJ',
-    };
+    const emailFromDom =
+        document.querySelector('a[href^="mailto:"] .contact-link-value')?.textContent?.trim() ??
+        person?.contactPoint?.email ??
+        '';
 
-    const knowsAbout = person?.knowsAbout ?? [];
+    const domAchievements = (outcomesList?.itemListElement ?? []).map((item) => item.name).filter(Boolean);
+    const achievements = [...new Set([...LINKEDIN_EXECUTIVE_PROFILE.achievements, ...domAchievements])].slice(0, 6);
+
+    const location =
+        [person?.address?.addressLocality, person?.address?.addressRegion].filter(Boolean).join(', ') ||
+        'Plainsboro, NJ';
 
     return {
         name: person?.name ?? 'Sivachandar Bagavathiappan',
-        title: document.querySelector('#home .eyebrow')?.textContent?.trim() ?? 'Senior Technology Executive',
-        contact,
-        summaryParts,
-        competencyTags,
-        deliveryItems,
-        milestones,
+        title: LINKEDIN_EXECUTIVE_PROFILE.headline,
+        tagline: LINKEDIN_EXECUTIVE_PROFILE.tagline,
+        contact: {
+            email: emailFromDom,
+            phone: phoneFromDom ?? person?.contactPoint?.telephone ?? '',
+            linkedIn: LINKEDIN_PROFILE_URL,
+            website: person?.url ?? 'https://www.sivachandar.com/',
+            location,
+        },
+        executiveSummary: LINKEDIN_EXECUTIVE_PROFILE.executiveSummary,
+        competencyColumns: LINKEDIN_EXECUTIVE_PROFILE.competencyColumns,
+        roles: LINKEDIN_EXECUTIVE_PROFILE.roles,
         achievements,
-        education,
-        knowsAbout,
+        education: LINKEDIN_EXECUTIVE_PROFILE.education,
+        certifications: LINKEDIN_EXECUTIVE_PROFILE.certifications,
+        technologyFootprint: LINKEDIN_EXECUTIVE_PROFILE.technologyFootprint,
     };
 }
