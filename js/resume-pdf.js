@@ -1,8 +1,9 @@
-const FILE_NAME = 'Sivachandar_Bagavathiappan_Executive_Resume.pdf';
+const FILE_NAME = 'Sivachandar_Bagavathiappan_Resume.pdf';
 const MARGIN = 0.55;
 const PAGE_W = 8.5;
 const PAGE_H = 11;
 const CONTENT_W = PAGE_W - MARGIN * 2;
+const CHROME_H = 0.11;
 const FOOTER_Y = PAGE_H - 0.42;
 const BODY_BOTTOM = FOOTER_Y - 0.28;
 
@@ -17,6 +18,10 @@ const COLORS = {
     rule: [218, 218, 218],
 };
 
+const LEFT_COL_W = CONTENT_W * 0.53;
+const RIGHT_COL_W = CONTENT_W * 0.43;
+const GUTTER = CONTENT_W - LEFT_COL_W - RIGHT_COL_W;
+
 /** @param {import('jspdf').jsPDF} doc */
 function wrapText(doc, text, x, y, maxWidth, lineHeight) {
     const lines = doc.splitTextToSize(text, maxWidth);
@@ -30,18 +35,19 @@ function wrapText(doc, text, x, y, maxWidth, lineHeight) {
 /** @param {import('jspdf').jsPDF} doc */
 function drawPageChrome(doc, pageNum) {
     doc.setFillColor(...COLORS.navy);
-    doc.rect(0, 0, PAGE_W, 0.09, 'F');
+    doc.rect(0, 0, PAGE_W, CHROME_H - 0.02, 'F');
     doc.setFillColor(...COLORS.accent);
-    doc.rect(0, 0.09, PAGE_W, 0.018, 'F');
+    doc.rect(0, CHROME_H - 0.02, PAGE_W, 0.02, 'F');
+
     if (pageNum === 2) {
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLORS.slate);
-        doc.text('Sivachandar Bagavathiappan', MARGIN, MARGIN - 0.06);
-        doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
-        doc.setTextColor(...COLORS.muted);
-        doc.text('Executive Resume — Page 2', PAGE_W - MARGIN, MARGIN - 0.06, { align: 'right' });
+        doc.setTextColor(255, 255, 255);
+        doc.text('Sivachandar Bagavathiappan', MARGIN, 0.075);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7);
+        doc.setTextColor(...COLORS.accentLight);
+        doc.text('Executive Resume', PAGE_W - MARGIN, 0.075, { align: 'right' });
     }
 }
 
@@ -65,134 +71,143 @@ function sectionTitle(doc, label, y) {
     doc.text(label.toUpperCase(), MARGIN, y);
     doc.setDrawColor(...COLORS.accent);
     doc.setLineWidth(0.03);
-    doc.line(MARGIN, y + 0.055, MARGIN + 1.35, y + 0.055);
+    doc.line(MARGIN, y + 0.055, MARGIN + 1.25, y + 0.055);
     doc.setDrawColor(...COLORS.rule);
     doc.setLineWidth(0.01);
-    doc.line(MARGIN + 1.38, y + 0.055, PAGE_W - MARGIN, y + 0.055);
-    return y + 0.26;
+    doc.line(MARGIN + 1.28, y + 0.055, PAGE_W - MARGIN, y + 0.055);
+    return y + 0.24;
+}
+
+/**
+ * One contact line inside the right panel; fixed row height prevents overlap.
+ * @param {import('jspdf').jsPDF} doc
+ */
+function drawContactLine(doc, label, value, x, y, width, url) {
+    const rowH = 0.155;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(6.25);
+    doc.setTextColor(...COLORS.muted);
+    doc.text(`${label}:`, x, y);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.35);
+    doc.setTextColor(...COLORS.body);
+    const valueX = x + 0.62;
+    const valueW = width - (valueX - x);
+    const lines = doc.splitTextToSize(value, Math.max(valueW, 0.5));
+    const display = lines[0] ?? '';
+    if (url) {
+        doc.textWithLink(display, valueX, y, { url });
+    } else {
+        doc.text(display, valueX, y);
+    }
+    return y + rowH;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
-function drawContactRow(doc, label, value, x, y, width, url) {
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.75);
-    doc.setTextColor(...COLORS.muted);
-    doc.text(label.toUpperCase(), x, y);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.25);
-    doc.setTextColor(...COLORS.body);
-    const valueY = y + 0.11;
-    const lines = doc.splitTextToSize(value, width - 0.04);
-    if (url && lines.length === 1) {
-        doc.textWithLink(lines[0], x, valueY, { url });
-    } else {
-        lines.forEach((line, index) => {
-            const lineY = valueY + index * 0.11;
-            if (url && index === 0) {
-                doc.textWithLink(line, x, lineY, { url });
-            } else {
-                doc.text(line, x, lineY);
-            }
-        });
-    }
-    return valueY + lines.length * 0.1 + 0.04;
+function measureTextBlockHeight(doc, text, width, fontSize, lineHeight) {
+    doc.setFontSize(fontSize);
+    const lines = doc.splitTextToSize(text, width);
+    return lines.length * lineHeight;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
 function drawExecutiveBanner(doc, data) {
-    const top = MARGIN + 0.08;
-    const bannerH = 1.38;
-    const leftW = CONTENT_W * 0.56;
-    const rightW = CONTENT_W * 0.4;
-    const leftX = MARGIN + 0.14;
-    const rightX = MARGIN + leftW + 0.08;
+    const top = MARGIN;
+    const leftX = MARGIN + 0.12;
+    const rightX = MARGIN + LEFT_COL_W + GUTTER;
+    const textW = LEFT_COL_W - 0.16;
+
+    const leftBlockH =
+        0.2 +
+        0.26 +
+        0.18 +
+        measureTextBlockHeight(doc, data.secondaryTitle, textW, 8.75, 0.118) +
+        0.05 +
+        measureTextBlockHeight(doc, data.tagline, textW, 7.5, 0.105);
+
+    const panelTop = top + 0.12;
+    const { email, phone, linkedIn, website, location } = data.contact;
+    const contactRows = [
+        ['Location', location, null],
+        ['Email', email, email ? `mailto:${email}` : null],
+        ['Phone', phone, phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : null],
+        ['LinkedIn', 'linkedin.com/in/sivachandarb', linkedIn],
+        ['Web', 'sivachandar.com', website],
+    ].filter((row) => row[1]);
+
+    const panelRowH = 0.155;
+    const panelInnerH = contactRows.length * panelRowH + 0.14;
+    const bannerH = Math.max(leftBlockH + 0.14, panelInnerH + 0.26);
 
     doc.setFillColor(...COLORS.pearl);
     doc.rect(MARGIN, top, CONTENT_W, bannerH, 'F');
     doc.setFillColor(...COLORS.accent);
-    doc.rect(MARGIN, top, 0.07, bannerH, 'F');
+    doc.rect(MARGIN, top, 0.06, bannerH, 'F');
     doc.setDrawColor(...COLORS.rule);
     doc.setLineWidth(0.01);
     doc.rect(MARGIN, top, CONTENT_W, bannerH);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(22);
-    doc.setTextColor(...COLORS.navy);
-    doc.text(data.name, leftX, top + 0.26);
+    doc.setFillColor(255, 255, 255);
+    doc.rect(rightX, panelTop, RIGHT_COL_W, panelInnerH, 'F');
+    doc.setDrawColor(...COLORS.accentLight);
+    doc.setLineWidth(0.012);
+    doc.rect(rightX, panelTop, RIGHT_COL_W, panelInnerH);
 
-    doc.setFontSize(10.5);
+    let leftY = top + 0.2;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(21);
+    doc.setTextColor(...COLORS.navy);
+    doc.text(data.name, leftX, leftY);
+    leftY += 0.26;
+
+    doc.setFontSize(10);
     doc.setTextColor(...COLORS.accent);
-    doc.text(data.primaryTitle, leftX, top + 0.44);
+    doc.text(data.primaryTitle, leftX, leftY);
+    leftY += 0.18;
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.25);
+    doc.setFontSize(8.75);
     doc.setTextColor(...COLORS.slate);
-    wrapText(doc, data.secondaryTitle, leftX, top + 0.58, leftW - 0.2, 0.125);
+    leftY = wrapText(doc, data.secondaryTitle, leftX, leftY, textW, 0.118);
+    leftY += 0.05;
 
-    doc.setFontSize(7.75);
+    doc.setFontSize(7.5);
     doc.setTextColor(...COLORS.muted);
-    wrapText(doc, data.tagline, leftX, top + 0.96, leftW - 0.2, 0.11);
+    wrapText(doc, data.tagline, leftX, leftY, textW, 0.105);
 
-    const panelPad = 0.12;
-    doc.setFillColor(255, 255, 255);
-    doc.rect(rightX, top + 0.1, rightW, bannerH - 0.2, 'F');
-    doc.setDrawColor(...COLORS.accentLight);
-    doc.setLineWidth(0.015);
-    doc.rect(rightX, top + 0.1, rightW, bannerH - 0.2);
-
-    const { email, phone, linkedIn, website, location } = data.contact;
-    let cy = top + 0.22;
-    cy = drawContactRow(doc, 'Location', location, rightX + panelPad, cy, rightW - panelPad * 2);
-    if (email) {
-        cy = drawContactRow(doc, 'Email', email, rightX + panelPad, cy, rightW - panelPad * 2, `mailto:${email}`);
-    }
-    if (phone) {
-        const tel = phone.replace(/[^\d+]/g, '');
-        cy = drawContactRow(doc, 'Phone', phone, rightX + panelPad, cy, rightW - panelPad * 2, `tel:${tel}`);
-    }
-    cy = drawContactRow(
-        doc,
-        'LinkedIn',
-        'linkedin.com/in/sivachandarb',
-        rightX + panelPad,
-        cy,
-        rightW - panelPad * 2,
-        linkedIn
-    );
-    drawContactRow(
-        doc,
-        'Portfolio',
-        'www.sivachandar.com',
-        rightX + panelPad,
-        cy,
-        rightW - panelPad * 2,
-        website
-    );
-
-    const stripY = top + bannerH + 0.14;
-    const highlights = data.headerHighlights ?? [];
-    const colW = CONTENT_W / highlights.length;
-
-    doc.setFillColor(...COLORS.navy);
-    doc.rect(MARGIN, stripY, CONTENT_W, 0.42, 'F');
-    highlights.forEach((item, index) => {
-        const x = MARGIN + index * colW + colW / 2;
-        if (index > 0) {
-            doc.setDrawColor(255, 255, 255);
-            doc.setLineWidth(0.008);
-            doc.line(MARGIN + index * colW, stripY + 0.08, MARGIN + index * colW, stripY + 0.34);
-        }
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        doc.setTextColor(255, 255, 255);
-        doc.text(item.value, x, stripY + 0.18, { align: 'center' });
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(6.75);
-        doc.setTextColor(...COLORS.accentLight);
-        doc.text(item.label.toUpperCase(), x, stripY + 0.3, { align: 'center' });
+    let contactY = panelTop + 0.1;
+    const pad = 0.1;
+    contactRows.forEach(([label, value, url]) => {
+        contactY = drawContactLine(doc, label, value, rightX + pad, contactY, RIGHT_COL_W - pad * 2, url);
     });
 
-    return stripY + 0.52;
+    const stripY = top + bannerH + 0.1;
+    const stripH = 0.38;
+    const highlights = data.headerHighlights ?? [];
+    const colW = CONTENT_W / Math.max(highlights.length, 1);
+
+    doc.setFillColor(...COLORS.navy);
+    doc.rect(MARGIN, stripY, CONTENT_W, stripH, 'F');
+    highlights.forEach((item, index) => {
+        const cx = MARGIN + index * colW + colW / 2;
+        if (index > 0) {
+            doc.setDrawColor(255, 255, 255);
+            doc.setLineWidth(0.006);
+            doc.line(MARGIN + index * colW, stripY + 0.07, MARGIN + index * colW, stripY + stripH - 0.07);
+        }
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(255, 255, 255);
+        doc.text(item.value, cx, stripY + 0.15, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(6.25);
+        doc.setTextColor(...COLORS.accentLight);
+        const labelLines = doc.splitTextToSize(item.label.toUpperCase(), colW - 0.12);
+        doc.text(labelLines[0] ?? '', cx, stripY + 0.27, { align: 'center' });
+    });
+
+    return stripY + stripH + 0.12;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
@@ -200,71 +215,73 @@ function drawCompetencies(doc, columns, y) {
     y = sectionTitle(doc, 'Core Competencies', y);
     const colW = CONTENT_W / columns.length;
     const startY = y;
-    let maxColHeight = 0;
+    const colBottoms = [];
 
     columns.forEach((col, index) => {
         const x = MARGIN + index * colW;
-        if (index > 0) {
-            doc.setDrawColor(...COLORS.rule);
-            doc.setLineWidth(0.008);
-            doc.line(x, startY - 0.02, x, startY + 0.68);
-        }
         let cy = startY;
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.25);
-        doc.setTextColor(...COLORS.slate);
-        doc.text(col.title.toUpperCase(), x + 0.06, cy);
-        cy += 0.16;
-        doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
+        doc.setTextColor(...COLORS.slate);
+        doc.text(col.title.toUpperCase(), x + 0.05, cy);
+        cy += 0.14;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.85);
         doc.setTextColor(...COLORS.body);
         col.items.forEach((item) => {
-            const lines = doc.splitTextToSize(`• ${item}`, colW - 0.14);
+            const lines = doc.splitTextToSize(`• ${item}`, colW - 0.12);
             lines.forEach((line) => {
-                doc.text(line, x + 0.06, cy);
-                cy += 0.12;
+                doc.text(line, x + 0.05, cy);
+                cy += 0.115;
             });
         });
-        maxColHeight = Math.max(maxColHeight, cy - startY);
+        colBottoms.push(cy);
     });
 
-    return startY + Math.max(maxColHeight, 0.62) + 0.06;
+    const blockBottom = Math.max(...colBottoms);
+    columns.forEach((_, index) => {
+        if (index === 0) return;
+        const x = MARGIN + index * colW;
+        doc.setDrawColor(...COLORS.rule);
+        doc.setLineWidth(0.006);
+        doc.line(x, startY - 0.02, x, blockBottom);
+    });
+
+    return blockBottom + 0.08;
 }
 
 /** @param {import('jspdf').jsPDF} doc */
 function drawRole(doc, role, y, maxBullets) {
-    if (y > BODY_BOTTOM - 0.55) return y;
-
-    doc.setFillColor(...COLORS.pearl);
-    doc.rect(MARGIN, y - 0.06, 0.04, 0.38, 'F');
+    if (y > BODY_BOTTOM - 0.5) return y;
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(9.25);
     doc.setTextColor(...COLORS.navy);
-    doc.text(role.title, MARGIN + 0.1, y);
+    const titleLines = doc.splitTextToSize(role.title, CONTENT_W - 0.12);
+    titleLines.forEach((line) => {
+        doc.text(line, MARGIN + 0.08, y);
+        y += 0.125;
+    });
 
     doc.setFont('helvetica', 'italic');
-    doc.setFontSize(8);
+    doc.setFontSize(7.75);
     doc.setTextColor(...COLORS.muted);
-    const meta = `${role.org}   ·   ${role.location}   ·   ${role.dates}`;
-    doc.text(meta, MARGIN + 0.1, y + 0.15);
-    y += 0.31;
+    const meta = `${role.org} · ${role.location} · ${role.dates}`;
+    y = wrapText(doc, meta, MARGIN + 0.08, y + 0.02, CONTENT_W - 0.12, 0.11);
+    y += 0.04;
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.75);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.body);
     for (const bullet of role.bullets.slice(0, maxBullets)) {
-        if (y > BODY_BOTTOM - 0.12) break;
-        const lines = doc.splitTextToSize(`• ${bullet}`, CONTENT_W - 0.14);
-        lines.forEach((line) => {
-            doc.text(line, MARGIN + 0.08, y);
-            y += 0.132;
-        });
-        y += 0.025;
+        if (y > BODY_BOTTOM - 0.1) break;
+        y = wrapText(doc, `• ${bullet}`, MARGIN + 0.08, y, CONTENT_W - 0.14, 0.125);
+        y += 0.02;
     }
+
     doc.setDrawColor(...COLORS.rule);
-    doc.setLineWidth(0.008);
-    doc.line(MARGIN, y + 0.02, PAGE_W - MARGIN, y + 0.02);
+    doc.setLineWidth(0.006);
+    doc.line(MARGIN, y + 0.04, PAGE_W - MARGIN, y + 0.04);
     return y + 0.1;
 }
 
@@ -277,24 +294,23 @@ export async function buildExecutiveResumePdf(data) {
 
     y = sectionTitle(doc, 'Executive Summary', y);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
+    doc.setFontSize(8.75);
     doc.setTextColor(...COLORS.body);
-    const summaryText = data.executiveSummary.join(' ');
-    y = wrapText(doc, summaryText, MARGIN, y, CONTENT_W, 0.142);
-    y += 0.06;
+    y = wrapText(doc, data.executiveSummary.join(' '), MARGIN, y, CONTENT_W, 0.135);
+    y += 0.08;
 
     y = drawCompetencies(doc, data.competencyColumns, y);
 
     y = sectionTitle(doc, 'Professional Experience', y);
     const [aeo, fdSr, fdEarly, consulting, wipro] = data.roles;
     if (aeo) y = drawRole(doc, aeo, y, 4);
-    if (fdSr) y = drawRole(doc, fdSr, y, 4);
+    if (fdSr && y < BODY_BOTTOM - 0.8) y = drawRole(doc, fdSr, y, 3);
 
     drawFooter(doc, 1);
 
     doc.addPage();
     drawPageChrome(doc, 2);
-    y = MARGIN + 0.06;
+    y = MARGIN;
     y = sectionTitle(doc, 'Professional Experience (continued)', y);
     if (fdEarly) y = drawRole(doc, fdEarly, y, 3);
     if (consulting) y = drawRole(doc, consulting, y, 2);
@@ -302,31 +318,30 @@ export async function buildExecutiveResumePdf(data) {
 
     y = sectionTitle(doc, 'Selected Achievements', y);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.75);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.body);
     data.achievements.slice(0, 5).forEach((item) => {
-        y = wrapText(doc, `• ${item}`, MARGIN + 0.05, y, CONTENT_W - 0.08, 0.132);
+        if (y > BODY_BOTTOM - 0.15) return;
+        y = wrapText(doc, `• ${item}`, MARGIN + 0.05, y, CONTENT_W - 0.08, 0.125);
         y += 0.02;
     });
     y += 0.04;
 
     y = sectionTitle(doc, 'Education & Certifications', y);
-    doc.setFontSize(8.75);
+    doc.setFontSize(8.5);
     data.education.forEach((line) => {
-        doc.text(`• ${line}`, MARGIN + 0.05, y);
-        y += 0.135;
+        y = wrapText(doc, `• ${line}`, MARGIN + 0.05, y, CONTENT_W - 0.08, 0.125);
     });
     data.certifications.forEach((line) => {
-        doc.text(`• ${line}`, MARGIN + 0.05, y);
-        y += 0.135;
+        y = wrapText(doc, `• ${line}`, MARGIN + 0.05, y, CONTENT_W - 0.08, 0.125);
     });
-    y += 0.05;
+    y += 0.04;
 
-    if (y < BODY_BOTTOM - 0.5) {
+    if (y < BODY_BOTTOM - 0.45) {
         y = sectionTitle(doc, 'Technology Footprint', y);
-        doc.setFontSize(8.25);
+        doc.setFontSize(8);
         doc.setTextColor(...COLORS.muted);
-        wrapText(doc, data.technologyFootprint, MARGIN, y, CONTENT_W, 0.118);
+        y = wrapText(doc, data.technologyFootprint, MARGIN, y, CONTENT_W, 0.115);
     }
 
     drawFooter(doc, 2);
