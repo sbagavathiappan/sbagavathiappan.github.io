@@ -34,6 +34,7 @@ OPENROUTER_API_KEY=your_key_here
 ├── css/styles.css
 ├── js/main.js              # Non-AI UI behavior
 ├── js/chat.js              # AI UI → /api/chat
+├── js/resume-*.js          # Lazy-loaded executive PDF resume (nav CTA)
 ├── functions/
 │   ├── api/chat.js         # Pages Function entry
 │   └── _lib/               # Server-only helpers
