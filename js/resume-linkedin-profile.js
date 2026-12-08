@@ -14,11 +14,11 @@ export const LINKEDIN_EXECUTIVE_PROFILE = {
     tagline:
         'Digital & data transformation · global omni-channel commerce · supply chain · CRM/CDP · multi-cloud platforms',
     headerHighlights: [
-        { value: '25+ Yrs', label: 'Technology leadership' },
-        { value: '$5M+', label: 'Annual P&L managed' },
-        { value: '50+', label: 'Engineers & leaders led' },
-        { value: '43%', label: 'Online delivery growth' },
-        { value: 'Webby', label: 'Official UX honoree' },
+        { value: '25+ Yrs', label: 'Tech leadership' },
+        { value: '$5M+', label: 'P&L managed' },
+        { value: '50+', label: 'Team scale' },
+        { value: '43%', label: 'Delivery growth' },
+        { value: 'Webby', label: 'UX honoree' },
     ],
     executiveSummary: [
         'Performance-driven technology executive with 25+ years leading enterprise engineering, product delivery, and multi-year digital transformation across retail, logistics, healthcare, and financial services.',
