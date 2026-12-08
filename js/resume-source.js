@@ -45,6 +45,7 @@ export function collectResumeData() {
         primaryTitle: LINKEDIN_EXECUTIVE_PROFILE.primaryTitle,
         secondaryTitle: LINKEDIN_EXECUTIVE_PROFILE.secondaryTitle,
         tagline: LINKEDIN_EXECUTIVE_PROFILE.tagline,
+        expertiseLine: LINKEDIN_EXECUTIVE_PROFILE.expertiseLine,
         headerHighlights: LINKEDIN_EXECUTIVE_PROFILE.headerHighlights,
         contact: {
             email: emailFromDom,

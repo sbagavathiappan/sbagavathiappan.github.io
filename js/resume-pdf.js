@@ -124,7 +124,9 @@ function drawExecutiveBanner(doc, data) {
         0.18 +
         measureTextBlockHeight(doc, data.secondaryTitle, textW, 8.75, 0.118) +
         0.05 +
-        measureTextBlockHeight(doc, data.tagline, textW, 7.5, 0.105);
+        measureTextBlockHeight(doc, data.tagline, textW, 7.5, 0.105) +
+        0.04 +
+        measureTextBlockHeight(doc, data.expertiseLine ?? '', textW, 7.5, 0.105);
 
     const panelTop = top + 0.12;
     const { email, phone, linkedIn, website, location } = data.contact;
@@ -174,7 +176,11 @@ function drawExecutiveBanner(doc, data) {
 
     doc.setFontSize(7.5);
     doc.setTextColor(...COLORS.muted);
-    wrapText(doc, data.tagline, leftX, leftY, textW, 0.105);
+    leftY = wrapText(doc, data.tagline, leftX, leftY, textW, 0.105);
+    leftY += 0.04;
+    if (data.expertiseLine) {
+        wrapText(doc, data.expertiseLine, leftX, leftY, textW, 0.105);
+    }
 
     let contactY = panelTop + 0.1;
     const pad = 0.1;
