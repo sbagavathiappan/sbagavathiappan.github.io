@@ -267,7 +267,7 @@
                     <span class="logo-mark-badge" aria-hidden="true">SB<span class="logo-mark-dot">.</span></span>
                     <span class="sr-only">Home — Sivachandar Bagavathiappan</span>
                 </a>
-                <div id="nav-links" class="hidden md:flex md:items-center md:space-x-8">
+                <div id="nav-links" class="hidden md:flex md:items-center md:gap-8">
                     <a href="#home" class="nav-link link-hover">Home</a>
                     <a href="#about" class="nav-link link-hover">About</a>
                     <a href="#experience" class="nav-link link-hover">Experience</a>
@@ -275,8 +275,16 @@
                     <a href="#evaluate" class="nav-link link-hover">AI Alignment</a>
                     <a href="#contact" class="nav-link link-hover">Contact</a>
                 </div>
-                <div class="md:hidden flex items-center">
-                    <button type="button" data-nav-toggle class="text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded p-2" aria-label="Toggle menu" aria-expanded="false">
+                <div class="flex items-center gap-2 md:gap-3">
+                    <button type="button" data-action="download-resume" class="nav-resume-cta hidden md:inline-flex" aria-label="Download 2-page executive PDF resume">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span>Download Resume</span>
+                    </button>
+                    <button type="button" data-action="download-resume" class="nav-resume-cta nav-resume-cta--compact md:hidden" aria-label="Download 2-page executive PDF resume">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span>Resume</span>
+                    </button>
+                    <button type="button" data-nav-toggle class="md:hidden text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded p-2" aria-label="Toggle menu" aria-expanded="false">
                         <i class="fas fa-bars text-lg" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -344,6 +352,10 @@
     <section class="profile-band section-block-tight reveal">
         <details class="profile-details page-shell page-shell--narrow">
             <summary class="profile-details-summary">Read full executive profile</summary>
+            <ul id="resume-education" class="sr-only" aria-hidden="true">
+                <li>B.Tech, Automobile Engineering — Anna University</li>
+                <li>PG Diploma, Business Administration — Symbiosis Centre for Distance Learning</li>
+            </ul>
             <div class="prose-compact font-light text-justify md:text-left mt-4" id="about-detail">
                 <p>
                     A performance-driven senior technology executive with 25 years of experience leading full life-cycle implementations, complex digital strategies, and enterprise development teams that deliver competitive advantage.
@@ -731,6 +743,7 @@
     <!-- JAVASCRIPT: External Modules -->
     <script src="js/main.js" defer></script>
     <script src="js/chat.js" defer></script>
+    <script type="module" src="js/resume-download.js"></script>
 </body>
 </html>
 
