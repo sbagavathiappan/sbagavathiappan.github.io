@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Practical "Sweet Spot" Stack — Interactive Architecture Diagram</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              dark: '#0b0f19',
+              card: '#111827',
+              elevated: '#182235',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom animations for SVG flow pulses and smooth transitions */
+    @keyframes dashFlow {
+      from {
+        stroke-dashoffset: 24;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .edge-flow-active {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 0.85s linear infinite;
+    }
+
+    .edge-flow-return {
+      stroke-dasharray: 5 5;
+      animation: dashFlow 0.75s linear infinite;
+    }
+
+    .node-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.25s ease;
+    }
+
+    .node-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .edge-path {
+      transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+
+    .edge-label-pill {
+      transition: opacity 0.2s ease, transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* Subtle dot-grid background for the diagram canvas */
+    .canvas-grid-dark {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .canvas-grid-light {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-surface-dark dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-surface-dark/85 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Title & Subtitle -->
+      <div class="flex items-start sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </span>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+              The Practical "Sweet Spot" Stack
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Separating what AI reads, runs, and queries across editors
+          </p>
+        </div>
+
+        <!-- Mobile Theme Toggle -->
+        <button id="themeToggleMobile" type="button" aria-label="Toggle Light/Dark Theme"
+          class="lg:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Controls: Segmented Mode Toggle, Reset, Theme Toggle -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <!-- Segmented Mode Toggle -->
+        <div role="tablist" aria-label="Repository Scale Mode"
+          class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-inner w-full sm:w-auto">
+          <button id="btnSingleRepo" role="tab" aria-selected="true" type="button"
+            class="flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm">
+            Single-Repo Mode <span class="hidden sm:inline opacity-80">(Core 3 Layers)</span>
+          </button>
+          <button id="btnMultiRepo" role="tab" aria-selected="false" type="button"
+            class="flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+            Multi-Repo Mode <span class="hidden sm:inline opacity-80">(5+ Repos)</span>
+          </button>
+        </div>
+
+        <!-- Reset View Button -->
+        <button id="btnReset" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset View
+        </button>
+
+        <!-- Desktop Theme Toggle -->
+        <button id="themeToggleDesktop" type="button" aria-label="Toggle Light/Dark Theme"
+          class="hidden lg:inline-flex items-center justify-center p-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+    <!-- Mode Status Banner -->
+    <div id="modeBanner" class="mb-5 rounded-xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-950/30 px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm transition-colors">
+      <div class="flex items-center gap-2.5 text-indigo-900 dark:text-indigo-200">
+        <span id="modeBannerDot" class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+        <span id="modeBannerText">
+          <strong>Single-Repo Mode:</strong> Core 3 layers active. Layer 4 (Cross-Repo Lineage) stays muted—enable Multi-Repo Mode once you scale past 5+ repositories with cross-service dependencies.
+        </span>
+      </div>
+      <span class="hidden md:inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 shrink-0">
+        Click any node to inspect
+      </span>
+    </div>
+
+    <!-- Responsive Grid: Diagram (Left/Center) + Inspector Panel (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left/Center: Interactive Layered Architecture Diagram -->
+      <section aria-label="Interactive Architecture Diagram"
+        class="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-card shadow-sm overflow-hidden">
+
+        <!-- Canvas Container (Relative for SVG Connector Overlay) -->
+        <div id="diagramCanvas" class="relative p-4 sm:p-6 lg:p-8 canvas-grid-light dark:canvas-grid-dark select-none">
+
+          <!-- SVG Overlay for Directed Connectors -->
+          <svg id="edgeSvg" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible" aria-hidden="true">
+            <defs>
+              <!-- Standard Arrowheads -->
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" class="fill-slate-400 dark:fill-slate-600" />
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#6366f1" />
+              </marker>
+              <marker id="arrow-return" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981" />
+              </marker>
+              <marker id="arrow-scale" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f59e0b" />
+              </marker>
+            </defs>
+            <g id="edgesGroup"></g>
+          </svg>
+
+          <!-- Floating Edge Labels Container -->
+          <div id="edgeLabelsLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+
+          <!-- Layered Node Tiers -->
+          <div class="relative z-20 flex flex-col gap-12 sm:gap-14">
+
+            <!-- TIER 1: AI Code Editors -->
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Tier 1 — AI Code Editors
+                </span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                <!-- Grok Build -->
+                <button type="button" data-node-id="grok"
+                  class="node-card text-left p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm text-slate-900 dark:text-white">Grok Build</span>
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">
+                    Reads AGENTS.md, .grok/rules, MCP
+                  </p>
+                </button>
+
+                <!-- Claude Code -->
+                <button type="button" data-node-id="claude"
+                  class="node-card text-left p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm text-slate-900 dark:text-white">Claude Code</span>
+                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">
+                    CLAUDE.md shim, .claude/skills, MCP
+                  </p>
+                </button>
+
+                <!-- Antigravity -->
+                <button type="button" data-node-id="antigravity"
+                  class="node-card text-left p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm text-slate-900 dark:text-white">Antigravity</span>
+                    <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">
+                    AGENTS.md, .agents/skills, MCP
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <!-- TIER 2: Shared Interface -->
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Tier 2 — Shared Interface (Zero Duplication)
+                </span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 max-w-2xl mx-auto">
+                <!-- Git Repository Files -->
+                <button type="button" data-node-id="repo_files"
+                  class="node-card text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm text-slate-900 dark:text-white">Git Repository Files</span>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">READ</span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">
+                    AGENTS.md, docs/ai/, .agents/skills/
+                  </p>
+                </button>
+
+                <!-- Unified CLI & .mcp.json -->
+                <button type="button" data-node-id="cli_mcp"
+                  class="node-card text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm text-slate-900 dark:text-white">Unified CLI &amp; .mcp.json</span>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">RUN / QUERY</span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">
+                    Single tool &amp; check interface
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <!-- TIER 3: Core Stack (Layers 1–3) -->
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Tier 3 — Core Stack (Always Active)
+                </span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                <!-- Layer 1 -->
+                <button type="button" data-node-id="layer1"
+                  class="node-card text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">Layer 1</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Passive</span>
+                  </div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white mt-1.5">Knowledge &amp; Workflows</div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    Passive context &amp; skills
+                  </p>
+                </button>
+
+                <!-- Layer 2 -->
+                <button type="button" data-node-id="layer2"
+                  class="node-card text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Layer 2</span>
+                    <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">Fail-Fast</span>
+                  </div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white mt-1.5">Executable Guardrails</div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    Deterministic boundary checks
+                  </p>
+                </button>
+
+                <!-- Layer 3 -->
+                <button type="button" data-node-id="layer3"
+                  class="node-card text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/95 shadow-sm focus:outline-none">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300">Layer 3</span>
+                    <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-mono">Live AST</span>
+                  </div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white mt-1.5">Real-Time Code Navigation</div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    Compiler-accurate blast radius
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <!-- TIER 4: Optional Scale Layer -->
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Tier 4 — Optional Scale Layer
+                </span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+              </div>
+              <div class="max-w-md mx-auto">
+                <!-- Layer 4 -->
+                <button type="button" data-node-id="layer4" id="nodeLayer4"
+                  class="node-card w-full text-left p-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/50 opacity-65 shadow-sm focus:outline-none">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">Layer 4</span>
+                    <span id="layer4Badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      Optional / Inactive in Single-Repo Mode
+                    </span>
+                  </div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white mt-1.5">Cross-Repo Lineage</div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    Optional — for 5+ repos (KuzuDB / Backstage / Port MCP)
+                  </p>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Legend Bar -->
+        <div class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-0.5 bg-indigo-500 rounded"></span> Active Flow
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-0.5 bg-emerald-500 rounded"></span> Fail-Fast Feedback Loop
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-0.5 bg-amber-500 rounded"></span> Multi-Repo Graph Query
+            </span>
+          </div>
+          <span class="font-mono">Hover edges to inspect flow labels</span>
+        </div>
+      </section>
+
+      <!-- Right: Inspector Panel -->
+      <aside aria-label="Node Inspector Panel"
+        class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-card shadow-sm p-5 sm:p-6 lg:sticky lg:top-24">
+        <div id="inspectorContent">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Architecture Data Model
+     * Defines all 9 nodes across 4 tiers and their directed connections.
+     */
+    const NODES = {
+      grok: {
+        id: 'grok',
+        tier: 'Tier 1 — AI Code Editors',
+        tierColor: 'sky',
+        title: 'Grok Build',
+        subtitle: 'Reads AGENTS.md, .grok/rules, MCP',
+        tools: ['AGENTS.md', '.grok/rules/*.md', '.mcp.json', 'grok inspect'],
+        purpose: 'Native support for root and nested AGENTS.md files plus shared MCP servers and skills.',
+        feedback: 'Consumes shared repo files and executes CLI/MCP tools identically to other editors.'
+      },
+      claude: {
+        id: 'claude',
+        tier: 'Tier 1 — AI Code Editors',
+        tierColor: 'orange',
+        title: 'Claude Code',
+        subtitle: 'CLAUDE.md shim, .claude/skills, MCP',
+        tools: ['CLAUDE.md (@AGENTS.md)', '.claude/skills (symlink)', '.claude/rules/', '.mcp.json'],
+        purpose: 'Shares the exact same knowledge base via thin shims/symlinks with zero duplication.',
+        feedback: 'Loads root guardrails at startup and invokes MCP/CLI checks during tasks.'
+      },
+      antigravity: {
+        id: 'antigravity',
+        tier: 'Tier 1 — AI Code Editors',
+        tierColor: 'violet',
+        title: 'Antigravity',
+        subtitle: 'AGENTS.md, .agents/skills, MCP',
+        tools: ['AGENTS.md', '.agents/skills/*/SKILL.md', '.agents/rules/', '.mcp.json'],
+        purpose: 'Reads canonical AGENTS.md and .agents/skills directly alongside shared MCP tools.',
+        feedback: 'Uses scoped rules and MCP queries to stay aligned with repo standards.'
+      },
+      repo_files: {
+        id: 'repo_files',
+        tier: 'Tier 2 — Shared Interface',
+        tierColor: 'slate',
+        title: 'Git Repository Files',
+        subtitle: 'AGENTS.md, docs/ai/, .agents/skills/',
+        tools: ['AGENTS.md', 'docs/ai/', '.agents/skills/', 'Git PR reviews'],
+        purpose: 'Single canonical source of truth committed to version control and reviewed like production code.',
+        feedback: 'Updated alongside code changes so instructions never drift across editors.'
+      },
+      cli_mcp: {
+        id: 'cli_mcp',
+        tier: 'Tier 2 — Shared Interface',
+        tierColor: 'indigo',
+        title: 'Unified CLI & .mcp.json',
+        subtitle: 'Single tool & check interface',
+        tools: ['.mcp.json', 'Project CLI scripts', 'LSP MCP Server', 'Graph/Catalog MCP'],
+        purpose: 'Standardizes how all three editors run deterministic linters and query live code intelligence.',
+        feedback: 'Routes tool calls to linters, language servers, and optional cross-repo graphs.'
+      },
+      layer1: {
+        id: 'layer1',
+        tier: 'Tier 3 — Core Stack',
+        tierColor: 'blue',
+        title: 'Layer 1: Knowledge & Workflows',
+        subtitle: 'Passive context & skills',
+        tools: ['AGENTS.md', 'docs/ai/', 'SKILL.md'],
+        purpose: 'Coding conventions, architectural invariants, domain context, and repeatable ADLC workflows.',
+        feedback: 'Passive — loaded at startup (root AGENTS.md) or on demand (docs/ai & skills).'
+      },
+      layer2: {
+        id: 'layer2',
+        tier: 'Tier 3 — Core Stack',
+        tierColor: 'emerald',
+        title: 'Layer 2: Executable Guardrails',
+        subtitle: 'Deterministic boundary checks',
+        tools: ['dependency-cruiser', 'Semgrep', 'ArchUnit', 'Import Linter'],
+        purpose: 'Enforces module boundaries, security patterns, and architectural rules deterministically.',
+        feedback: 'Active fail-fast loop — agent runs CLI, reads exact file/line error, and self-corrects.'
+      },
+      layer3: {
+        id: 'layer3',
+        tier: 'Tier 3 — Core Stack',
+        tierColor: 'cyan',
+        title: 'Layer 3: Real-Time Code Navigation',
+        subtitle: 'Compiler-accurate blast radius',
+        tools: ['LSP via MCP', 'tsserver', 'pyright', 'gopls', 'rust-analyzer'],
+        purpose: 'Compiler-accurate find_references, go_to_definition, and single-repo impact analysis.',
+        feedback: 'Live query via MCP with zero database sync lag.'
+      },
+      layer4: {
+        id: 'layer4',
+        tier: 'Tier 4 — Optional Scale Layer',
+        tierColor: 'amber',
+        title: 'Layer 4: Cross-Repo Lineage',
+        subtitle: 'Optional — for 5+ repos',
+        tools: ['KuzuDB (embedded graph)', 'Backstage / Port MCP', 'SCIP', 'OpenAPI / AsyncAPI / Buf'],
+        purpose: 'Maps cross-repo APIs, queues, DB tables, service ownership, and ADR lineage across microservices.',
+        feedback: 'Queried via MCP before cross-service changes.'
+      }
+    };
+
+    const EDGES = [
+      { id: 'e-grok-repo', source: 'grok', target: 'repo_files', label: 'Reads conventions & skills', type: 'standard' },
+      { id: 'e-claude-repo', source: 'claude', target: 'repo_files', label: 'Reads conventions & skills', type: 'standard' },
+      { id: 'e-anti-repo', source: 'antigravity', target: 'repo_files', label: 'Reads conventions & skills', type: 'standard' },
+
+      { id: 'e-grok-mcp', source: 'grok', target: 'cli_mcp', label: 'Invokes tools & checks', type: 'standard' },
+      { id: 'e-claude-mcp', source: 'claude', target: 'cli_mcp', label: 'Invokes tools & checks', type: 'standard' },
+      { id: 'e-anti-mcp', source: 'antigravity', target: 'cli_mcp', label: 'Invokes tools & checks', type: 'standard' },
+
+      { id: 'e-repo-l1', source: 'repo_files', target: 'layer1', label: 'Canonical source', type: 'standard' },
+      { id: 'e-mcp-l2', source: 'cli_mcp', target: 'layer2', label: 'Runs CLI checks', type: 'standard', offsetX: -14 },
+      { id: 'e-l2-mcp', source: 'layer2', target: 'cli_mcp', label: 'Exact file/line errors', type: 'return', offsetX: 14 },
+      { id: 'e-mcp-l3', source: 'cli_mcp', target: 'layer3', label: 'Queries live AST/types', type: 'standard' },
+      { id: 'e-mcp-l4', source: 'cli_mcp', target: 'layer4', label: 'Queries cross-repo graph', type: 'multi_repo' }
+    ];
+
+    // Application State
+    const state = {
+      mode: 'single', // 'single' | 'multi'
+      selectedNodeId: 'cli_mcp',
+      hoveredEdgeId: null
+    };
+
+    // DOM Elements
+    const diagramCanvas = document.getElementById('diagramCanvas');
+    const edgesGroup = document.getElementById('edgesGroup');
+    const edgeLabelsLayer = document.getElementById('edgeLabelsLayer');
+    const inspectorContent = document.getElementById('inspectorContent');
+    const btnSingleRepo = document.getElementById('btnSingleRepo');
+    const btnMultiRepo = document.getElementById('btnMultiRepo');
+    const btnReset = document.getElementById('btnReset');
+    const nodeLayer4 = document.getElementById('nodeLayer4');
+    const layer4Badge = document.getElementById('layer4Badge');
+    const modeBanner = document.getElementById('modeBanner');
+    const modeBannerDot = document.getElementById('modeBannerDot');
+    const modeBannerText = document.getElementById('modeBannerText');
+
+    /**
+     * Theme Toggle (Light / Dark)
+     */
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      renderEdges();
+    }
+    document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+
+    /**
+     * Mode Switching (Single-Repo vs Multi-Repo)
+     */
+    function setMode(newMode) {
+      state.mode = newMode;
+      const isMulti = newMode === 'multi';
+
+      // Update Segmented Control Buttons
+      if (isMulti) {
+        btnMultiRepo.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-white dark:bg-amber-600 text-slate-900 dark:text-white shadow-sm';
+        btnMultiRepo.setAttribute('aria-selected', 'true');
+        btnSingleRepo.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+        btnSingleRepo.setAttribute('aria-selected', 'false');
+      } else {
+        btnSingleRepo.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm';
+        btnSingleRepo.setAttribute('aria-selected', 'true');
+        btnMultiRepo.className = 'flex-1 sm:flex-initial px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+        btnMultiRepo.setAttribute('aria-selected', 'false');
+      }
+
+      // Update Mode Banner
+      if (isMulti) {
+        modeBanner.className = 'mb-5 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/30 px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm transition-colors';
+        modeBannerDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+        modeBannerText.className = 'text-amber-900 dark:text-amber-200';
+        modeBannerText.innerHTML = '<strong>Multi-Repo Mode (5+ Repos):</strong> Layer 4 is now active. Unified CLI &amp; .mcp.json queries KuzuDB or Backstage/Port MCP for cross-service API, queue, and DB lineage.';
+      } else {
+        modeBanner.className = 'mb-5 rounded-xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-950/30 px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm transition-colors';
+        modeBannerDot.className = 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
+        modeBannerText.className = 'text-indigo-900 dark:text-indigo-200';
+        modeBannerText.innerHTML = '<strong>Single-Repo Mode:</strong> Core 3 layers active. Layer 4 (Cross-Repo Lineage) stays muted—enable Multi-Repo Mode once you scale past 5+ repositories with cross-service dependencies.';
+      }
+
+      // Update Layer 4 Card Appearance
+      if (isMulti) {
+        nodeLayer4.classList.remove('border-dashed', 'opacity-65', 'bg-slate-50/80', 'dark:bg-slate-900/50');
+        nodeLayer4.classList.add('border-solid', 'opacity-100', 'bg-white', 'dark:bg-slate-900/95');
+        layer4Badge.textContent = 'Active in Multi-Repo Mode';
+        layer4Badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300';
+      } else {
+        nodeLayer4.classList.add('border-dashed', 'opacity-65', 'bg-slate-50/80', 'dark:bg-slate-900/50');
+        nodeLayer4.classList.remove('border-solid', 'opacity-100', 'bg-white', 'dark:bg-slate-900/95');
+        layer4Badge.textContent = 'Optional / Inactive in Single-Repo Mode';
+        layer4Badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400';
+      }
+
+      updateNodeSelectionStyles();
+      renderEdges();
+      renderInspector();
+    }
+
+    btnSingleRepo.addEventListener('click', () => setMode('single'));
+    btnMultiRepo.addEventListener('click', () => setMode('multi'));
+
+    btnReset.addEventListener('click', () => {
+      state.selectedNodeId = 'cli_mcp';
+      state.hoveredEdgeId = null;
+      updateNodeSelectionStyles();
+      renderEdges();
+      renderInspector();
+    });
+
+    /**
+     * Node Selection Handling
+     */
+    function selectNode(nodeId) {
+      if (!NODES[nodeId]) return;
+      state.selectedNodeId = nodeId;
+      updateNodeSelectionStyles();
+      renderEdges();
+      renderInspector();
+    }
+
+    document.querySelectorAll('[data-node-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectNode(btn.getAttribute('data-node-id'));
+      });
+    });
+
+    function updateNodeSelectionStyles() {
+      document.querySelectorAll('[data-node-id]').forEach((btn) => {
+        const id = btn.getAttribute('data-node-id');
+        const isSelected = id === state.selectedNodeId;
+        const isLayer4Multi = id === 'layer4' && state.mode === 'multi';
+
+        btn.classList.remove(
+          'border-indigo-500', 'dark:border-indigo-400', 'ring-4', 'ring-indigo-500/20',
+          'border-amber-500', 'dark:border-amber-400', 'ring-amber-500/20',
+          'border-slate-200', 'dark:border-slate-700/80', 'border-slate-300', 'dark:border-slate-700'
+        );
+
+        if (isSelected) {
+          if (isLayer4Multi) {
+            btn.classList.add('border-amber-500', 'dark:border-amber-400', 'ring-4', 'ring-amber-500/20');
+          } else {
+            btn.classList.add('border-indigo-500', 'dark:border-indigo-400', 'ring-4', 'ring-indigo-500/20');
+          }
+        } else {
+          if (id === 'layer4' && state.mode === 'single') {
+            btn.classList.add('border-slate-300', 'dark:border-slate-700');
+          } else if (isLayer4Multi) {
+            btn.classList.add('border-amber-500/50', 'dark:border-amber-500/40');
+          } else {
+            btn.classList.add('border-slate-200', 'dark:border-slate-700/80');
+          }
+        }
+      });
+    }
+
+    /**
+     * Compute & Render SVG Curved Connectors + Hoverable Edge Labels
+     */
+    function getRelativeRect(el) {
+      const canvasRect = diagramCanvas.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      return {
+        left: rect.left - canvasRect.left,
+        right: rect.right - canvasRect.left,
+        top: rect.top - canvasRect.top,
+        bottom: rect.bottom - canvasRect.top,
+        width: rect.width,
+        height: rect.height,
+        cx: rect.left - canvasRect.left + rect.width / 2,
+        cy: rect.top - canvasRect.top + rect.height / 2
+      };
+    }
+
+    function renderEdges() {
+      edgesGroup.innerHTML = '';
+      edgeLabelsLayer.innerHTML = '';
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const selectedId = state.selectedNodeId;
+
+      EDGES.forEach((edge) => {
+        const srcEl = document.querySelector(`[data-node-id="${edge.source}"]`);
+        const tgtEl = document.querySelector(`[data-node-id="${edge.target}"]`);
+        if (!srcEl || !tgtEl) return;
+
+        const src = getRelativeRect(srcEl);
+        const tgt = getRelativeRect(tgtEl);
+
+        const isReturn = edge.type === 'return';
+        const isMultiRepoEdge = edge.type === 'multi_repo';
+        const isMultiInactive = isMultiRepoEdge && state.mode === 'single';
+
+        // Determine connection anchor points
+        let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+
+        if (isReturn) {
+          // Upward return arrow from Layer 2 -> Unified CLI & .mcp.json
+          x1 = src.cx + (edge.offsetX || 14);
+          y1 = src.top;
+          x2 = tgt.cx + (edge.offsetX || 14);
+          y2 = tgt.bottom;
+          const dy = Math.abs(y1 - y2) * 0.55;
+          cx1 = x1 + 26;
+          cy1 = y1 - dy;
+          cx2 = x2 + 26;
+          cy2 = y2 + dy;
+        } else if (isMultiRepoEdge) {
+          // Route from Unified CLI & .mcp.json down to Layer 4
+          x1 = src.right - 24;
+          y1 = src.bottom;
+          x2 = tgt.cx;
+          y2 = tgt.top;
+          const midY = (y1 + y2) / 2;
+          cx1 = x1 + 40;
+          cy1 = midY;
+          cx2 = x2 + 40;
+          cy2 = midY;
+        } else {
+          // Standard downward flow
+          x1 = src.cx + (edge.offsetX || 0);
+          y1 = src.bottom;
+          x2 = tgt.cx + (edge.offsetX || 0);
+          y2 = tgt.top;
+          const dy = Math.max(24, Math.abs(y2 - y1) * 0.48);
+          cx1 = x1;
+          cy1 = y1 + dy;
+          cx2 = x2;
+          cy2 = y2 - dy;
+        }
+
+        const pathD = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+
+        // Determine active/dimmed state
+        const isConnectedToSelected = edge.source === selectedId || edge.target === selectedId;
+        const isHovered = state.hoveredEdgeId === edge.id;
+        const isHighlighted = isHovered || (isConnectedToSelected && !isMultiInactive);
+
+        // Stroke color & marker
+        let strokeColor = isDark ? '#334155' : '#cbd5e1';
+        let markerEnd = 'url(#arrow-muted)';
+        let strokeWidth = 1.75;
+        let opacity = isConnectedToSelected ? 1 : 0.35;
+        let flowClass = '';
+
+        if (isMultiInactive) {
+          strokeColor = isDark ? '#475569' : '#94a3b8';
+          opacity = isHovered ? 0.85 : 0.35;
+          strokeWidth = 1.5;
+        } else if (isHighlighted) {
+          opacity = 1;
+          strokeWidth = isHovered ? 3 : 2.25;
+          if (isReturn) {
+            strokeColor = '#10b981';
+            markerEnd = 'url(#arrow-return)';
+            flowClass = 'edge-flow-return';
+          } else if (isMultiRepoEdge) {
+            strokeColor = '#f59e0b';
+            markerEnd = 'url(#arrow-scale)';
+            flowClass = 'edge-flow-active';
+          } else {
+            strokeColor = '#6366f1';
+            markerEnd = 'url(#arrow-active)';
+            flowClass = 'edge-flow-active';
+          }
+        } else if (isMultiRepoEdge && state.mode === 'multi') {
+          strokeColor = '#f59e0b';
+          markerEnd = 'url(#arrow-scale)';
+          opacity = 0.65;
+          flowClass = 'edge-flow-active';
+        }
+
+        // Invisible wide hit-area path for easy hovering
+        const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        hitPath.setAttribute('d', pathD);
+        hitPath.setAttribute('fill', 'none');
+        hitPath.setAttribute('stroke', 'transparent');
+        hitPath.setAttribute('stroke-width', '14');
+        hitPath.style.pointerEvents = 'stroke';
+        hitPath.style.cursor = 'pointer';
+
+        // Visible path
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathD);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', strokeColor);
+        path.setAttribute('stroke-width', strokeWidth);
+        path.setAttribute('marker-end', markerEnd);
+        path.setAttribute('opacity', opacity);
+        path.classList.add('edge-path');
+        if (isMultiInactive) {
+          path.setAttribute('stroke-dasharray', '5 5');
+        } else if (flowClass) {
+          path.classList.add(flowClass);
+        }
+
+        const onEnter = () => {
+          state.hoveredEdgeId = edge.id;
+          renderEdges();
+        };
+        const onLeave = () => {
+          state.hoveredEdgeId = null;
+          renderEdges();
+        };
+
+        hitPath.addEventListener('mouseenter', onEnter);
+        hitPath.addEventListener('mouseleave', onLeave);
+
+        edgesGroup.appendChild(path);
+        edgesGroup.appendChild(hitPath);
+
+        // Compute Cubic Bezier midpoint (t = 0.5) for Edge Label
+        const t = isMultiRepoEdge ? 0.68 : 0.5;
+        const mt = 1 - t;
+        const mx = mt * mt * mt * x1 + 3 * mt * mt * t * cx1 + 3 * mt * t * t * cx2 + t * t * t * x2;
+        const my = mt * mt * mt * y1 + 3 * mt * mt * t * cy1 + 3 * mt * t * t * cy2 + t * t * t * y2;
+
+        // Show label pill when hovered, or for key highlighted edges (avoid cluttering Tier 1->2 duplicates unless hovered)
+        const isTier1Edge = ['grok', 'claude', 'antigravity'].includes(edge.source);
+        const showLabel = isHovered || (!isTier1Edge && isHighlighted) || (isTier1Edge && selectedId === edge.source);
+
+        if (showLabel) {
+          const pill = document.createElement('div');
+          pill.textContent = edge.label;
+          pill.style.left = `${mx}px`;
+          pill.style.top = `${my}px`;
+          pill.style.transform = 'translate(-50%, -50%)';
+
+          let pillColors = 'bg-white/95 dark:bg-slate-900/95 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-500/50';
+          if (isReturn) {
+            pillColors = 'bg-white/95 dark:bg-slate-900/95 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/50';
+          } else if (isMultiRepoEdge) {
+            pillColors = isMultiInactive
+              ? 'bg-slate-100/95 dark:bg-slate-800/95 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600'
+              : 'bg-white/95 dark:bg-slate-900/95 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-500/50';
+          }
+
+          pill.className = `edge-label-pill absolute px-2 py-0.5 rounded-full text-[10px] font-medium border shadow-sm whitespace-nowrap ${pillColors}`;
+          pill.addEventListener('mouseenter', onEnter);
+          pill.addEventListener('mouseleave', onLeave);
+          edgeLabelsLayer.appendChild(pill);
+        }
+      });
+    }
+
+    /**
+     * Render Right-Hand Inspector Panel
+     */
+    function renderInspector() {
+      const node = NODES[state.selectedNodeId];
+      if (!node) return;
+
+      const incoming = EDGES.filter((e) => e.target === node.id);
+      const outgoing = EDGES.filter((e) => e.source === node.id);
+
+      const isLayer4Inactive = node.id === 'layer4' && state.mode === 'single';
+
+      const toolsHtml = node.tools.map((tool) => `
+        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+          ${tool}
+        </span>
+      `).join('');
+
+      const renderConnList = (list, direction) => {
+        if (!list.length) {
+          return `<p class="text-xs text-slate-400 dark:text-slate-500 italic">None</p>`;
+        }
+        return list.map((edge) => {
+          const otherId = direction === 'in' ? edge.source : edge.target;
+          const otherNode = NODES[otherId];
+          const isMuted = edge.type === 'multi_repo' && state.mode === 'single';
+          return `
+            <button type="button" data-jump-node="${otherId}"
+              class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 hover:border-indigo-400 dark:hover:border-indigo-500/60 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 transition-colors ${isMuted ? 'opacity-60' : ''}">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${otherNode.title}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${edge.label}</div>
+              </div>
+              <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          `;
+        }).join('');
+      };
+
+      inspectorContent.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            ${node.tier}
+          </span>
+          ${isLayer4Inactive ? `
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+              Inactive
+            </span>
+          ` : `
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+              Active
+            </span>
+          `}
+        </div>
+
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">${node.title}</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${node.subtitle}</p>
+
+        <div class="my-4 h-px bg-slate-200 dark:bg-slate-800"></div>
+
+        <!-- Purpose -->
+        <div class="mb-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Purpose</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${node.purpose}</p>
+        </div>
+
+        <!-- Feedback Loop -->
+        <div class="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Feedback Loop</h3>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${node.feedback}</p>
+        </div>
+
+        <!-- Tools -->
+        <div class="mb-5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Tools &amp; Files</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${toolsHtml}
+          </div>
+        </div>
+
+        <!-- Connections -->
+        <div class="space-y-3.5">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Incoming Connections (${incoming.length})
+            </h3>
+            <div class="space-y-1.5">
+              ${renderConnList(incoming, 'in')}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Outgoing Connections (${outgoing.length})
+            </h3>
+            <div class="space-y-1.5">
+              ${renderConnList(outgoing, 'out')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind jump-to-node buttons inside the inspector
+      inspectorContent.querySelectorAll('[data-jump-node]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectNode(btn.getAttribute('data-jump-node'));
+        });
+      });
+    }
+
+    /**
+     * Initialization & Responsive Resize Handling
+     */
+    const resizeObserver = new ResizeObserver(() => {
+      renderEdges();
+    });
+    resizeObserver.observe(diagramCanvas);
+
+    window.addEventListener('load', () => {
+      updateNodeSelectionStyles();
+      renderInspector();
+      // Slight delay ensures web fonts and layout have settled before measuring
+      requestAnimationFrame(() => renderEdges());
+    });
+  </script>
+</body>
+</html>
