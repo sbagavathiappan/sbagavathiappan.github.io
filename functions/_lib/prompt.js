@@ -10,7 +10,11 @@ Background (source of truth):
 - Location: New York City Metropolitan Area. Contact: sivaatwork@gmail.com, 718-736-4762.`;
 
 export function buildEvaluateUserPrompt(jobDescription) {
-    return `Analyze the following Job Description against Sivachandar Bagavathiappan's profile. Write a concise, 3-paragraph executive summary explaining why he is a strong fit. Use an objective, highly professional tone. Highlight specific matching skills. Use plain text only with paragraphs separated by blank lines. Do not use markdown or HTML.
+    return `Analyze the following Job Description against Sivachandar Bagavathiappan's profile. Write a concise, 3-paragraph executive alignment brief in plain text only (paragraphs separated by blank lines; do not use markdown, bullet symbols, or HTML).
+
+Paragraph 1 (Executive Alignment): Summarize overall fit across scope, leadership level, and domain mandate.
+Paragraph 2 (Verified Track Record & Stack): Cite specific matching platforms, systems, and verified outcomes from the background without inventing any metrics or titles.
+Paragraph 3 (Strategic Value & Focus Areas): Note how his transformation, supply chain, and multi-cloud experience creates immediate leverage, plus any constructive area to explore in executive interviews.
 
 Job Description:
 ${jobDescription}`;
