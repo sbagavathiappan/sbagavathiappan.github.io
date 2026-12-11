@@ -8,7 +8,7 @@
 ## Setup
 
 ```bash
-npm install
+npm install   # creates package-lock.json; commit lockfile when dependencies change
 cp .dev.vars.example .dev.vars   # Windows: copy .dev.vars.example .dev.vars
 ```
 
