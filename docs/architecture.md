@@ -84,8 +84,8 @@ Configuration: [wrangler.toml](../wrangler.toml).
 
 ## Frontend modules
 
-- **`js/main.js`** — IntersectionObserver reveal, infographic carousel scroll, mobile nav toggle.
-- **`js/chat.js`** — Modal, chat thread, `evaluateFit()`, all AI traffic via [api.md](./api.md).
+- **`js/main.js`** — IntersectionObserver reveal, multi-theme switcher, milestone domain filtering, interactive transformation blueprint switcher/inspector, mobile nav auto-close.
+- **`js/chat.js`** — Modal (Escape/focus restoration, starter prompts), chat thread, `evaluateFit()` with role presets & copy action, all AI traffic via [api.md](./api.md).
 
 ## Backend modules
 

@@ -42,7 +42,7 @@
           "url": "https://www.sivachandar.com/",
           "name": "Sivachandar Bagavathiappan | Senior Technology Executive",
           "description": "Sivachandar Bagavathiappan: Director, Product and Technology – International & Premium Brands at American Eagle Outfitters; 25+ years in digital transformation, omni-channel retail, supply chain, and multi-cloud. NYC Metro.",
-          "dateModified": "2025-12-11T00:00:00-05:00",
+          "dateModified": "2026-12-11T00:00:00-05:00",
           "mainEntity": { "@id": "https://www.sivachandar.com/#person" },
           "speakable": {
             "@type": "SpeakableSpecification",
@@ -54,7 +54,7 @@
           "@id": "https://www.sivachandar.com/#profilepage",
           "url": "https://www.sivachandar.com/",
           "dateCreated": "2024-01-01T00:00:00-05:00",
-          "dateModified": "2025-12-11T00:00:00-05:00",
+          "dateModified": "2026-12-11T00:00:00-05:00",
           "mainEntity": { "@id": "https://www.sivachandar.com/#person" },
           "hasPart": [
             { "@id": "https://www.sivachandar.com/#career" },
@@ -125,7 +125,7 @@
             "sameAs": [
             "https://www.linkedin.com/in/sivachandarb",
             "https://twitter.com/sivaatwork",
-            "https://www.facebook.com/iluchandru"
+            "https://www.youtube.com/watch?v=cBNurbN9TEc"
           ],
           "subjectOf": [
             { "@id": "https://www.sivachandar.com/#career" },
@@ -230,25 +230,35 @@
     }
     </script>
 
-    <!-- Brand tokens: canonical hex values in css/styles.css :root (Tailwind brand-* maps to those vars) -->
+    <!-- Brand tokens & initial theme hydration (zero-FOUC) -->
+    <script>
+      (function () {
+        var valid = { default: 1, bento: 1, terminal: 1, brutalist: 1, spatial: 1, analog: 1 };
+        try {
+          var saved = localStorage.getItem('sb-portfolio-theme');
+          if (saved && valid[saved]) document.documentElement.setAttribute('data-theme', saved);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- LIBRARIES -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
-    <!-- TYPOGRAPHY: Elegant Serif (Playfair) & Clean Sans (Inter) -->
+    <!-- TYPOGRAPHY: Playfair Display, Space Grotesk, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     
   <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        sans: ['var(--font-sans)', 'Inter', 'sans-serif'],
+                        serif: ['var(--font-display)', 'Playfair Display', 'serif'],
+                        mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
                     },
                     colors: {
                         brand: {
@@ -273,7 +283,7 @@
 <body class="font-sans text-brand-ink selection:bg-brand-accent selection:text-white">
 
     <!-- NAVIGATION -->
-    <nav class="site-nav fixed w-full z-50 border-b border-black/5 transition-all duration-300">
+    <nav class="site-nav fixed w-full z-50 transition-all duration-300">
         <div class="site-nav-glass glass" aria-hidden="true"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative">
             <div class="flex justify-between items-center h-full">
@@ -290,6 +300,70 @@
                     <a href="#contact" class="nav-link link-hover">Contact</a>
                 </div>
                 <div class="flex items-center gap-2 md:gap-3">
+                    <div class="theme-switcher" data-theme-switcher>
+                        <button type="button" class="theme-trigger" data-theme-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Switch visual theme">
+                            <i class="fas fa-palette" aria-hidden="true"></i>
+                            <span class="hidden sm:inline" data-theme-current-label>Default</span>
+                            <i class="fas fa-chevron-down text-[9px] opacity-70" aria-hidden="true"></i>
+                        </button>
+                        <div id="theme-menu" class="theme-menu hidden" role="menu" aria-label="Choose portfolio theme">
+                            <p class="theme-menu-heading">Visual Theme</p>
+                            <button type="button" class="theme-option is-active" role="menuitemradio" aria-checked="true" data-theme-option="default">
+                                <span class="theme-swatch" aria-hidden="true">
+                                    <i style="background:#f8f6f1"></i><i style="background:#0a0a0a"></i><i style="background:#b8956a"></i>
+                                </span>
+                                <span class="theme-option-copy">
+                                    <span class="theme-option-name">Default</span>
+                                    <span class="theme-option-desc">Obsidian &amp; antique gold editorial</span>
+                                </span>
+                            </button>
+                            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="bento">
+                                <span class="theme-swatch" aria-hidden="true">
+                                    <i style="background:#f1f5f9"></i><i style="background:#0f172a"></i><i style="background:#4f46e5"></i>
+                                </span>
+                                <span class="theme-option-copy">
+                                    <span class="theme-option-name">Bento Grid</span>
+                                    <span class="theme-option-desc">Modern tech modules &amp; indigo</span>
+                                </span>
+                            </button>
+                            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="terminal">
+                                <span class="theme-swatch" aria-hidden="true">
+                                    <i style="background:#060a07"></i><i style="background:#0d1910"></i><i style="background:#39ff7a"></i>
+                                </span>
+                                <span class="theme-option-copy">
+                                    <span class="theme-option-name">Retro Terminal</span>
+                                    <span class="theme-option-desc">Command-line phosphor &amp; CRT</span>
+                                </span>
+                            </button>
+                            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="brutalist">
+                                <span class="theme-swatch" aria-hidden="true">
+                                    <i style="background:#f4f1ea"></i><i style="background:#000000"></i><i style="background:#e11d48"></i>
+                                </span>
+                                <span class="theme-option-copy">
+                                    <span class="theme-option-name">Neo-Brutalist</span>
+                                    <span class="theme-option-desc">Swiss grid, hard ink &amp; vermilion</span>
+                                </span>
+                            </button>
+                            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="spatial">
+                                <span class="theme-swatch" aria-hidden="true">
+                                    <i style="background:#070b14"></i><i style="background:#172238"></i><i style="background:#7dd3fc"></i>
+                                </span>
+                                <span class="theme-option-copy">
+                                    <span class="theme-option-name">Spatial Dark</span>
+                                    <span class="theme-option-desc">Translucent glass &amp; aurora depth</span>
+                                </span>
+                            </button>
+                            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-option="analog">
+                                <span class="theme-swatch" aria-hidden="true">
+                                    <i style="background:#f2eadc"></i><i style="background:#231b14"></i><i style="background:#a44a2a"></i>
+                                </span>
+                                <span class="theme-option-copy">
+                                    <span class="theme-option-name">Tactile Analog</span>
+                                    <span class="theme-option-desc">Archival paper &amp; terracotta ink</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
                     <button type="button" data-action="download-resume" class="nav-resume-cta hidden md:inline-flex" aria-label="Download 2-page executive PDF resume">
                         <i class="fas fa-download" aria-hidden="true"></i>
                         <span>Download Resume</span>
@@ -311,18 +385,18 @@
 <main id="content" role="main">
 
     <!-- IMMERSIVE HERO -->
-    <header id="home" class="site-hero relative text-brand-pearl overflow-hidden">
+    <header id="home" class="site-hero relative overflow-hidden">
         <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(100%,28rem)] h-64 bg-brand-accent/10 rounded-full blur-[80px] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none"></div>
+        <div class="hero-grid-pattern absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
             <p class="eyebrow text-brand-accent mb-2">Senior Technology Executive</p>
 
             <h1 class="hero-title">
-                Sivachandar <span class="italic font-light text-brand-pearl/90">Bagavathiappan</span>
+                Sivachandar <span class="italic font-light opacity-90">Bagavathiappan</span>
             </h1>
 
-            <p class="hero-lede text-brand-pearl/75 max-w-xl mx-auto font-light reveal reveal-delay-1">
+            <p class="hero-lede max-w-xl mx-auto font-light reveal reveal-delay-1">
                 Digital &amp; data transformation at global scale—omni-channel retail, supply chain platforms, multi-cloud architecture, and high-performing engineering teams.
             </p>
 
@@ -366,10 +440,6 @@
     <section class="profile-band section-block-tight reveal">
         <details class="profile-details page-shell page-shell--narrow">
             <summary class="profile-details-summary">Read full executive profile</summary>
-            <ul id="resume-education" class="sr-only" aria-hidden="true">
-                <li>Bachelor of Technology (B.Tech.) — Anna University (1997 – 2001)</li>
-                <li>Post Graduate Diploma in Business Administration — Symbiosis Centre for Distance Learning</li>
-            </ul>
             <div class="prose-compact font-light text-left mt-4" id="about-detail">
                 <p>
                     Performance-driven technology executive with 25+ years executing complex digital transformations and leading enterprise engineering teams. Proven track record of translating business vision into scalable, high-performance solutions across eCommerce, supply chain, CRM, and data engineering.
@@ -389,84 +459,150 @@
         <div class="page-shell page-shell--narrow">
             <header class="section-header reveal">
                 <p class="eyebrow">Track Record</p>
-                <h3 class="section-title text-brand-ink">Career Milestones</h3>
+                <h2 class="section-title text-brand-ink">Career Milestones</h2>
                 <p class="section-desc">Twenty-five-plus years of execution, scale, and digital growth across retail, grocery, logistics, and enterprise platforms.</p>
             </header>
 
+            <div class="milestone-toolbar reveal" role="region" aria-label="Filter career milestones by domain">
+                <div class="filter-pills">
+                    <button type="button" class="filter-pill is-active" data-milestone-filter="all" aria-pressed="true">All (5)</button>
+                    <button type="button" class="filter-pill" data-milestone-filter="omnichannel" aria-pressed="false">Omnichannel &amp; Retail</button>
+                    <button type="button" class="filter-pill" data-milestone-filter="supply-chain" aria-pressed="false">Supply Chain &amp; WMS</button>
+                    <button type="button" class="filter-pill" data-milestone-filter="data-cloud" aria-pressed="false">Data &amp; Multi-Cloud</button>
+                    <button type="button" class="filter-pill" data-milestone-filter="leadership" aria-pressed="false">Org &amp; Budget Scale</button>
+                </div>
+                <p id="milestone-filter-status" class="milestone-filter-status" aria-live="polite">Showing all 5 career milestones</p>
+            </div>
+
             <div class="milestone-stack reveal">
-                <article class="milestone-card">
+                <article class="milestone-card" data-domains="omnichannel supply-chain data-cloud leadership">
                     <header class="milestone-head">
                         <p class="milestone-dates"><time datetime="2024-07">Jul 2024</time> — Present</p>
                         <div class="milestone-role">
-                            <h4 class="milestone-title">Director, Product &amp; Technology — International &amp; Premium Brands</h4>
-                            <p class="milestone-org">American Eagle Outfitters Inc.</p>
+                            <h3 class="milestone-title">Director, Product &amp; Technology — International &amp; Premium Brands</h3>
+                            <p class="milestone-org">American Eagle Outfitters Inc. · NYC Metro</p>
                         </div>
                     </header>
                     <ul class="milestone-points">
-                        <li>Global customer &amp; associate technology aligned to international growth.</li>
-                        <li>Omni-channel: Shopify, ATG, Bloomreach; PLM, WMS, Sterling OMS, 3PL (DHL, Maersk).</li>
-                        <li>Data: BigQuery, Looker, DuckDB, Airflow, Data Fusion; GCP microservices.</li>
+                        <li>Global customer &amp; associate technology aligned to international growth objectives.</li>
+                        <li>Omni-channel: Shopify, ATG, Bloomreach CRM; BambooRose PLM, WMS, Sterling OMS, 3PL (DHL, Maersk), Anaplan.</li>
+                        <li>Data &amp; Cloud: BigQuery, Looker, DuckDB, Airflow, Google Cloud Data Fusion, Tableau, Metric Insights; GCP microservices.</li>
                     </ul>
+                    <details class="milestone-brief">
+                        <summary class="milestone-brief-summary">Architecture &amp; leadership context</summary>
+                        <p class="milestone-brief-body">
+                            Directs product and engineering roadmaps across international web, mobile, and POS experiences—unifying localized Bloomreach engagement, 3PL logistics (DHL, Maersk), and GCP-native data pipelines powering global commercial and supply-chain decisions.
+                        </p>
+                    </details>
                 </article>
 
-                <article class="milestone-card">
+                <article class="milestone-card" data-domains="omnichannel supply-chain data-cloud leadership">
                     <header class="milestone-head">
                         <p class="milestone-dates"><time datetime="2016-01">Jan 2016</time> — <time datetime="2024-07">Jul 2024</time></p>
                         <div class="milestone-role">
-                            <h4 class="milestone-title">Senior Director, Application Development</h4>
-                            <p class="milestone-org">FreshDirect</p>
+                            <h3 class="milestone-title">Senior Director, Application Development</h3>
+                            <p class="milestone-org">FreshDirect · Bronx, NY</p>
+                            <span class="milestone-arc-badge"><i class="fas fa-arrow-trend-up text-[10px]" aria-hidden="true"></i> 17-Year Progression · Lead Dev → Manager → Senior Director</span>
                         </div>
                     </header>
                     <ul class="milestone-points">
-                        <li><strong>43%</strong> online delivery growth; unified CX, loyalty, CDP, personalization.</li>
+                        <li><strong>43%</strong> online delivery growth; unified CX, loyalty, CDP, and personalization.</li>
                         <li><strong>700K sq. ft.</strong> flagship DC &amp; plant—doubled capacity (Manhattan WMS, Honeywell WES).</li>
-                        <li>On-demand <strong>2-hour delivery</strong> (#Foodkick / #Express); open-source eCommerce migration.</li>
-                        <li>Modernization: Next.js, React, React Native, Kubernetes, MongoDB, Redis.</li>
+                        <li>On-demand <strong>2-hour delivery</strong> (#Foodkick / #Express); open-source eCommerce migration for Opex savings.</li>
+                        <li>Modernization: Next.js, React, React Native, Kubernetes, EdgeWorkers, MongoDB, Redis, Realm.</li>
                     </ul>
+                    <details class="milestone-brief">
+                        <summary class="milestone-brief-summary">Architecture &amp; leadership context</summary>
+                        <p class="milestone-brief-body">
+                            Led eCommerce (web &amp; mobile), BackOffice (CMS/PIM/CRM), and Logistics engineering. Balanced multi-year cloud-native modernization with physical plant expansion—integrating Manhattan WMS and Honeywell WES alongside an end-to-end 2-hour delivery launch.
+                        </p>
+                    </details>
                 </article>
 
-                <article class="milestone-card">
+                <article class="milestone-card" data-domains="omnichannel supply-chain leadership">
                     <header class="milestone-head">
                         <p class="milestone-dates"><time datetime="2007">2007</time> — <time datetime="2016">2016</time></p>
                         <div class="milestone-role">
-                            <h4 class="milestone-title">Manager &amp; Lead Developer, Application Development</h4>
-                            <p class="milestone-org">FreshDirect</p>
+                            <h3 class="milestone-title">Manager &amp; Lead Developer, Application Development</h3>
+                            <p class="milestone-org">FreshDirect · NYC Metro</p>
+                            <span class="milestone-arc-badge"><i class="fas fa-users text-[10px]" aria-hidden="true"></i> Scaled team 3 → 11 → 25+ · $5M+ Budget</span>
                         </div>
                     </header>
                     <ul class="milestone-points">
-                        <li><strong>$5M+</strong> budget, <strong>25+</strong> team; scaled engineers <strong>3 → 11</strong>.</li>
-                        <li>Roadnet routing, PickCart, iOS commerce; MultiPlant, zone pricing, promotion engine.</li>
+                        <li><strong>$5M+</strong> annual budget, <strong>25+</strong> personnel (2010–2016); scaled developers <strong>3 → 11</strong> (2007–2010).</li>
+                        <li>Roadnet dynamic routing, PickCart, iOS commerce; MultiPlant, zone pricing, custom promotion engine.</li>
                         <li>Web Awards — Best UX; <em>Supermarket News</em> — Best Online Experience.</li>
                     </ul>
+                    <details class="milestone-brief">
+                        <summary class="milestone-brief-summary">Architecture &amp; leadership context</summary>
+                        <p class="milestone-brief-body">
+                            Instituted customized Agile/SDLC, QA release rigor, and SLA-backed support workflows, while executing Oracle 9i–12c and WebLogic upgrades, CDN/load-testing standards, Visa/MC PCI compliance, and NY State liquor law compliance.
+                        </p>
+                    </details>
                 </article>
 
-                <article class="milestone-card">
+                <article class="milestone-card" data-domains="supply-chain data-cloud">
                     <header class="milestone-head">
                         <p class="milestone-dates"><time datetime="2005">2005</time> — <time datetime="2007">2007</time></p>
                         <div class="milestone-role">
-                            <h4 class="milestone-title">Senior Consultant</h4>
-                            <p class="milestone-org">Bahwan CyberTek Inc. · Covansys</p>
+                            <h3 class="milestone-title">Senior Consultant</h3>
+                            <p class="milestone-org">Bahwan CyberTek Inc. (Albany, NY) · Covansys (Dubai, UAE)</p>
                         </div>
                     </header>
                     <ul class="milestone-points">
-                        <li>HA Outbreak Management &amp; Counter Measure Response systems (Bahwan).</li>
-                        <li>Chameleon cargo (dnata &amp; Emirates SkyCargo); WebLogic &amp; Veritas clustering (Covansys).</li>
+                        <li>HA Outbreak Management &amp; Counter Measure Response systems; GWT/DOJO custom forms API (Bahwan).</li>
+                        <li>Technology Owner for <em>Chameleon</em> cargo (dnata &amp; Emirates SkyCargo); Kuwait NAS rollout (Covansys).</li>
+                        <li>BEA WebLogic active-active clusters &amp; Veritas Cluster Service; <em>Skychain</em> HA architecture.</li>
                     </ul>
+                    <details class="milestone-brief">
+                        <summary class="milestone-brief-summary">Architecture &amp; leadership context</summary>
+                        <p class="milestone-brief-body">
+                            Delivered mission-critical, high-availability systems across public health and international aviation cargo—reducing planned downtime through primary/standby clustering and performance benchmarking.
+                        </p>
+                    </details>
                 </article>
 
-                <article class="milestone-card">
+                <article class="milestone-card" data-domains="data-cloud leadership">
                     <header class="milestone-head">
                         <p class="milestone-dates"><time datetime="2002">2002</time> — <time datetime="2005">2005</time></p>
                         <div class="milestone-role">
-                            <h4 class="milestone-title">Module Lead</h4>
-                            <p class="milestone-org">Wipro Technologies</p>
+                            <h3 class="milestone-title">Module Lead</h3>
+                            <p class="milestone-org">Wipro Technologies · Chennai, India</p>
                         </div>
                     </header>
                     <ul class="milestone-points">
-                        <li>Java/J2EE, SAP NetWeaver for Deloitte Tax, Waste Management, Wyndham.</li>
-                        <li>Earlier: Software Engineer, Object Interactive Technologies (2001–2002).</li>
+                        <li>Java/J2EE, SAP NetWeaver, Oracle, and SQL Server delivery for Deloitte Tax Technologies, Waste Management, and Wyndham.</li>
+                        <li>Pre-sales technical design &amp; client negotiations; earlier Software Engineer at Object Interactive (2001–2002).</li>
                     </ul>
                 </article>
+            </div>
+
+            <!-- Recognition, Education & Certifications -->
+            <div class="credentials-block reveal" aria-labelledby="credentials-heading">
+                <h3 id="credentials-heading" class="credentials-heading">Recognition, Education &amp; Credentials</h3>
+                <div class="credentials-grid">
+                    <div class="credential-card">
+                        <p class="credential-eyebrow"><i class="fas fa-award" aria-hidden="true"></i> Industry Recognition</p>
+                        <ul class="credential-list">
+                            <li><strong>Web Awards</strong> — Best User Experience</li>
+                            <li><strong>Supermarket News</strong> — Best Online Experience</li>
+                        </ul>
+                    </div>
+                    <div class="credential-card">
+                        <p class="credential-eyebrow"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</p>
+                        <ul class="credential-list">
+                            <li><strong>B.Tech.</strong> — Anna University (1997–2001)</li>
+                            <li><strong>PG Diploma, Business Administration</strong> — Symbiosis Centre for Distance Learning</li>
+                        </ul>
+                    </div>
+                    <div class="credential-card">
+                        <p class="credential-eyebrow"><i class="fas fa-certificate" aria-hidden="true"></i> Certifications</p>
+                        <ul class="credential-list">
+                            <li><strong>SCJD</strong> — Sun Certified Java Developer</li>
+                            <li><strong>SMC</strong> — Scrum Master Certified</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -476,7 +612,7 @@
         <div class="page-shell">
             <header class="section-header reveal">
                 <p class="eyebrow">Expertise</p>
-                <h3 class="section-title text-brand-ink">Domains &amp; delivery</h3>
+                <h2 class="section-title text-brand-ink">Domains &amp; delivery</h2>
                 <p class="section-desc">Core industries, technology ecosystem, and leadership capabilities supporting global product and platform execution.</p>
             </header>
 
@@ -489,7 +625,7 @@
                     <div class="space-y-5">
                         <div>
                             <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
-                                <i class="fas fa-layer-group text-brand-accent"></i> Core Focus
+                                <i class="fas fa-layer-group text-brand-accent" aria-hidden="true"></i> Core Focus
                             </h4>
                             <div class="flex flex-wrap gap-2">
                                 <span class="tag tag--light">Omnichannel Retail</span>
@@ -501,7 +637,7 @@
 
                         <div>
                             <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
-                                <i class="fas fa-microchip text-brand-accent"></i> Tech Ecosystem
+                                <i class="fas fa-microchip text-brand-accent" aria-hidden="true"></i> Tech Ecosystem
                             </h4>
                             <div class="flex flex-wrap gap-2">
                                 <span class="tag tag--dark">Enterprise Architecture</span>
@@ -514,131 +650,424 @@
 
                         <div>
                             <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
-                                <i class="fas fa-chess-knight text-brand-accent"></i> Delivery Leadership
+                                <i class="fas fa-chess-knight text-brand-accent" aria-hidden="true"></i> Delivery Leadership
                             </h4>
-                            <div class="grid grid-cols-2 gap-y-2 text-sm text-brand-ink/70 font-light">
+                            <div class="grid grid-cols-2 gap-y-2 text-sm ui-body-muted font-light">
                                 <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Technology Strategy</div>
-                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Vendor & 3PL Integration</div>
-                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> PCI & Regulatory Compliance</div>
+                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Vendor &amp; 3PL Integration</div>
+                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> PCI &amp; Regulatory Compliance</div>
                                 <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Agile / Custom SDLC</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="media-frame reveal reveal-delay-2">
-                    <iframe
-                        src="https://www.youtube.com/embed/cBNurbN9TEc?enablejsapi=1&amp;origin=https://www.sivachandar.com"
-                        title="Sivachandar Bagavathiappan — Leading Transformation"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                        loading="lazy"></iframe>
+                <div class="media-card reveal reveal-delay-2">
+                    <div class="media-frame">
+                        <iframe
+                            src="https://www.youtube.com/embed/cBNurbN9TEc?enablejsapi=1&amp;origin=https://www.sivachandar.com"
+                            title="Sivachandar Bagavathiappan — Leading Transformation"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                    </div>
+                    <p class="media-caption">
+                        <span><strong>Executive Overview</strong> · Digital &amp; supply-chain transformation</span>
+                        <span>Video</span>
+                    </p>
                 </div>
 
             </div>
 
-            <!-- Full-Width Infographics Carousel -->
-            <div class="mt-10 md:mt-12 reveal reveal-delay-3 w-full relative">
-                <div class="flex justify-between items-end gap-4 mb-4">
+            <!-- Interactive Transformation Blueprints -->
+            <div id="blueprint-showcase" class="blueprint-shell reveal reveal-delay-3">
+                <div class="blueprint-header">
                     <header class="section-header mb-0">
-                        <p class="eyebrow">Portfolio</p>
-                        <h4 class="section-title text-brand-ink" style="font-size: clamp(1.15rem, 2vw + 0.5rem, 1.5rem);">Strategic overviews</h4>
+                        <p class="eyebrow">Architecture Case Studies</p>
+                        <h3 class="section-title text-brand-ink" style="font-size: clamp(1.15rem, 2vw + 0.5rem, 1.5rem);">Transformation blueprints</h3>
                     </header>
-                    <div class="flex gap-4">
-                        <button type="button" data-action="carousel" data-direction="left" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll left">
-                            <i class="fas fa-chevron-left text-sm" aria-hidden="true"></i>
+                    <div class="blueprint-nav-btns">
+                        <button type="button" class="blueprint-nav-btn" data-blueprint-nav="prev" aria-label="Previous blueprint">
+                            <i class="fas fa-chevron-left text-xs" aria-hidden="true"></i>
                         </button>
-                        <button type="button" data-action="carousel" data-direction="right" class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:bg-brand-ink hover:text-white hover:border-brand-ink transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Scroll right">
-                            <i class="fas fa-chevron-right text-sm" aria-hidden="true"></i>
+                        <button type="button" class="blueprint-nav-btn" data-blueprint-nav="next" aria-label="Next blueprint">
+                            <i class="fas fa-chevron-right text-xs" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Full bleed container -->
-                <div class="w-full overflow-hidden -mx-6 lg:-mx-8 px-6 lg:px-8">
-                    <div id="info-carousel" class="carousel-track flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-4 pb-4" style="padding-right: 18vw;"> 
-                        
-                        <!-- Slide 1 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info1.png" alt="Strategic Impact & Achievements" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. I</p>
-                                <p class="carousel-slide-title">Strategic Impact & Achievements</p>
+                <div class="blueprint-tabs" role="tablist" aria-label="Transformation architecture blueprints">
+                    <button type="button" id="bp-tab-0" class="blueprint-tab is-active" role="tab" aria-selected="true" aria-controls="bp-panel-0" data-blueprint-tab="0">
+                        <span class="blueprint-tab-num">Blueprint 01</span>
+                        <span class="blueprint-tab-name">Global Omnichannel &amp; Data</span>
+                    </button>
+                    <button type="button" id="bp-tab-1" class="blueprint-tab" role="tab" aria-selected="false" aria-controls="bp-panel-1" tabindex="-1" data-blueprint-tab="1">
+                        <span class="blueprint-tab-num">Blueprint 02</span>
+                        <span class="blueprint-tab-name">700K DC &amp; 43% Scale</span>
+                    </button>
+                    <button type="button" id="bp-tab-2" class="blueprint-tab" role="tab" aria-selected="false" aria-controls="bp-panel-2" tabindex="-1" data-blueprint-tab="2">
+                        <span class="blueprint-tab-num">Blueprint 03</span>
+                        <span class="blueprint-tab-name">2-Hr On-Demand &amp; Routing</span>
+                    </button>
+                    <button type="button" id="bp-tab-3" class="blueprint-tab" role="tab" aria-selected="false" aria-controls="bp-panel-3" tabindex="-1" data-blueprint-tab="3">
+                        <span class="blueprint-tab-num">Blueprint 04</span>
+                        <span class="blueprint-tab-name">Mission-Critical HA Systems</span>
+                    </button>
+                </div>
+
+                <!-- Panel 1: AEO -->
+                <div id="bp-panel-0" class="blueprint-card" role="tabpanel" aria-labelledby="bp-tab-0" data-blueprint-panel="0">
+                    <div class="blueprint-top">
+                        <div>
+                            <p class="eyebrow">American Eagle Outfitters · Jul 2024 — Present</p>
+                            <h4 class="blueprint-title">International &amp; Premium Brands Ecosystem</h4>
+                            <p class="blueprint-sub">Connecting localized storefront &amp; POS touchpoints to global 3PL fulfillment and GCP data intelligence. Select any layer to inspect.</p>
+                        </div>
+                        <div class="blueprint-kpi-row">
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">Global</span>
+                                <span class="blueprint-kpi-lbl">Customer &amp; POS</span>
+                            </div>
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">GCP</span>
+                                <span class="blueprint-kpi-lbl">Microservices &amp; BI</span>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Slide 2 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info2.png" alt="Performance Metrics & Growth" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. II</p>
-                                <p class="carousel-slide-title">Performance Metrics & Growth</p>
+                    <div class="blueprint-flow">
+                        <button type="button" class="blueprint-node is-selected" data-blueprint-node aria-pressed="true"
+                            data-node-title="01 · Localized Customer &amp; Associate Touchpoints"
+                            data-node-desc="Oversees international web, mobile, and POS systems across Shopify, ATG, and custom platforms, paired with Bloomreach CRM for localized customer personalization."
+                            data-node-prompt="How do you coordinate Shopify, ATG, and Bloomreach CRM across international markets at American Eagle Outfitters?">
+                            <span class="blueprint-node-layer"><i class="fas fa-store" aria-hidden="true"></i> Experience</span>
+                            <span class="blueprint-node-title">Shopify · ATG · POS</span>
+                            <span class="blueprint-node-stack">Bloomreach CRM · Localized Web &amp; Mobile</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="02 · Merchandising, PLM &amp; Order Orchestration"
+                            data-node-desc="Aligns BambooRose PLM, Sterling OMS, and Warehouse Management Systems (WMS) with Anaplan demand forecasting to keep inventory and product flow synchronized."
+                            data-node-prompt="How do BambooRose PLM, Sterling OMS, WMS, and Anaplan work together in your retail architecture?">
+                            <span class="blueprint-node-layer"><i class="fas fa-boxes-stacked" aria-hidden="true"></i> Core Ops</span>
+                            <span class="blueprint-node-title">PLM · WMS · Sterling OMS</span>
+                            <span class="blueprint-node-stack">BambooRose · Anaplan Planning</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="03 · Global 3PL &amp; Marketplace Microservices"
+                            data-node-desc="Leads partner, marketplace, and third-party logistics integrations (DHL, Maersk) built on secure, high-performance GCP microservices."
+                            data-node-prompt="What was your approach to 3PL integrations with DHL and Maersk using GCP microservices?">
+                            <span class="blueprint-node-layer"><i class="fas fa-globe" aria-hidden="true"></i> Fulfillment</span>
+                            <span class="blueprint-node-title">3PL &amp; Marketplaces</span>
+                            <span class="blueprint-node-stack">DHL · Maersk · GCP Microservices</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="04 · Enterprise Data &amp; Analytics Platform"
+                            data-node-desc="Advances enterprise data pipelines via BigQuery, Apache Airflow, Google Cloud Data Fusion, and DuckDB—delivering decision intelligence in Looker, Tableau, and Metric Insights."
+                            data-node-prompt="Walk me through your enterprise data engineering stack with BigQuery, Airflow, Data Fusion, and Looker.">
+                            <span class="blueprint-node-layer"><i class="fas fa-database" aria-hidden="true"></i> Intelligence</span>
+                            <span class="blueprint-node-title">BigQuery &amp; Data Fusion</span>
+                            <span class="blueprint-node-stack">Airflow · DuckDB · Looker · Tableau</span>
+                        </button>
+                    </div>
+
+                    <div class="blueprint-inspector">
+                        <div class="blueprint-inspector-copy">
+                            <p class="blueprint-inspector-title" data-inspector-title></p>
+                            <p class="blueprint-inspector-desc" data-inspector-desc></p>
+                        </div>
+                        <button type="button" class="btn btn--outline-light shrink-0" data-inspector-ask data-chat-prompt="">
+                            <i class="fas fa-sparkles text-brand-accent text-xs" aria-hidden="true"></i> Ask AI Twin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: FreshDirect Modernization & 700K DC -->
+                <div id="bp-panel-1" class="blueprint-card hidden" role="tabpanel" aria-labelledby="bp-tab-1" aria-hidden="true" data-blueprint-panel="1">
+                    <div class="blueprint-top">
+                        <div>
+                            <p class="eyebrow">FreshDirect · Jan 2016 — Jul 2024</p>
+                            <h4 class="blueprint-title">700,000 sq. ft. Flagship DC &amp; Cloud-Native Modernization</h4>
+                            <p class="blueprint-sub">Multi-year digital transformation pairing modern open-source storefront architecture with automated warehouse execution.</p>
+                        </div>
+                        <div class="blueprint-kpi-row">
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">+43%</span>
+                                <span class="blueprint-kpi-lbl">Delivery Growth</span>
+                            </div>
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">700K sf</span>
+                                <span class="blueprint-kpi-lbl">2x Plant Capacity</span>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Slide 3 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info3.png" alt="Digital & Data Architecture" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. III</p>
-                                <p class="carousel-slide-title">Digital & Data Architecture</p>
+                    <div class="blueprint-flow">
+                        <button type="button" class="blueprint-node is-selected" data-blueprint-node aria-pressed="true"
+                            data-node-title="01 · Open-Source Digital Storefront Migration"
+                            data-node-desc="Directed migration from the legacy eCommerce stack to Next.js, React, React Native, and EdgeWorkers—delivering unified CX while achieving significant Opex cost reductions."
+                            data-node-prompt="How did you migrate FreshDirect's legacy eCommerce stack to Next.js and React while reducing Opex?">
+                            <span class="blueprint-node-layer"><i class="fas fa-laptop-code" aria-hidden="true"></i> Storefront</span>
+                            <span class="blueprint-node-title">Next.js · React Native</span>
+                            <span class="blueprint-node-stack">EdgeWorkers · Legacy Open-Source Migration</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="02 · Unified CX, Loyalty &amp; CDP"
+                            data-node-desc="Enabled unified customer experience, personalization, loyalty, and Customer Data Platform capabilities across web, mobile, and BackOffice CMS/PIM/CRM teams."
+                            data-node-prompt="How did you unify personalization, loyalty, and CDP across FreshDirect's web and mobile channels?">
+                            <span class="blueprint-node-layer"><i class="fas fa-heart" aria-hidden="true"></i> Engagement</span>
+                            <span class="blueprint-node-title">Unified CX &amp; CDP</span>
+                            <span class="blueprint-node-stack">Loyalty · Personalization · CMS/PIM/CRM</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="03 · Kubernetes &amp; High-Throughput Data Tier"
+                            data-node-desc="Scaled cloud-native services on Kubernetes, Redis, MongoDB, and Realm to absorb geographic expansion and sustain 43% growth in online grocery delivery."
+                            data-node-prompt="What architecture decisions on Kubernetes, Redis, and MongoDB enabled FreshDirect's 43% delivery growth?">
+                            <span class="blueprint-node-layer"><i class="fas fa-server" aria-hidden="true"></i> Platform</span>
+                            <span class="blueprint-node-title">Kubernetes &amp; Data</span>
+                            <span class="blueprint-node-stack">MongoDB · Redis · Realm</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="04 · Flagship Automated Distribution Center"
+                            data-node-desc="Led eCommerce, BackOffice, and Logistics technology for the 700,000 sq. ft. Bronx Distribution Center and manufacturing plant—doubling capacity via Manhattan WMS and Honeywell WES."
+                            data-node-prompt="Walk me through launching the 700,000 sq. ft. FreshDirect distribution center with Manhattan WMS and Honeywell WES.">
+                            <span class="blueprint-node-layer"><i class="fas fa-warehouse" aria-hidden="true"></i> Physical DC</span>
+                            <span class="blueprint-node-title">Manhattan WMS &amp; WES</span>
+                            <span class="blueprint-node-stack">700K sq. ft. Plant · Honeywell WES</span>
+                        </button>
+                    </div>
+
+                    <div class="blueprint-inspector">
+                        <div class="blueprint-inspector-copy">
+                            <p class="blueprint-inspector-title" data-inspector-title></p>
+                            <p class="blueprint-inspector-desc" data-inspector-desc></p>
+                        </div>
+                        <button type="button" class="btn btn--outline-light shrink-0" data-inspector-ask data-chat-prompt="">
+                            <i class="fas fa-sparkles text-brand-accent text-xs" aria-hidden="true"></i> Ask AI Twin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: On-Demand 2-Hour & Logistics -->
+                <div id="bp-panel-2" class="blueprint-card hidden" role="tabpanel" aria-labelledby="bp-tab-2" aria-hidden="true" data-blueprint-panel="2">
+                    <div class="blueprint-top">
+                        <div>
+                            <p class="eyebrow">FreshDirect · 2007 — 2024</p>
+                            <h4 class="blueprint-title">On-Demand 2-Hour Delivery &amp; Custom Logistics</h4>
+                            <p class="blueprint-sub">Launching #Foodkick / #Express end-to-end alongside custom routing, pick-cart systems, and award-winning UX.</p>
+                        </div>
+                        <div class="blueprint-kpi-row">
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">2-Hour</span>
+                                <span class="blueprint-kpi-lbl">On-Demand SLA</span>
+                            </div>
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">$5M+ / 25+</span>
+                                <span class="blueprint-kpi-lbl">Budget &amp; Team</span>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Slide 4 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info4.png" alt="The Strategic Journey" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. IV</p>
-                                <p class="carousel-slide-title">The Strategic Journey</p>
+                    <div class="blueprint-flow">
+                        <button type="button" class="blueprint-node is-selected" data-blueprint-node aria-pressed="true"
+                            data-node-title="01 · #Foodkick / #Express On-Demand Launch"
+                            data-node-desc="Delivered end-to-end technology for FreshDirect's on-demand 2-hour delivery business, connecting mobile commerce directly to rapid micro-fulfillment."
+                            data-node-prompt="How did you deliver the end-to-end technology for FreshDirect's 2-hour #Foodkick / #Express business?">
+                            <span class="blueprint-node-layer"><i class="fas fa-bolt" aria-hidden="true"></i> Rapid Commerce</span>
+                            <span class="blueprint-node-title">#Foodkick / #Express</span>
+                            <span class="blueprint-node-stack">2-Hour On-Demand · iOS Mobile Commerce</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="02 · MultiPlant, Zone Pricing &amp; Promotions"
+                            data-node-desc="Led engineering teams delivering MultiPlant architecture, Zone Pricing, custom Promotion Engine, and Google/Facebook Merchant integrations."
+                            data-node-prompt="Tell me about building MultiPlant architecture, zone pricing, and the custom promotion engine at FreshDirect.">
+                            <span class="blueprint-node-layer"><i class="fas fa-tags" aria-hidden="true"></i> Merchandising</span>
+                            <span class="blueprint-node-title">MultiPlant &amp; Pricing</span>
+                            <span class="blueprint-node-stack">Zone Pricing · Custom Promo Engine</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="03 · PickCart &amp; Roadnet Dynamic Routing"
+                            data-node-desc="Designed and built a custom PickCart warehouse system and Roadnet dynamic logistics routing engine to optimize picking speed and last-mile delivery."
+                            data-node-prompt="What problems did your custom PickCart system and Roadnet dynamic routing engine solve?">
+                            <span class="blueprint-node-layer"><i class="fas fa-route" aria-hidden="true"></i> Last Mile</span>
+                            <span class="blueprint-node-title">PickCart &amp; Roadnet</span>
+                            <span class="blueprint-node-stack">Dynamic Routing · Fulfillment Ops</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="04 · Operational Rigor, Compliance &amp; UX Awards"
+                            data-node-desc="Established CDN, load testing, fraud processing, Visa/MC PCI and NY liquor compliance, earning Web Awards (Best UX) and Supermarket News (Best Online Experience)."
+                            data-node-prompt="How did you establish release rigor, PCI compliance, and award-winning UX while scaling the FreshDirect team?">
+                            <span class="blueprint-node-layer"><i class="fas fa-shield-halved" aria-hidden="true"></i> Governance</span>
+                            <span class="blueprint-node-title">PCI &amp; Award UX</span>
+                            <span class="blueprint-node-stack">SLA Ops · Web Awards · Supermarket News</span>
+                        </button>
+                    </div>
+
+                    <div class="blueprint-inspector">
+                        <div class="blueprint-inspector-copy">
+                            <p class="blueprint-inspector-title" data-inspector-title></p>
+                            <p class="blueprint-inspector-desc" data-inspector-desc></p>
+                        </div>
+                        <button type="button" class="btn btn--outline-light shrink-0" data-inspector-ask data-chat-prompt="">
+                            <i class="fas fa-sparkles text-brand-accent text-xs" aria-hidden="true"></i> Ask AI Twin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Early HA & Global Consulting -->
+                <div id="bp-panel-3" class="blueprint-card hidden" role="tabpanel" aria-labelledby="bp-tab-3" aria-hidden="true" data-blueprint-panel="3">
+                    <div class="blueprint-top">
+                        <div>
+                            <p class="eyebrow">Covansys · Bahwan CyberTek · Wipro · 2001 — 2007</p>
+                            <h4 class="blueprint-title">High-Availability Aviation, Public Health &amp; Global Consulting</h4>
+                            <p class="blueprint-sub">Engineering active-active fault-tolerant systems across Dubai, Albany, and global enterprise clients.</p>
+                        </div>
+                        <div class="blueprint-kpi-row">
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">Active-Active</span>
+                                <span class="blueprint-kpi-lbl">HA Clustering</span>
+                            </div>
+                            <div class="blueprint-kpi">
+                                <span class="blueprint-kpi-val">Global</span>
+                                <span class="blueprint-kpi-lbl">UAE · US · India</span>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Slide 5 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info5.png" alt="Global Modernization Impacts" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. V</p>
-                                <p class="carousel-slide-title">Global Modernization Impacts</p>
-                            </div>
+                    <div class="blueprint-flow">
+                        <button type="button" class="blueprint-node is-selected" data-blueprint-node aria-pressed="true"
+                            data-node-title="01 · Aviation Cargo Technology Ownership (Dubai)"
+                            data-node-desc="Served as Technology Owner for Chameleon cargo ground handling (dnata Cargo &amp; Emirates SkyCargo), led Kuwait NAS implementation, and contributed to Skychain architecture."
+                            data-node-prompt="Tell me about serving as Technology Owner for Chameleon and Skychain aviation cargo systems in Dubai.">
+                            <span class="blueprint-node-layer"><i class="fas fa-plane" aria-hidden="true"></i> Covansys</span>
+                            <span class="blueprint-node-title">Chameleon &amp; Skychain</span>
+                            <span class="blueprint-node-stack">dnata · Emirates SkyCargo · Kuwait NAS</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="02 · Zero-Downtime Clustering &amp; Failover"
+                            data-node-desc="Implemented BEA WebLogic active-active clusters and Veritas Cluster Service to reduce planned downtime and manage primary/standby failover."
+                            data-node-prompt="How did your early WebLogic active-active and Veritas clustering work shape your reliability standards?">
+                            <span class="blueprint-node-layer"><i class="fas fa-network-wired" aria-hidden="true"></i> Reliability</span>
+                            <span class="blueprint-node-title">WebLogic &amp; Veritas HA</span>
+                            <span class="blueprint-node-stack">Active-Active Failover · SLA Tuning</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="03 · Outbreak Management &amp; Forms API (Albany, NY)"
+                            data-node-desc="Led HA architecture for Outbreak Management and Counter Measure Response systems at Bahwan CyberTek, plus a custom GWT &amp; DOJO data-entry forms renderer API."
+                            data-node-prompt="What did you build for the Outbreak Management HA architecture and custom GWT/DOJO forms platform at Bahwan CyberTek?">
+                            <span class="blueprint-node-layer"><i class="fas fa-notes-medical" aria-hidden="true"></i> Bahwan CyberTek</span>
+                            <span class="blueprint-node-title">HA Outbreak Systems</span>
+                            <span class="blueprint-node-stack">GWT · DOJO Forms Renderer API</span>
+                        </button>
+                        <div class="blueprint-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <button type="button" class="blueprint-node" data-blueprint-node aria-pressed="false"
+                            data-node-title="04 · Enterprise Consulting Delivery (Wipro)"
+                            data-node-desc="Led engineering teams delivering Java/J2EE, SAP NetWeaver, Oracle, and SQL Server solutions plus pre-sales design for Deloitte Tax, Waste Management, and Wyndham."
+                            data-node-prompt="How did your Wipro consulting years with Deloitte, Waste Management, and Wyndham prepare you for executive leadership?">
+                            <span class="blueprint-node-layer"><i class="fas fa-building" aria-hidden="true"></i> Wipro</span>
+                            <span class="blueprint-node-title">Enterprise Java &amp; SAP</span>
+                            <span class="blueprint-node-stack">Deloitte Tax · Waste Mgmt · Wyndham</span>
+                        </button>
+                    </div>
+
+                    <div class="blueprint-inspector">
+                        <div class="blueprint-inspector-copy">
+                            <p class="blueprint-inspector-title" data-inspector-title></p>
+                            <p class="blueprint-inspector-desc" data-inspector-desc></p>
                         </div>
-
-                        <!-- Slide 6 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info6.png" alt="The Transformation Blueprint" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. VI</p>
-                                <p class="carousel-slide-title">The Transformation Blueprint</p>
-                            </div>
-                        </div>
-
-                        <!-- Slide 7 -->
-                        <div class="snap-start shrink-0 w-[85vw] md:w-[58vw] lg:w-[720px] carousel-slide relative rounded-xl overflow-hidden surface-panel">
-                    <img src="images/info7.png" alt="Tech Stack & Professional Impact" class="w-full h-auto object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" loading="lazy" decoding="async">
-                            <div class="carousel-slide-caption">
-                                <p class="carousel-slide-vol">Vol. VII</p>
-                                <p class="carousel-slide-title">Tech Stack & Professional Impact</p>
-                            </div>
-                        </div>
-
+                        <button type="button" class="btn btn--outline-light shrink-0" data-inspector-ask data-chat-prompt="">
+                            <i class="fas fa-sparkles text-brand-accent text-xs" aria-hidden="true"></i> Ask AI Twin
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- EXECUTIVE PERSPECTIVES -->
+    <section id="perspectives" class="perspectives-section section-block">
+        <div class="page-shell">
+            <header class="section-header reveal">
+                <p class="eyebrow">Leadership Thesis</p>
+                <h2 class="section-title text-brand-ink">Executive perspectives</h2>
+                <p class="section-desc">Operating principles distilled from 25+ years connecting customer experience, physical fulfillment, and cloud-native engineering.</p>
+            </header>
+
+            <div class="perspectives-grid reveal">
+                <article class="perspective-card">
+                    <div>
+                        <p class="perspective-num">01 · Convergence</p>
+                        <h3 class="perspective-title">From Warehouse Floor to Cloud Edge</h3>
+                        <p class="perspective-body">
+                            Omnichannel promises break at handoff seams. Real velocity comes from treating storefront personalization, OMS/WMS orchestration, 3PL routing, and BigQuery analytics as one continuous loop.
+                        </p>
+                    </div>
+                    <button type="button" class="perspective-ask" data-chat-prompt="How do you bridge customer-facing eCommerce teams with warehouse, OMS, and 3PL logistics operations?">
+                        <span>Ask AI Twin</span>
+                        <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                    </button>
+                </article>
+
+                <article class="perspective-card">
+                    <div>
+                        <p class="perspective-num">02 · Modernization</p>
+                        <h3 class="perspective-title">Pragmatic Re-Platforming Without Revenue Pause</h3>
+                        <p class="perspective-body">
+                            Migrating legacy monoliths to Next.js, Kubernetes, and open-source microservices works best through disciplined incremental cutovers that lower Opex while funding new growth initiatives.
+                        </p>
+                    </div>
+                    <button type="button" class="perspective-ask" data-chat-prompt="What is your playbook for modernizing legacy retail platforms without disrupting day-to-day revenue?">
+                        <span>Ask AI Twin</span>
+                        <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                    </button>
+                </article>
+
+                <article class="perspective-card">
+                    <div>
+                        <p class="perspective-num">03 · Stewardship</p>
+                        <h3 class="perspective-title">Scaling Engineering Orgs With Clear Governance</h3>
+                        <p class="perspective-body">
+                            Growing teams from 3 to 11 to 25+ engineers across $5M+ budgets requires tailored Agile SDLC, SLA-backed production ownership, and mentoring technical leads into business-minded architects.
+                        </p>
+                    </div>
+                    <button type="button" class="perspective-ask" data-chat-prompt="What is your leadership philosophy for scaling engineering teams, managing $5M+ budgets, and mentoring leads?">
+                        <span>Ask AI Twin</span>
+                        <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- STRATEGIC FIT EVALUATOR (AI INTEGRATION) -->
-    <section id="evaluate" class="evaluate-section bg-white relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-1/4 h-full bg-brand-pearl/60 -skew-x-12 translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
+    <section id="evaluate" class="evaluate-section relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/4 h-full ui-skew-accent -skew-x-12 translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
 
         <div class="page-shell page-shell--narrow relative z-10 reveal">
             <header class="section-header">
                 <p class="eyebrow">AI Integration</p>
-                <h3 class="section-title text-brand-ink">Evaluate synergy</h3>
-                <p class="section-desc">Paste a role or initiative. The AI twin produces a concise alignment brief against a 25-year executive track record.</p>
+                <h2 class="section-title text-brand-ink">Evaluate synergy</h2>
+                <p class="section-desc">Select a sample mandate or paste a role description. The AI twin generates a 3-part alignment brief grounded in a 25-year track record.</p>
             </header>
 
             <div class="evaluate-panel surface-panel evaluate-panel--soft">
+                <div class="preset-row" role="group" aria-label="Sample role presets">
+                    <span class="preset-label">Try a preset:</span>
+                    <button type="button" class="preset-chip" data-jd-preset="vp_retail" aria-pressed="false">VP Engineering · Omnichannel</button>
+                    <button type="button" class="preset-chip" data-jd-preset="supply_chain_data" aria-pressed="false">Head of Supply Chain &amp; Data</button>
+                    <button type="button" class="preset-chip" data-jd-preset="cto_modernization" aria-pressed="false">CTO · Digital Modernization</button>
+                </div>
+
                 <div class="evaluate-compose">
                     <textarea id="jd-input" rows="3" class="evaluate-input" placeholder="VP Engineering — digital transformation, cloud, global e-commerce…" aria-label="Paste job description or initiative"></textarea>
                     <button id="evaluate-btn" type="button" data-action="evaluate-fit" class="evaluate-submit group">
@@ -648,7 +1077,13 @@
                 </div>
 
                 <div id="evaluation-result" class="evaluate-result hidden">
-                    <h4 class="evaluate-result-label"><i class="fas fa-robot text-brand-accent" aria-hidden="true"></i> Strategic assessment</h4>
+                    <div class="evaluate-result-head">
+                        <h3 class="evaluate-result-label"><i class="fas fa-robot text-brand-accent" aria-hidden="true"></i> Strategic assessment</h3>
+                        <button type="button" class="evaluate-copy-btn" data-action="copy-evaluation">
+                            <i class="far fa-copy" aria-hidden="true"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
                     <div id="evaluation-content" aria-live="polite" class="evaluate-result-body"></div>
                 </div>
             </div>
@@ -656,8 +1091,8 @@
     </section>
 
     <!-- CONTACT & CALL TO ACTION -->
-    <section id="contact" class="contact-section bg-brand-ink text-white relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none"></div>
+    <section id="contact" class="contact-section relative overflow-hidden">
+        <div class="hero-grid-pattern absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
         <div class="contact-inner page-shell relative z-10 reveal">
             <div class="contact-head">
@@ -665,6 +1100,10 @@
                     <p class="eyebrow text-brand-accent">Contact</p>
                     <h2 class="contact-title">Let's build <span class="italic text-brand-accent">the future</span></h2>
                     <p class="contact-lede">Leadership, consulting, and digital modernization.</p>
+                    <span class="contact-availability">
+                        <span class="contact-availability-dot" aria-hidden="true"></span>
+                        Open to Executive Leadership · Advisory · Board
+                    </span>
                 </header>
                 <button type="button" data-action="open-chat" class="contact-cta btn btn--solid shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">
                     <i class="fas fa-comment-dots text-brand-accent" aria-hidden="true"></i> AI Twin
@@ -696,15 +1135,15 @@
                 <a href="https://twitter.com/sivaatwork" target="_blank" rel="noopener noreferrer" class="contact-link glass-dark group">
                     <span class="contact-link-icon" aria-hidden="true"><i class="fab fa-twitter"></i></span>
                     <span class="contact-link-body">
-                        <span class="contact-link-label">Twitter</span>
+                        <span class="contact-link-label">X / Twitter</span>
                         <span class="contact-link-value">@sivaatwork</span>
                     </span>
                 </a>
-                <a href="https://www.facebook.com/iluchandru" target="_blank" rel="noopener noreferrer" class="contact-link glass-dark group">
-                    <span class="contact-link-icon" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
+                <a href="https://www.youtube.com/watch?v=cBNurbN9TEc" target="_blank" rel="noopener noreferrer" class="contact-link glass-dark group">
+                    <span class="contact-link-icon" aria-hidden="true"><i class="fab fa-youtube"></i></span>
                     <span class="contact-link-body">
-                        <span class="contact-link-label">Facebook</span>
-                        <span class="contact-link-value">/sivaatwork</span>
+                        <span class="contact-link-label">Video</span>
+                        <span class="contact-link-value">Leading Transformation</span>
                     </span>
                 </a>
                 <div class="contact-link glass-dark contact-link--static" aria-label="Location New York City Metropolitan Area">
@@ -720,17 +1159,17 @@
 
 <!-- FOOTER -->
   </main>
-    <footer class="bg-black text-brand-pearl/40 py-4 border-t border-white/5">
-        <p class="page-shell text-center text-[10px] uppercase tracking-widest">&copy; 2025 Sivachandar Bagavathiappan. All rights reserved.</p>
+    <footer class="ui-footer py-4">
+        <p class="page-shell text-center text-[10px] uppercase tracking-widest">&copy; 2026 Sivachandar Bagavathiappan. All rights reserved.</p>
     </footer>
 
     <!-- AI DIGITAL TWIN MODAL -->
     <div id="ai-modal" class="hidden opacity-0" aria-hidden="true">
         <div id="ai-modal-content" class="scale-95 translate-y-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
 
-            <div class="flex justify-between items-center px-5 py-4 bg-white border-b border-black/5">
+            <div class="flex justify-between items-center px-5 py-4 ui-surface border-b ui-border">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center text-sm">
+                    <div class="w-9 h-9 rounded-full chat-avatar-bot flex items-center justify-center text-sm">
                         <i class="fas fa-robot" aria-hidden="true"></i>
                     </div>
                     <div>
@@ -738,28 +1177,39 @@
                         <p id="chat-model-status" class="text-[10px] uppercase tracking-widest text-brand-muted font-medium">Interactive AI Persona</p>
                     </div>
                 </div>
-                <button type="button" data-action="close-chat" class="text-brand-muted hover:text-brand-ink hover:rotate-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full w-8 h-8 flex items-center justify-center transition-all" aria-label="Close chat modal">
-                    <i class="fas fa-times text-xl" aria-hidden="true"></i>
-                </button>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" data-action="reset-chat" class="text-xs font-medium text-brand-muted hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full px-2.5 py-1 transition-colors" aria-label="Start new conversation">
+                        <i class="fas fa-rotate-right mr-1" aria-hidden="true"></i>New chat
+                    </button>
+                    <button type="button" data-action="close-chat" class="text-brand-muted hover:text-brand-ink hover:rotate-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-full w-8 h-8 flex items-center justify-center transition-all" aria-label="Close chat modal">
+                        <i class="fas fa-times text-xl" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
             
             <!-- Chat Body -->
             <div id="chat-messages" aria-live="polite" class="flex-1 overflow-y-auto p-5 space-y-4 bg-brand-pearl font-light text-sm">
                 <div class="flex gap-4">
-                    <div class="w-8 h-8 rounded-full bg-brand-ink text-brand-accent flex items-center justify-center flex-shrink-0 text-xs shadow-md">
-                        <i class="fas fa-robot"></i>
+                    <div class="w-8 h-8 rounded-full chat-avatar-bot flex items-center justify-center flex-shrink-0 text-xs shadow-md">
+                        <i class="fas fa-robot" aria-hidden="true"></i>
                     </div>
-                    <div class="bg-white p-4 rounded-xl rounded-tl-sm shadow-sm border border-black/5 text-brand-ink max-w-[85%] leading-relaxed">
+                    <div class="chat-msg-bot p-4 rounded-xl rounded-tl-sm shadow-sm max-w-[85%] leading-relaxed">
                         Hello. I am the AI counterpart to Sivachandar Bagavathiappan. I can answer questions about his 25-year career in digital transformation, technical stack, or strategic philosophy. What would you like to know?
                     </div>
+                </div>
+                <div id="chat-starters" class="chat-starter-grid" aria-label="Suggested questions">
+                    <button type="button" class="chat-starter-btn" data-chat-prompt="How did you drive 43% online delivery growth at FreshDirect?">How did you drive 43% delivery growth?</button>
+                    <button type="button" class="chat-starter-btn" data-chat-prompt="Walk me through launching the 700,000 sq. ft. distribution center.">700K sq. ft. DC launch</button>
+                    <button type="button" class="chat-starter-btn" data-chat-prompt="Describe your current international omni-channel and GCP data stack at American Eagle Outfitters.">AEO global &amp; GCP stack</button>
+                    <button type="button" class="chat-starter-btn" data-chat-prompt="How do you scale and mentor engineering teams of 25+ people?">Scaling 25+ engineer orgs</button>
                 </div>
             </div>
 
             <!-- Chat Input -->
-            <div class="p-4 bg-white border-t border-black/5">
+            <div class="p-4 ui-surface border-t ui-border">
                 <form id="chat-form" class="flex gap-3 relative">
-                    <input type="text" id="chat-input" class="flex-1 py-3 pl-5 pr-14 bg-brand-pearl rounded-full border border-black/5 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:bg-white transition-all outline-none text-sm font-light placeholder-brand-muted" placeholder="Ask about leadership, stack, or experience..." aria-label="Type your message to the AI" required>
-                    <button type="submit" class="absolute right-2 top-2 bottom-2 w-10 h-10 bg-brand-ink text-brand-pearl rounded-full flex items-center justify-center hover:bg-brand-accent hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                    <input type="text" id="chat-input" class="chat-input-field flex-1 py-3 pl-5 pr-14 transition-all outline-none text-sm font-light placeholder-brand-muted" placeholder="Ask about leadership, stack, or experience..." aria-label="Type your message to the AI" required>
+                    <button type="submit" class="chat-send-btn absolute right-2 top-2 bottom-2 w-10 h-10 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent" aria-label="Send message">
                         <i class="fas fa-paper-plane text-xs relative -left-0.5" aria-hidden="true"></i>
                     </button>
                 </form>
