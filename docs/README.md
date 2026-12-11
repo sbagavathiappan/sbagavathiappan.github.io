@@ -4,6 +4,8 @@ Architecture and operations for the Sivachandar portfolio site (`www.sivachandar
 
 | Document | Contents |
 |----------|----------|
+| [../AGENTS.md](../AGENTS.md) | Agent policy: commands, never/always rules |
+| [ai/README.md](./ai/README.md) | Sweet Spot stack, guardrails, MCP, module boundaries |
 | [architecture.md](./architecture.md) | System design, client vs server, hosting topology |
 | [api.md](./api.md) | `POST /api/chat` contract and validation limits |
 | [deployment.md](./deployment.md) | Cloudflare Pages, Namecheap DNS, cutover and rollback |

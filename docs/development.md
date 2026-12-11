@@ -25,6 +25,10 @@ OPENROUTER_API_KEY=your_key_here
 | `npm run dev` | `wrangler pages dev .` — static site + `/api/chat` (default `http://localhost:8788`) |
 | `npm run start:static` | `npx serve .` — static only; AI endpoints will fail |
 | `npm run build` | No-op placeholder for CI/Pages |
+| `npm run verify` | AI guardrails (secrets, client/server boundaries) |
+| `npm run verify:deps` | dependency-cruiser layer rules |
+| `npm run verify:all` | Both verify scripts |
+| `npm run verify:semgrep` | Optional Semgrep (`semgrep/`) |
 
 ## Repository layout
 

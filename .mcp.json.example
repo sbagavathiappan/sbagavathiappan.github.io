@@ -1,0 +1,16 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/mcp-config.json",
+  "_comment": "Copy to .cursor/mcp.json or your editor MCP path. See docs/ai/mcp-lsp.md.",
+  "mcpServers": {
+    "typescript-lsp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ],
+      "env": {},
+      "_note": "Replace with your editor's documented LSP/MCP bridge (e.g. typescript-language-server + MCP adapter). Filesystem server is a placeholder for project-root access."
+    }
+  }
+}

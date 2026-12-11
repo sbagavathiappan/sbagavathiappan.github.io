@@ -1,0 +1,36 @@
+rules:
+  - id: openrouter-key-in-client
+    message: OpenRouter-style key in client-facing file
+    severity: ERROR
+    languages: [javascript, html, generic]
+    patterns:
+      - pattern-either:
+          - pattern: $KEY = "sk-or-$REST"
+          - pattern: OPENROUTER_API_KEY
+    paths:
+      include:
+        - js/
+        - index.html
+      exclude:
+        - functions/
+
+  - id: fetch-openrouter-from-browser
+    message: Browser must call /api/chat, not OpenRouter directly
+    severity: ERROR
+    languages: [javascript]
+    pattern: fetch("https://openrouter.ai/$PATH", ...)
+    paths:
+      include:
+        - js/
+
+  - id: env-secret-in-repo
+    message: Possible committed secret assignment
+    severity: WARNING
+    languages: [generic]
+    pattern-regex: (?i)(api[_-]?key|secret|token)\s*=\s*['"][a-z0-9]{16,}
+    paths:
+      exclude:
+        - node_modules/
+        - docs/
+        - "*.example"
+        - .dev.vars.example

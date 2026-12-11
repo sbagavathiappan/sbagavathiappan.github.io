@@ -5,9 +5,14 @@
   "scripts": {
     "dev": "wrangler pages dev .",
     "build": "echo No build required for static site",
-    "start:static": "npx serve ."
+    "start:static": "npx serve .",
+    "verify": "node scripts/verify-ai-guardrails.mjs",
+    "verify:deps": "depcruise --config .dependency-cruiser.cjs js functions",
+    "verify:all": "npm run verify && npm run verify:deps",
+    "verify:semgrep": "npx semgrep --config semgrep/ --error --quiet ."
   },
   "devDependencies": {
+    "dependency-cruiser": "^16.9.0",
     "serve": "^14.2.0",
     "wrangler": "^3.94.0"
   }
