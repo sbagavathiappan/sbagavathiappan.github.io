@@ -33,7 +33,7 @@ export function collectResumeData() {
         '';
 
     const domAchievements = (outcomesList?.itemListElement ?? []).map((item) => item.name).filter(Boolean);
-    const achievements = [...new Set([...LINKEDIN_EXECUTIVE_PROFILE.achievements, ...domAchievements])].slice(0, 6);
+    const achievements = [...new Set([...LINKEDIN_EXECUTIVE_PROFILE.achievements, ...domAchievements])];
 
     const location =
         [person?.address?.addressLocality, person?.address?.addressRegion].filter(Boolean).join(', ') ||
@@ -54,7 +54,10 @@ export function collectResumeData() {
             website: person?.url ?? 'https://www.sivachandar.com/',
             location,
         },
-        executiveSummary: LINKEDIN_EXECUTIVE_PROFILE.executiveSummary,
+        executiveSummary: [
+            ...LINKEDIN_EXECUTIVE_PROFILE.executiveSummary,
+            LINKEDIN_EXECUTIVE_PROFILE.expertiseLine,
+        ].filter(Boolean),
         competencyColumns: LINKEDIN_EXECUTIVE_PROFILE.competencyColumns,
         roles: LINKEDIN_EXECUTIVE_PROFILE.roles,
         achievements,
