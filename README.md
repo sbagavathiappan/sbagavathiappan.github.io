@@ -15,6 +15,13 @@ npm run dev
 
 Open `http://localhost:8788` (Wrangler serves static assets and Functions).
 
+## AI / agent setup
+
+- **[AGENTS.md](./AGENTS.md)** — build commands and hard rules (all editors)
+- **[docs/ai/](./docs/ai/README.md)** — deep ADLC context (load on demand)
+- **[skills/](./skills/)** — shared `SKILL.md` workflows (deploy, chat, PDF resume)
+- **Guardrails:** `npm run verify:all` (see [docs/ai/guardrails.md](./docs/ai/guardrails.md))
+
 ## Documentation
 
 Full **architecture**, API contract, deployment (Namecheap + Cloudflare), security, and development guides:
