@@ -112,6 +112,51 @@ function drawRunningHead(doc, pageNum, totalPages) {
  * Page-one masthead: name, titles, contact, impact metrics — one vertical grid at CONTENT_X.
  * @param {import('jspdf').jsPDF} doc
  */
+function formatContactLocation(location) {
+    if (!location) return '';
+    if (/new york city metropolitan/i.test(location)) {
+        return 'New York City Metropolitan Area, NY';
+    }
+    return location;
+}
+
+function formatPhoneDisplay(phone) {
+    if (!phone) return '';
+    const digits = phone.replace(/\D/g, '').replace(/^1/, '');
+    if (digits.length === 10) {
+        return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+    }
+    return phone;
+}
+
+/** @param {import('jspdf').jsPDF} doc */
+function drawMastheadContactLine(doc, contact, y) {
+    const { email, phone, linkedIn, website, location } = contact;
+    const parts = [
+        { text: formatContactLocation(location), url: null },
+        { text: email, url: email ? `mailto:${email}` : null },
+        { text: formatPhoneDisplay(phone), url: phone ? `tel:+1${phone.replace(/\D/g, '').replace(/^1/, '')}` : null },
+        { text: 'linkedin.com/in/sivachandarb', url: linkedIn },
+        { text: 'sivachandar.com', url: website },
+    ].filter((p) => p.text);
+
+    doc.setFont(FONT.body, 'normal');
+    doc.setTextColor(...C.muted);
+    const sep = ' \u00b7 ';
+    let fontSize = 7.05;
+    while (fontSize >= 6.35) {
+        doc.setFontSize(fontSize);
+        const totalW = parts.reduce(
+            (sum, part, index) =>
+                sum + (index > 0 ? doc.getTextWidth(sep) : 0) + doc.getTextWidth(part.text),
+            0
+        );
+        if (totalW <= CONTENT_W) break;
+        fontSize -= 0.12;
+    }
+    return drawContactRow(doc, parts, y + 0.11, { singleLine: true });
+}
+
 function drawMasthead(doc, data) {
     let y = BODY_TOP;
 
@@ -119,7 +164,10 @@ function drawMasthead(doc, data) {
     doc.setFontSize(21.5);
     doc.setTextColor(...C.ink);
     doc.text(data.name, CONTENT_X, y);
-    y += 0.34;
+    y += 0.32;
+
+    y = drawMastheadContactLine(doc, data.contact, y);
+    y += 0.06;
 
     doc.setFont(FONT.display, 'italic');
     doc.setFontSize(10.5);
@@ -131,31 +179,10 @@ function drawMasthead(doc, data) {
     doc.setFontSize(8.75);
     doc.setTextColor(...C.charcoal);
     y = wrapText(doc, data.secondaryTitle, CONTENT_X, y, CONTENT_W, LH.subtitle);
-    y += 0.08;
+    y += 0.1;
 
     drawRule(doc, y, CONTENT_W, 1.4);
     y += 0.16;
-
-    const { email, phone, linkedIn, website, location } = data.contact;
-    const contactRows = [
-        [
-            { text: location, url: null },
-            { text: email, url: email ? `mailto:${email}` : null },
-            { text: phone, url: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : null },
-        ].filter((p) => p.text),
-        [
-            { text: 'linkedin.com/in/sivachandarb', url: linkedIn },
-            { text: 'sivachandar.com', url: website },
-        ].filter((p) => p.text),
-    ];
-
-    doc.setFont(FONT.body, 'normal');
-    doc.setFontSize(7.35);
-    contactRows.forEach((row) => {
-        y = drawContactRow(doc, row, y);
-    });
-
-    y += 0.05;
     const highlights = data.headerHighlights ?? [];
     if (highlights.length > 0) {
         const metricColW = CONTENT_W / highlights.length;
@@ -194,15 +221,20 @@ function drawMasthead(doc, data) {
     return y + 0.12;
 }
 
-/** @param {import('jspdf').jsPDF} doc */
-function drawContactRow(doc, parts, y) {
-    const sep = '   \u00b7   ';
+/**
+ * @param {import('jspdf').jsPDF} doc
+ * @param {{ singleLine?: boolean }} [opts]
+ */
+function drawContactRow(doc, parts, y, opts = {}) {
+    const sep = opts.singleLine ? ' \u00b7 ' : '   \u00b7   ';
     let x = CONTENT_X;
+    const allowWrap = !opts.singleLine;
+
     parts.forEach((part, index) => {
         if (index > 0) {
             doc.setTextColor(...C.faint);
             const sepW = doc.getTextWidth(sep);
-            if (x + sepW > TEXT_RIGHT) {
+            if (allowWrap && x + sepW > TEXT_RIGHT) {
                 y += LH.compact;
                 x = CONTENT_X;
             } else {
@@ -212,7 +244,7 @@ function drawContactRow(doc, parts, y) {
         }
         doc.setTextColor(...C.charcoal);
         const textW = doc.getTextWidth(part.text);
-        if (x + textW > TEXT_RIGHT) {
+        if (allowWrap && x + textW > TEXT_RIGHT) {
             y += LH.compact;
             x = CONTENT_X;
         }
