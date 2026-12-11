@@ -20,7 +20,7 @@ function stripHtmlText(text) {
     return text.replace(/\s+/g, ' ').trim();
 }
 
-/** Prefer LinkedIn-enriched copy; overlay live site contact fields. */
+/** Resume copy from master profile (resume-linkedin-profile.js); overlay live site contact fields. */
 export function collectResumeData() {
     const graph = readJsonLdGraph();
     const person = graph ? graphNode(graph, '#person') : null;
@@ -37,7 +37,7 @@ export function collectResumeData() {
 
     const location =
         [person?.address?.addressLocality, person?.address?.addressRegion].filter(Boolean).join(', ') ||
-        'Plainsboro, NJ';
+        'New York City Metropolitan Area';
 
     return {
         name: person?.name ?? 'Sivachandar Bagavathiappan',
