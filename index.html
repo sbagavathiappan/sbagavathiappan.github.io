@@ -285,7 +285,7 @@
     <!-- NAVIGATION -->
     <nav class="site-nav fixed w-full z-50 transition-all duration-300">
         <div class="site-nav-glass glass" aria-hidden="true"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative">
+        <div class="page-shell h-full relative">
             <div class="flex justify-between items-center h-full">
                 <a href="#home" data-logo-tilt class="logo-mark flex-shrink-0" aria-current="page">
                     <span class="logo-mark-badge" aria-hidden="true">SB<span class="logo-mark-dot">.</span></span>
@@ -438,7 +438,7 @@
 
     <!-- Full executive narrative (collapsed by default) -->
     <section class="profile-band section-block-tight reveal">
-        <details class="profile-details page-shell page-shell--narrow">
+        <details class="profile-details page-shell">
             <summary class="profile-details-summary">Read full executive profile</summary>
             <div class="prose-compact font-light text-left mt-4" id="about-detail">
                 <p>
@@ -456,25 +456,28 @@
 
     <!-- EXPERIENCE -->
     <section id="experience" class="section-block relative">
-        <div class="page-shell page-shell--narrow">
-            <header class="section-header reveal">
-                <p class="eyebrow">Track Record</p>
-                <h2 class="section-title text-brand-ink">Career Milestones</h2>
-                <p class="section-desc">Twenty-five-plus years of execution, scale, and digital growth across retail, grocery, logistics, and enterprise platforms.</p>
-            </header>
+        <div class="page-shell">
+            <div class="experience-layout">
+                <div class="experience-rail reveal">
+                    <header class="section-header">
+                        <p class="eyebrow">Track Record</p>
+                        <h2 class="section-title text-brand-ink">Career Milestones</h2>
+                        <p class="section-desc">Twenty-five-plus years of execution, scale, and digital growth across retail, grocery, logistics, and enterprise platforms.</p>
+                    </header>
 
-            <div class="milestone-toolbar reveal" role="region" aria-label="Filter career milestones by domain">
-                <div class="filter-pills">
-                    <button type="button" class="filter-pill is-active" data-milestone-filter="all" aria-pressed="true">All (5)</button>
-                    <button type="button" class="filter-pill" data-milestone-filter="omnichannel" aria-pressed="false">Omnichannel &amp; Retail</button>
-                    <button type="button" class="filter-pill" data-milestone-filter="supply-chain" aria-pressed="false">Supply Chain &amp; WMS</button>
-                    <button type="button" class="filter-pill" data-milestone-filter="data-cloud" aria-pressed="false">Data &amp; Multi-Cloud</button>
-                    <button type="button" class="filter-pill" data-milestone-filter="leadership" aria-pressed="false">Org &amp; Budget Scale</button>
+                    <div class="milestone-toolbar" role="region" aria-label="Filter career milestones by domain">
+                        <div class="filter-pills">
+                            <button type="button" class="filter-pill is-active" data-milestone-filter="all" aria-pressed="true">All (5)</button>
+                            <button type="button" class="filter-pill" data-milestone-filter="omnichannel" aria-pressed="false">Omnichannel &amp; Retail</button>
+                            <button type="button" class="filter-pill" data-milestone-filter="supply-chain" aria-pressed="false">Supply Chain &amp; WMS</button>
+                            <button type="button" class="filter-pill" data-milestone-filter="data-cloud" aria-pressed="false">Data &amp; Multi-Cloud</button>
+                            <button type="button" class="filter-pill" data-milestone-filter="leadership" aria-pressed="false">Org &amp; Budget Scale</button>
+                        </div>
+                        <p id="milestone-filter-status" class="milestone-filter-status" aria-live="polite">Showing all 5 career milestones</p>
+                    </div>
                 </div>
-                <p id="milestone-filter-status" class="milestone-filter-status" aria-live="polite">Showing all 5 career milestones</p>
-            </div>
 
-            <div class="milestone-stack reveal">
+                <div class="milestone-stack reveal">
                 <article class="milestone-card" data-domains="omnichannel supply-chain data-cloud leadership">
                     <header class="milestone-head">
                         <p class="milestone-dates"><time datetime="2024-07">Jul 2024</time> — Present</p>
@@ -575,6 +578,7 @@
                         <li>Pre-sales technical design &amp; client negotiations; earlier Software Engineer at Object Interactive (2001–2002).</li>
                     </ul>
                 </article>
+                </div>
             </div>
 
             <!-- Recognition, Education & Certifications -->
@@ -616,11 +620,13 @@
                 <p class="section-desc">Core industries, technology ecosystem, and leadership capabilities supporting global product and platform execution.</p>
             </header>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
 
-                <div class="surface-panel card-pad reveal reveal-delay-1">
-                    <h3 class="text-base font-serif font-medium text-brand-ink mb-0.5">Architectural domains</h3>
-                    <p class="text-[10px] uppercase tracking-widest text-brand-muted mb-4">Capabilities</p>
+                <div class="surface-panel card-pad flex flex-col justify-between reveal reveal-delay-1">
+                    <div>
+                        <h3 class="text-base font-serif font-medium text-brand-ink mb-0.5">Architectural domains</h3>
+                        <p class="text-[10px] uppercase tracking-widest text-brand-muted mb-5">Capabilities</p>
+                    </div>
 
                     <div class="space-y-5">
                         <div>
@@ -652,17 +658,24 @@
                             <h4 class="text-xs font-semibold text-brand-ink uppercase tracking-widest mb-2 flex items-center gap-2">
                                 <i class="fas fa-chess-knight text-brand-accent" aria-hidden="true"></i> Delivery Leadership
                             </h4>
-                            <div class="grid grid-cols-2 gap-y-2 text-sm ui-body-muted font-light">
-                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Technology Strategy</div>
-                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Vendor &amp; 3PL Integration</div>
-                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> PCI &amp; Regulatory Compliance</div>
-                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent"></div> Agile / Custom SDLC</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm ui-body-muted font-light">
+                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0"></div> Technology Strategy</div>
+                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0"></div> Vendor &amp; 3PL Integration</div>
+                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0"></div> PCI &amp; Regulatory Compliance</div>
+                                <div class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0"></div> Agile / Custom SDLC</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="media-card reveal reveal-delay-2">
+                    <div class="media-card-head">
+                        <div>
+                            <h3 class="text-base font-serif font-medium text-brand-ink mb-0.5">Leading transformation</h3>
+                            <p class="text-[10px] uppercase tracking-widest text-brand-muted m-0">Executive Overview</p>
+                        </div>
+                        <span class="tag tag--light">Video</span>
+                    </div>
                     <div class="media-frame">
                         <iframe
                             src="https://www.youtube.com/embed/cBNurbN9TEc?enablejsapi=1&amp;origin=https://www.sivachandar.com"
@@ -671,10 +684,13 @@
                             allowfullscreen
                             loading="lazy"></iframe>
                     </div>
-                    <p class="media-caption">
-                        <span><strong>Executive Overview</strong> · Digital &amp; supply-chain transformation</span>
-                        <span>Video</span>
-                    </p>
+                    <div class="media-caption">
+                        <span><strong>Topics:</strong> Omnichannel commerce, fulfillment scale &amp; cloud-native teams</span>
+                        <div class="media-topics">
+                            <span class="tag tag--light">25+ Yrs</span>
+                            <span class="tag tag--light">Retail &amp; Logistics</span>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -1053,14 +1069,15 @@
     <section id="evaluate" class="evaluate-section relative overflow-hidden">
         <div class="absolute top-0 right-0 w-1/4 h-full ui-skew-accent -skew-x-12 translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
 
-        <div class="page-shell page-shell--narrow relative z-10 reveal">
-            <header class="section-header">
-                <p class="eyebrow">AI Integration</p>
-                <h2 class="section-title text-brand-ink">Evaluate synergy</h2>
-                <p class="section-desc">Select a sample mandate or paste a role description. The AI twin generates a 3-part alignment brief grounded in a 25-year track record.</p>
-            </header>
+        <div class="page-shell relative z-10 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-[19rem_1fr] gap-6 lg:gap-10 items-start">
+                <header class="section-header mb-0">
+                    <p class="eyebrow">AI Integration</p>
+                    <h2 class="section-title text-brand-ink">Evaluate synergy</h2>
+                    <p class="section-desc">Select a sample mandate or paste a role description. The AI twin generates a 3-part alignment brief grounded in a 25-year track record.</p>
+                </header>
 
-            <div class="evaluate-panel surface-panel evaluate-panel--soft">
+                <div class="evaluate-panel surface-panel evaluate-panel--soft">
                 <div class="preset-row" role="group" aria-label="Sample role presets">
                     <span class="preset-label">Try a preset:</span>
                     <button type="button" class="preset-chip" data-jd-preset="vp_retail" aria-pressed="false">VP Engineering · Omnichannel</button>
@@ -1086,6 +1103,7 @@
                     </div>
                     <div id="evaluation-content" aria-live="polite" class="evaluate-result-body"></div>
                 </div>
+            </div>
             </div>
         </div>
     </section>

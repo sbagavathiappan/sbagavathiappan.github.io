@@ -32,8 +32,9 @@ export function collectResumeData() {
         person?.contactPoint?.email ??
         '';
 
-    const domAchievements = (outcomesList?.itemListElement ?? []).map((item) => item.name).filter(Boolean);
-    const achievements = [...new Set([...LINKEDIN_EXECUTIVE_PROFILE.achievements, ...domAchievements])];
+    const achievements = LINKEDIN_EXECUTIVE_PROFILE.achievements?.length
+        ? [...LINKEDIN_EXECUTIVE_PROFILE.achievements]
+        : (outcomesList?.itemListElement ?? []).map((item) => item.name).filter(Boolean);
 
     const location =
         [person?.address?.addressLocality, person?.address?.addressRegion].filter(Boolean).join(', ') ||
